@@ -1,0 +1,2315 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LADLA GAME STORE</title>
+<meta name="theme-color" content="#07080A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Orbitron:wght@600;700;800;900&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<style data-stitch-css-vh="507c7c0f07dc9212===
+:root{
+  --bg-base:#07080A;
+  --surface-1:rgba(15,17,22,0.90);
+  --surface-2:rgba(22,25,32,0.82);
+  --surface-glass:rgba(14,16,21,0.84);
+  --accent:#A3E635;
+  --accent-2:#4ADE80;
+  --accent-rgb:163,230,53;
+  --text:#F5F7FA;
+  --text-muted:rgba(245,247,250,0.68);
+  --border-subtle:rgba(245,247,250,0.09);
+  --border-strong:rgba(163,230,53,0.38);
+  --bg:radial-gradient(950px 520px at 22% -8%, rgba(163,230,53,0.12) 0%, transparent 60%), radial-gradient(820px 500px at 90% 15%, rgba(74,222,128,0.08) 0%, transparent 55%), #07080A;
+  --banner:linear-gradient(135deg,#A3E635,#22C55E,#10B981);
+  --btn-bg:linear-gradient(135deg,#84CC16,#22C55E);
+  --btn-text:#07080A;
+  --glow:0 10px 32px rgba(163,230,53,0.26);
+  --sidebar-bg:rgba(9,10,13,0.94);
+  --checkout-bg:linear-gradient(165deg,rgba(19,22,28,0.96),rgba(10,12,16,0.98));
+  --card-bg:rgba(16,18,24,0.86);
+  --card-border:rgba(245,247,250,0.10);
+  --grid-color:rgba(163,230,53,0.05);
+  --orb1:rgba(163,230,53,0.18);
+  --orb2:rgba(34,197,94,0.14);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:&#39;Inter&#39;,-apple-system,BlinkMacSystemFont,sans-serif}
+h1,h2,.font-orbitron{font-family:&#39;Orbitron&#39;,&#39;Space Grotesk&#39;,sans-serif;letter-spacing:.02em}
+h3,h4,.font-display{font-family:&#39;Space Grotesk&#39;,&#39;Inter&#39;,sans-serif;letter-spacing:-.02em}
+.mono{font-family:&#39;JetBrains Mono&#39;,monospace}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  background-color:var(--bg-base);
+  background-attachment:fixed;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* AMBIENT ARCHITECTURAL LAYER */
+.ambient-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient-canvas::before{
+  content:&#39;&#39;;position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.024) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.024) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(ellipse at 50% 28%,rgba(0,0,0,0.85) 12%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 28%,rgba(0,0,0,0.85) 12%,transparent 78%);
+}
+.ambient-orb{position:absolute;border-radius:50%;filter:blur(95px);opacity:0.42;animation:ambientFloat 14s ease-in-out infinite alternate}
+.ambient-orb.a1{width:420px;height:420px;top:-120px;left:18%;background:var(--orb1)}
+.ambient-orb.a2{width:380px;height:380px;top:30%;right:-90px;background:var(--orb2);animation-delay:-6s}
+@keyframes ambientFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(28px,-22px,0) scale(1.1)}}
+
+/* ================= APP SHELL (CONCEPT 1 SIDEBAR + CENTER + RIGHT CHECKOUT) ================= */
+.app-shell{
+  position:relative;z-index:2;
+  display:grid;
+  grid-template-columns:252px minmax(0,1fr);
+  min-height:100vh;
+}
+body.concept-2 .app-shell{
+  grid-template-columns:1fr;
+}
+
+/* LEFT ARCHITECTURAL SIDEBAR (CONCEPT 1 ONLY ON DESKTOP) */
+.app-sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--sidebar-bg);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-right:1px solid var(--border-subtle);
+  padding:20px 15px;
+  display:flex;flex-direction:column;gap:20px;
+  z-index:60;scrollbar-width:none;
+}
+body.concept-2 .app-sidebar{display:none}
+body.concept-2 .app-sidebar.open{display:flex}
+
+.sidebar-brand{
+  display:flex;align-items:center;gap:12px;padding:11px;border-radius:16px;
+  background:linear-gradient(145deg,rgba(var(--accent-rgb),0.10),rgba(255,255,255,0.02));
+  border:1px solid var(--border-strong);cursor:pointer;
+}
+#logo,.horiz-logo{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,#11151d,#090b10);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  font-family:&#39;Orbitron&#39;,sans-serif;font-weight:800;font-size:15px;color:var(--accent);
+  box-shadow:0 0 20px rgba(var(--accent-rgb),0.22);
+  flex-shrink:0;border:1.5px solid var(--border-strong);user-select:none;
+}
+#logo img,.horiz-logo img{width:100%;height:100%;object-fit:cover}
+#storeTitle{min-width:0;cursor:pointer;user-select:none}
+#storeTitle h2{font-family:&#39;Orbitron&#39;,sans-serif;color:var(--text);font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#storeTitle small{color:var(--text-muted);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+
+.sidebar-section-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);padding:0 10px;margin-bottom:6px}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px}
+.side-link{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;
+  background:transparent;border:1px solid transparent;box-shadow:none;
+  color:var(--text-muted);font-size:13px;font-weight:500;cursor:pointer;text-align:left;
+  transition:all .2s ease;position:relative;
+}
+.side-link:hover{background:rgba(255,255,255,0.04);color:var(--text)}
+.side-link.active{
+  background:linear-gradient(90deg,rgba(var(--accent-rgb),0.14),rgba(var(--accent-rgb),0.02));
+  border-color:var(--border-strong);color:var(--text);font-weight:600;
+}
+.side-link.active::before{
+  content:&#39;&#39;;position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 4px 4px 0;
+  background:var(--accent);box-shadow:0 0 10px var(--accent);
+}
+.side-link .sl-left{display:flex;align-items:center;gap:10px}
+.side-ico{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+.side-count{
+  font-family:&#39;JetBrains Mono&#39;,monospace;font-size:10px;padding:2px 7px;border-radius:99px;
+  background:rgba(255,255,255,0.06);color:var(--text-muted);
+}
+
+.sidebar-telemetry{
+  margin-top:auto;padding:14px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(var(--accent-rgb),0.08),rgba(10,12,16,0.92));
+  border:1px solid var(--border-subtle);
+}
+.tele-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tele-head span{font-family:&#39;Orbitron&#39;,sans-serif;font-size:10px;font-weight:700;color:var(--text)}
+.tele-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tele-stat{background:rgba(0,0,0,0.45);border:1px solid var(--border-subtle);border-radius:10px;padding:8px}
+.tele-stat b{display:block;font-family:&#39;Orbitron&#39;,sans-serif;font-size:12px;color:var(--accent)}
+.tele-stat small{font-size:10px;color:var(--text-muted)}
+
+.sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);z-index:55}
+.sidebar-backdrop.show{display:block}
+
+/* ================= TOP HEADER &amp; HORIZONTAL NAV (CONCEPT 2) ================= */
+.main-stage{min-width:0;display:flex;flex-direction:column}
+header.top-header{
+  padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--surface-glass);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border-subtle);
+  position:sticky;top:0;z-index:50;
+}
+.header-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.mobile-menu-btn{
+  display:none;width:40px;height:40px;padding:0;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.06);border:1px solid var(--border-subtle);
+  border-radius:12px;color:var(--text);font-size:18px;box-shadow:none;flex-shrink:0;
+}
+.horiz-brand{display:none;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+body.concept-2 .horiz-brand{display:flex}
+.horiz-brand b{font-family:&#39;Orbitron&#39;,sans-serif;font-size:14px;color:var(--text);letter-spacing:.04em}
+.horiz-nav{display:none;align-items:center;gap:6px;margin-left:10px}
+body.concept-2 .horiz-nav{display:flex}
+.horiz-link{
+  padding:7px 12px;border-radius:10px;background:transparent;border:1px solid transparent;
+  color:var(--text-muted);font-size:12px;font-weight:600;box-shadow:none;white-space:nowrap;
+}
+.horiz-link:hover,.horiz-link.active{
+  background:rgba(var(--accent-rgb),0.12);border-color:var(--border-strong);color:var(--text);
+}
+
+.search{
+  flex:1;max-width:360px;margin:0;
+  background:rgba(0,0,0,0.42);padding:9px 13px;border-radius:12px;
+  color:var(--text-muted);font-size:13px;border:1px solid var(--border-subtle);
+  display:flex;align-items:center;gap:9px;transition:border-color .2s,box-shadow .2s;
+}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),0.14)}
+.search input{background:transparent!important;border:0!important;padding:0!important;margin:0!important;color:var(--text)!important;font-size:13px;outline:none;width:100%;font-weight:500}
+.search input::placeholder{color:var(--text-muted)}
+.search-kbd{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,0.06);border:1px solid var(--border-subtle);color:var(--text-muted)}
+
+.header-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+/* DESIGN DIRECTION SWITCHER */
+.concept-switcher{
+  display:inline-flex;align-items:center;padding:3px;border-radius:12px;
+  background:rgba(0,0,0,0.52);border:1px solid var(--border-subtle);gap:3px;
+}
+.cs-pill{
+  padding:6px 11px;border-radius:9px;background:transparent;border:0;box-shadow:none;
+  color:var(--text-muted);font-family:&#39;Orbitron&#39;,sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.cs-pill.active{
+  background:var(--btn-bg);color:var(--btn-text);box-shadow:var(--glow);
+}
+.live{
+  background:rgba(var(--accent-rgb),0.12);color:var(--accent);
+  border:1px solid var(--border-strong);padding:6px 11px;border-radius:99px;
+  font-family:&#39;Orbitron&#39;,sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;
+  display:flex;align-items:center;gap:6px;
+}
+.live::before{content:&#39;&#39;;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulseDot 1.6s infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+/* ================= WORKSPACE BODY: CENTER STORE + RIGHT CHECKOUT DOCK ================= */
+.workspace-split{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 360px;
+  gap:22px;
+  padding:22px 24px 36px;
+  align-items:start;
+}
+.center-column{min-width:0;display:flex;flex-direction:column;gap:24px}
+
+/* CONCEPT 1 HERO: CINEMATIC 3D CONTROLLER ON FUTURISTIC CIRCULAR PLATFORM */
+.hero-c1{
+  border-radius:24px;
+  background:linear-gradient(145deg,#0E1015 0%,#08090C 60%,#12161E 100%);
+  border:1px solid var(--border-strong);
+  box-shadow:0 24px 60px rgba(0,0,0,0.65),inset 0 1px 0 rgba(255,255,255,0.08);
+  padding:28px;
+  display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;
+  position:relative;overflow:hidden;min-height:330px;
+}
+.hero-c1::before{
+  content:&#39;&#39;;position:absolute;top:-60px;right:-40px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--accent-rgb),0.16),transparent 68%);pointer-events:none;
+}
+body.concept-2 .hero-c1{display:none}
+.hero-3d-stage{
+  position:relative;height:270px;display:flex;align-items:center;justify-content:center;
+}
+#threeControllerCanvas{width:100%;height:100%;display:block;cursor:grab;position:relative;z-index:2}
+#threeControllerCanvas:active{cursor:grabbing}
+.holo-platform-ring{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%) rotateX(72deg);
+  width:210px;height:210px;border-radius:50%;
+  border:2px solid rgba(var(--accent-rgb),0.45);
+  box-shadow:0 0 36px rgba(var(--accent-rgb),0.3),inset 0 0 28px rgba(var(--accent-rgb),0.18);
+  pointer-events:none;z-index:1;
+}
+.holo-drag-hint{
+  position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  font-family:&#39;JetBrains Mono&#39;,monospace;font-size:10px;color:var(--text-muted);
+  background:rgba(0,0,0,0.65);border:1px solid var(--border-subtle);padding:3px 9px;border-radius:99px;z-index:3;
+  white-space:nowrap;
+}
+
+/* CONCEPT 2 HERO: MIDNIGHT BLUE MARKETPLACE + 3D GAMING CHARACTER */
+.hero-c2{
+  display:none;
+  border-radius:26px;
+  background:linear-gradient(125deg,#04091A 0%,#0B193D 55%,#07122E 100%);
+  border:1px solid rgba(59,130,246,0.38);
+  box-shadow:0 26px 64px rgba(0,0,0,0.6),0 0 40px rgba(0,212,255,0.12);
+  padding:34px;position:relative;overflow:hidden;min-height:330px;
+  align-items:center;
+}
+body.concept-2 .hero-c2{display:flex}
+.hero-c2-art{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:0.92;
+}
+.hero-c2-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(4,8,22,0.96) 0%,rgba(4,8,22,0.82) 48%,rgba(4,8,22,0.18) 100%);
+  z-index:1;
+}
+.hero-c2-copy{position:relative;z-index:2;max-width:520px}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;
+  background:rgba(0,0,0,0.72);border:1px solid var(--border-strong);
+  color:var(--accent);font-family:&#39;Orbitron&#39;,sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;
+}
+.hero-title{
+  font-family:&#39;Orbitron&#39;,&#39;Space Grotesk&#39;,sans-serif;font-weight:800;font-size:30px;line-height:1.18;
+  color:var(--text);text-shadow:0 6px 26px rgba(0,0,0,0.65);
+}
+.hero-sub{margin-top:12px;color:var(--text-muted);font-size:13.5px;line-height:1.55;max-width:460px}
+.hero-actions{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hero-cta-primary{
+  padding:12px 22px;border-radius:12px;background:var(--btn-bg);color:var(--btn-text);
+  font-family:&#39;Space Grotesk&#39;,sans-serif;font-weight:700;font-size:13px;
+  box-shadow:var(--glow);border:1px solid rgba(255,255,255,0.22);
+}
+.hero-cta-ghost{
+  padding:12px 18px;border-radius:12px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--border-subtle);color:var(--text);font-size:13px;font-weight:600;box-shadow:none;
+}
+
+/* CATEGORY CHIPS &amp; SECTION HEADERS */
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.filters button{
+  white-space:nowrap;padding:9px 16px;border-radius:11px;border:1px solid var(--border-subtle);
+  background:var(--surface-1);color:var(--text-muted);cursor:pointer;box-shadow:none;
+  font-size:12px;font-weight:600;transition:all .2s;
+}
+.filters button:hover{border-color:var(--border-strong);color:var(--text)}
+.filters button.active{
+  background:var(--btn-bg);color:var(--btn-text);font-weight:700;border-color:transparent;box-shadow:var(--glow);
+}
+
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+h3.sec{margin:0;font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:19px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
+.sec-accent-bar{width:4px;height:20px;border-radius:99px;background:var(--accent);box-shadow:0 0 12px var(--accent);display:inline-block}
+.sec-sub{font-size:12px;color:var(--text-muted)}
+
+/* GAME CARDS WITH MOUSE-FOLLOW SPOTLIGHT &amp; 3D TILT */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body.concept-2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-game{
+  background:var(--card-bg);backdrop-filter:blur(16px);border:1px solid var(--card-border);
+  border-radius:18px;overflow:hidden;cursor:pointer;position:relative;display:flex;flex-direction:column;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,box-shadow .24s;
+  transform-style:preserve-3d;
+}
+.card-game::after{
+  content:&#39;&#39;;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(var(--accent-rgb),0.16),transparent 65%);
+}
+.card-game:hover::after{opacity:1}
+.card-game:hover{border-color:var(--border-strong);box-shadow:0 18px 36px rgba(0,0,0,0.48),0 0 0 1px rgba(var(--accent-rgb),0.18)}
+.card-game .top{height:132px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;position:relative;background:#08090c}
+.card-game .top img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .45s ease}
+.card-game:hover .top img{transform:scale(1.07)}
+.card-game .top .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.10) 0%,rgba(0,0,0,0.82) 100%)}
+.card-game .top .emoji{font-size:36px;position:relative;z-index:2}
+.card-game .top .cat-pill{
+  position:absolute;bottom:9px;left:9px;z-index:2;font-size:10px;background:rgba(0,0,0,0.78);
+  padding:3px 9px;border-radius:99px;color:var(--text);font-weight:600;border:1px solid var(--border-subtle);
+}
+.card-game .inner{padding:13px 14px 14px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.badge{
+  display:inline-block;align-self:flex-start;background:rgba(var(--accent-rgb),0.15);
+  border:1px solid var(--border-strong);color:var(--accent);font-family:&#39;Orbitron&#39;,sans-serif;
+  font-size:9px;padding:3px 8px;border-radius:99px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.card-game b{font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:14.5px;display:block;margin:7px 0 2px;font-weight:700;color:var(--text)}
+.card-game small{color:var(--text-muted);font-size:11px;display:block}
+.card-game .price-cta{
+  font-size:12px;margin-top:11px;padding-top:9px;border-top:1px solid var(--border-subtle);
+  font-weight:700;color:var(--accent);display:flex;align-items:center;justify-content:space-between;
+}
+.card-game .price-cta .buy-pill{
+  font-size:11px;padding:5px 10px;border-radius:8px;background:rgba(var(--accent-rgb),0.14);
+  border:1px solid var(--border-strong);color:var(--text);transition:all .2s;
+}
+.card-game:hover .price-cta .buy-pill{background:var(--btn-bg);color:var(--btn-text);border-color:transparent}
+
+/* CONCEPT 2 EXCLUSIVE: PREMIUM MEMBERSHIP SECTION */
+.membership-sec{
+  display:none;
+  border-radius:22px;padding:24px;
+  background:linear-gradient(135deg,rgba(15,32,76,0.92),rgba(7,15,38,0.96));
+  border:1px solid rgba(59,130,246,0.42);
+  box-shadow:0 20px 48px rgba(0,0,0,0.45);
+  grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;
+}
+body.concept-2 .membership-sec{display:grid}
+.mem-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;
+  background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.42);
+  color:#38BDF8;font-family:&#39;Orbitron&#39;,sans-serif;font-size:10px;font-weight:700;margin-bottom:10px;
+}
+.mem-perks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mem-perk{background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:9px 11px;font-size:11.5px;color:var(--text)}
+.mem-card-cta{
+  background:rgba(4,10,26,0.75);border:1px solid rgba(56,189,248,0.32);
+  border-radius:18px;padding:18px;text-align:center;
+}
+
+/* TRUST ARCHITECTURE STRIP */
+.trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trust-tile{
+  background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:16px;padding:15px 16px;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.trust-ico{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:17px;background:rgba(var(--accent-rgb),0.12);border:1px solid var(--border-strong);color:var(--accent);
+}
+.trust-tile b{display:block;font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:13.5px;color:var(--text)}
+.trust-tile p{font-size:11.5px;color:var(--text-muted);margin-top:3px;line-height:1.45;text-wrap:balance}
+
+/* ================= RIGHT-SIDE CHECKOUT INTERFACE (CONCEPT 1 METALLIC GLASS &amp; CONCEPT 2 SAPPHIRE PANEL) ================= */
+.right-checkout-dock{
+  position:sticky;top:82px;
+  border-radius:22px;
+  background:var(--checkout-bg);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid var(--border-strong);
+  box-shadow:0 24px 60px rgba(0,0,0,0.62),inset 0 1px 0 rgba(255,255,255,0.12);
+  padding:18px;
+  display:flex;flex-direction:column;gap:14px;
+}
+body.concept-2 .right-checkout-dock{
+  background:linear-gradient(165deg,rgba(10,22,52,0.94),rgba(5,11,28,0.97));
+  border-color:rgba(56,189,248,0.42);
+}
+.dock-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-subtle)}
+.dock-head h4{font-family:&#39;Orbitron&#39;,sans-serif;font-size:13px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
+.dock-ssl{font-size:10px;font-weight:700;color:var(--accent);background:rgba(var(--accent-rgb),0.12);border:1px solid var(--border-strong);padding:3px 8px;border-radius:99px}
+
+.dock-game-pill{
+  display:flex;align-items:center;gap:11px;padding:10px;border-radius:14px;
+  background:rgba(0,0,0,0.42);border:1px solid var(--border-subtle);
+}
+.dock-game-pill img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.dock-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px;display:block}
+.dock-select,.dock-input{
+  width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--border-subtle);
+  background:rgba(0,0,0,0.52);color:var(--text);font-size:12.5px;outline:none;margin:0;
+}
+.dock-select:focus,.dock-input:focus{border-color:var(--accent)}
+
+.dock-uid-row{display:flex;gap:7px}
+.dock-verify-btn{
+  padding:0 13px;border-radius:11px;background:var(--btn-bg);color:var(--btn-text);
+  font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:none;
+}
+.dock-pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dock-pay-chip{
+  padding:8px 6px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);
+  color:var(--text-muted);font-size:11px;font-weight:700;text-align:center;cursor:pointer;box-shadow:none;
+  transition:all .18s;
+}
+.dock-pay-chip.sel{
+  background:rgba(var(--accent-rgb),0.16);border-color:var(--accent);color:var(--text);
+  box-shadow:0 0 14px rgba(var(--accent-rgb),0.2);
+}
+.dock-promo-row{display:flex;gap:7px}
+.dock-summary{
+  background:rgba(0,0,0,0.42);border:1px solid var(--border-subtle);border-radius:13px;padding:11px 13px;
+  display:flex;flex-direction:column;gap:6px;font-size:12px;
+}
+.dock-sum-row{display:flex;justify-content:space-between;color:var(--text-muted)}
+.dock-sum-row.total{border-top:1px solid var(--border-subtle);padding-top:8px;margin-top:2px;font-size:14px;font-weight:800;color:var(--text)}
+.dock-cta{
+  width:100%;padding:13px;border-radius:13px;background:var(--btn-bg);color:var(--btn-text);
+  font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:14px;font-weight:800;box-shadow:var(--glow);
+}
+
+/* FORM CONTROLS &amp; OVERLAYS (PRESERVED &amp; UNIFIED) */
+label{font-size:12px;font-weight:600;color:var(--accent);display:block;margin-top:4px}
+input,textarea,select{width:100%;padding:11px 12px;margin:5px 0 10px;border-radius:12px;border:1px solid var(--border-subtle);background:rgba(0,0,0,.55);color:var(--text);outline:none;font-size:13px}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+button{padding:10px 16px;border:0;border-radius:12px;background:var(--btn-bg);color:var(--btn-text);font-weight:700;cursor:pointer;box-shadow:var(--glow);font-size:13px;transition:transform .15s,opacity .15s}
+button:active{transform:scale(.97)}
+.btn-green{background:var(--btn-bg);color:var(--btn-text);width:100%;padding:13px}
+.btn-red{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;padding:6px 10px;font-size:12px;box-shadow:none}
+.btn-small{background:rgba(255,255,255,.10);color:var(--text);padding:7px 11px;font-size:11px;box-shadow:none;border:1px solid var(--border-subtle)}
+.btn-save{background:var(--text);color:var(--bg-base);width:100%;padding:12px;box-shadow:none;margin-top:6px;font-weight:800}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.45);padding:11px 13px;border-radius:12px;margin:6px 0;border:1px solid var(--border-subtle)}
+.toggle-row input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+
+.overlayPage{display:none;position:fixed;inset:0;background:var(--bg-base);z-index:1000;overflow-y:auto}
+.pageBox{max-width:740px;margin:0 auto;background:var(--bg);background-attachment:fixed;min-height:100vh;padding-bottom:36px;border-left:1px solid var(--border-subtle);border-right:1px solid var(--border-subtle)}
+#adminPage .pageBox{max-width:960px}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--surface-glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-subtle);position:sticky;top:0;z-index:30}
+.admin-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 18px;scrollbar-width:none;background:rgba(0,0,0,.45);border-bottom:1px solid var(--border-subtle)}
+.admin-tab{white-space:nowrap;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--text-muted);font-size:12px;font-weight:700;box-shadow:none;border:1px solid var(--border-subtle)}
+.admin-tab.on{background:var(--btn-bg);color:var(--btn-text);border-color:transparent;box-shadow:var(--glow)}
+.admin-body{padding:16px 18px}
+.admin-sec{display:none}
+.admin-sec.on{display:block}
+.admin-card{background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:18px;padding:16px;margin-bottom:14px}
+.storage-pill{background:rgba(var(--accent-rgb),.12);border:1px solid var(--border-strong);color:var(--accent);padding:9px 12px;border-radius:12px;font-size:11px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+
+.layout-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.layout-opt{background:rgba(0,0,0,.48);border:2px solid var(--border-subtle);border-radius:16px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .2s}
+.layout-opt.selected{border-color:var(--accent);background:rgba(var(--accent-rgb),.10)}
+.layout-mini{width:54px;height:44px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid var(--border-subtle);padding:4px;display:grid;gap:3px;flex-shrink:0}
+.layout-mini i{background:var(--accent);border-radius:3px;opacity:.85;display:block}
+.layout-opt b{display:block;font-size:13px;color:var(--text);margin-bottom:2px}
+.layout-opt small{font-size:11px;color:var(--text-muted);display:block}
+
+.game-edit{background:var(--surface-1);padding:14px;border-radius:16px;margin:12px 0;border:1px solid var(--border-subtle)}
+.game-edit .preview{width:100%;height:105px;border-radius:12px;overflow:hidden;background:#080910;display:flex;align-items:center;justify-content:center;margin:6px 0}
+.game-edit .preview img{width:100%;height:100%;object-fit:cover}
+.pack-edit{background:rgba(var(--accent-rgb),.08);border:1.5px solid var(--border-strong);padding:12px;border-radius:14px;margin:10px 0}
+.pack-edit .p-thumb{width:100%;height:120px;border-radius:10px;overflow:hidden;background:#080910;display:flex;align-items:center;justify-content:center;margin:6px 0;border:1px dashed var(--border-subtle)}
+.pack-edit .p-thumb img{width:100%;height:100%;object-fit:cover}
+.banner-item{position:relative;border-radius:12px;overflow:hidden;height:90px;background:#080910;border:1px solid var(--border-subtle)}
+.banner-item img{width:100%;height:100%;object-fit:cover}
+.banner-item button{position:absolute;top:6px;right:6px;background:#ef4444;color:#fff;padding:5px 9px;font-size:11px;box-shadow:none}
+.row2{display:flex;gap:8px}.row2 input{flex:1}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.theme-opt{padding:14px 10px;border-radius:16px;border:2px solid var(--border-subtle);cursor:pointer;text-align:center;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 6px #000;position:relative;overflow:hidden}
+.theme-opt.selected{border-color:var(--accent);transform:scale(1.02);box-shadow:0 0 0 2px var(--accent)}
+
+.order-row{background:#F8FAFF;color:#080910;padding:13px;border-radius:14px;margin:10px 0;border-left:5px solid #f59e0b;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.order-row.st-Success{border-left-color:#10b981}
+.order-row.st-Failed{border-left-color:#ef4444}
+.status-btn{flex:1;padding:12px;border:3px solid transparent;border-radius:12px;cursor:pointer;font-weight:800;box-shadow:none}
+.status-btn.on{border-color:#F8FAFF;transform:scale(1.03)}
+
+/* PAGE 1..4 OVERLAYS */
+.steps{display:flex;gap:6px;margin:0 16px 14px;padding-top:14px}
+.steps div{flex:1;height:5px;border-radius:10px;background:rgba(255,255,255,.14)}
+.steps div.on{background:var(--btn-bg)}
+.detail-topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--surface-glass);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border-subtle)}
+.detail-banner{position:relative;height:210px;overflow:hidden;background:var(--banner)}
+.detail-banner img{width:100%;height:100%;object-fit:cover}
+.detail-banner .db-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.82))}
+.detail-banner .db-text{position:absolute;left:18px;bottom:16px;right:18px}
+.detail-banner .db-text h1{font-family:&#39;Orbitron&#39;,sans-serif;font-size:24px;font-weight:800;text-transform:uppercase;color:#fff}
+.detail-banner .db-text p{font-size:11px;letter-spacing:1px;color:var(--accent);margin-top:4px;font-weight:700}
+
+.sold-wrap{padding:14px 16px 0}
+.sold-title{font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sold-title:before{content:&#39;&#39;;width:4px;height:18px;background:var(--accent);border-radius:10px;display:block}
+.sold-scroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.sold-card{min-width:126px;background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:14px;padding:10px;text-align:center}
+.sold-card .s-emoji{font-size:24px}
+.sold-card b{font-size:11px;display:block;margin-top:4px}
+.sold-card small{font-size:10px;color:var(--text-muted)}
+
+.search-player{padding:14px 16px 0}
+.search-player h2{font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.search-player h2:before{content:&#39;&#39;;width:4px;height:18px;background:var(--accent);border-radius:10px;display:block}
+.search-row{display:flex;gap:8px}
+.search-row input{flex:1;background:#F8FAFF!important;color:#080910!important;border:2px solid #F8FAFF;border-radius:12px;padding:12px;font-size:14px;font-weight:700;margin:0}
+.search-row button{white-space:nowrap;background:var(--btn-bg);color:var(--btn-text);padding:12px 18px;font-size:13px;border-radius:12px}
+.verify-card{background:var(--surface-1);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin:12px 0;border:1px solid var(--border-strong)}
+.verify-card .v-left b{color:var(--text);font-size:15px}
+.verify-card .v-left p{color:var(--accent);font-size:12px;margin-top:4px}
+.verify-card .v-arrow{background:none;color:var(--text);font-size:20px;box-shadow:none;padding:4px 2px;cursor:pointer}
+
+.packs-wrap{padding:16px 16px 0}
+.packs-wrap h2{font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.packs-wrap h2:before{content:&#39;&#39;;width:4px;height:18px;background:var(--accent);border-radius:10px;display:block}
+.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.pack{border-radius:16px;border:2px solid var(--border-subtle);background:var(--surface-1);cursor:pointer;overflow:hidden;position:relative;transition:transform .15s,border-color .15s}
+.pack.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),var(--glow)}
+.pack.has-photo{padding:0;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:#080910}
+.pack.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pack.no-photo{padding:16px 12px;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--bg-base);width:24px;height:24px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:900;z-index:3}
+.pack.sel .pk-check{display:flex}
+.trust-box{background:rgba(var(--accent-rgb),.08);border:1px solid var(--border-strong);border-radius:16px;padding:14px;margin:14px 0;font-size:12px;line-height:1.9;color:var(--text)}
+
+.co-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--surface-glass);backdrop-filter:blur(18px);border-bottom:1px solid var(--border-subtle);position:sticky;top:0;z-index:20}
+.co-ssl{display:inline-flex;align-items:center;gap:5px;background:rgba(var(--accent-rgb),.12);border:1px solid var(--border-strong);color:var(--accent);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.co-wrap{padding:14px 16px 32px}
+.co-card{background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.co-account{display:flex;justify-content:space-between;align-items:center}
+.co-verified-pill{background:rgba(var(--accent-rgb),.15);color:var(--accent);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800}
+.co-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13px;color:var(--text-muted)}
+.co-row.total{border-top:1px solid var(--border-subtle);margin-top:6px;padding-top:11px;font-size:16px;font-weight:800;color:var(--text)}
+.co-section-title{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase;margin:14px 0 8px}
+
+.real-card-preview{background:linear-gradient(135deg,#0f172a 0%,#1e293b 52%,#07080a 100%);border-radius:18px;padding:18px;color:#F8FAFF;position:relative;overflow:hidden;border:1px solid var(--border-strong);box-shadow:0 16px 34px rgba(0,0,0,.45);margin:10px 0 12px}
+.rc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rc-chip{width:36px;height:26px;border-radius:6px;background:linear-gradient(135deg,#fde047,#ca8a04)}
+.rc-brand{font-weight:800;font-size:16px;letter-spacing:.05em;font-style:italic}
+.rc-num{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:16px;letter-spacing:2.5px;margin-bottom:16px}
+.rc-bot{display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;text-transform:uppercase}
+.rc-bot b{display:block;color:#fff;font-size:12px;margin-top:2px}
+.co-card-fields{background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.co-card-fields input{background:rgba(0,0,0,.6)!important;border:1px solid var(--border-subtle);color:var(--text)!important;font-family:&#39;JetBrains Mono&#39;,monospace;font-size:14px;padding:11px;margin:4px 0 8px}
+
+.pay-voltra{background:#F8FAFF;color:#080910;border-radius:18px;padding:6px;margin:8px 0 12px;overflow:hidden}
+.pay-row{display:flex;align-items:center;gap:12px;padding:13px 12px;border-bottom:1px solid #e2e8f0;cursor:pointer}
+.pay-row:last-child{border-bottom:0}
+.pay-row.sel{background:#eff6ff;border-radius:12px}
+.pay-logo{width:46px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900}
+.pay-logo.apple{font-size:18px;background:#080910;color:#F8FAFF;border-radius:7px}
+.pay-logo.visa{color:#1a1f71;font-style:italic;font-size:17px}
+.mc-c{width:32px;height:20px;position:relative}
+.mc-c i{position:absolute;width:20px;height:20px;border-radius:50%;top:0}
+.mc-c i:first-child{background:#eb001b;left:0}
+.mc-c i:last-child{background:#f79e1b;opacity:.9;left:12px}
+.pay-radio{width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.pay-row.sel .pay-radio{border-color:#080910}
+.pay-row.sel .pay-radio:after{content:&#39;&#39;;width:12px;height:12px;border-radius:50%;background:#080910;display:block}
+.co-pay-btn{width:100%;padding:16px;font-size:16px;font-weight:800;border-radius:16px;background:var(--btn-bg);color:var(--btn-text);box-shadow:var(--glow)}
+.co-trust-bar{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--text-muted)}
+
+.confirmModal{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.confirmModal.show{display:flex}
+.confirmBox{background:#F8FAFF;color:#080910;border-radius:22px;padding:22px;width:100%;max-width:340px;text-align:center}
+.c-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #cbd5e1;font-size:13px}
+.c-row span{color:#64748b}
+
+.printerTop{background:#1e293b;border-radius:16px 16px 0 0;padding:14px 14px 0;text-align:center}
+.printerTop:before{content:&#39;&#39;;display:block;width:60px;height:6px;background:#475569;border-radius:10px;margin:0 auto 10px}
+.printerBody{background:#0f172a;border-radius:12px;padding:10px;display:flex;justify-content:center;gap:6px;align-items:center}
+.printerBody i{width:8px;height:8px;border-radius:50%;display:block}
+.printerSlot{background:#000;height:14px;margin:10px 0 0;border-radius:10px 10px 0 0;position:relative;z-index:5}
+.receiptWrap2{background:transparent;overflow:hidden;padding:0 14px 14px}
+.receiptPaper2{background:#fff;color:#0f172a;padding:18px 15px;transform:translateY(-110%);transition:transform 1.8s ease;position:relative;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.receiptPaper2.show{transform:translateY(0)}
+.r-row2{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;color:#0f172a}
+.r-row2 span{color:#64748b;font-size:12px}
+.stamp{position:absolute;right:20px;top:0;width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;transform:rotate(-18deg) scale(2.8);opacity:0;z-index:5;background:rgba(255,255,255,.78)}
+.stamp.show{animation:stampThap .6s ease forwards}
+@keyframes stampThap{0%{transform:rotate(-18deg) scale(2.8);opacity:0}60%{transform:rotate(-18deg) scale(.9);opacity:1}100%{transform:rotate(-18deg) scale(1);opacity:1}}
+.stamp.paid{border:4px double #087443;color:#087443}.stamp.pending{border:4px double #8a5b00;color:#8a5b00}.stamp.failed{border:4px double #b4232a;color:#b4232a}
+.barcode2{height:43px;margin-top:10px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px)}
+
+/* FOOTER */
+footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid var(--border-subtle)}
+.foot-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;align-items:start}
+.foot-left h2{font-family:&#39;Orbitron&#39;,sans-serif;font-size:18px;margin-bottom:8px;color:var(--text)}
+.foot-left p,.foot-right p{color:var(--text-muted);font-size:12.5px;line-height:1.55}
+.foot-right h4{font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:15px;color:var(--text);margin-bottom:6px}
+.cs-btn{margin-top:12px;background:var(--btn-bg);color:var(--btn-text);padding:10px 18px;border-radius:12px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.pay span{background:rgba(255,255,255,0.06);color:var(--text);border:1px solid var(--border-subtle);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700}
+.contact-box{background:var(--surface-1);border:1px solid var(--border-subtle);padding:14px 16px;border-radius:16px}
+.contact-box p{color:var(--text-muted);font-size:12px;line-height:1.85}
+.bottom{border-top:1px solid var(--border-subtle);margin-top:22px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--text-muted);font-size:11px}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width:1180px){
+  .workspace-split{grid-template-columns:1fr}
+  .right-checkout-dock{position:static}
+}
+@media (max-width:960px){
+  .app-shell{grid-template-columns:1fr}
+  .app-sidebar{position:fixed;left:0;top:0;bottom:0;width:268px;transform:translateX(-105%);transition:transform .28s ease}
+  .app-sidebar.open{transform:translateX(0);display:flex}
+  .mobile-menu-btn{display:inline-flex}
+  .horiz-nav,.live{display:none}
+  header.top-header{padding:11px 14px}
+  .workspace-split{padding:14px 14px 28px}
+  .hero-c1{grid-template-columns:1fr;padding:20px}
+  .hero-3d-stage{height:210px}
+  .membership-sec{grid-template-columns:1fr}
+  .trust-strip,.foot-top{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .hero-title{font-size:22px}
+  .concept-switcher .cs-pill{padding:5px 8px;font-size:9px}
+  .card-game .top{height:106px}
+}
+">
+:root{
+  --bg-base:#07080A;
+  --surface-1:rgba(15,17,22,0.90);
+  --surface-2:rgba(22,25,32,0.82);
+  --surface-glass:rgba(14,16,21,0.84);
+  --accent:#A3E635;
+  --accent-2:#4ADE80;
+  --accent-rgb:163,230,53;
+  --text:#F5F7FA;
+  --text-muted:rgba(245,247,250,0.68);
+  --border-subtle:rgba(245,247,250,0.09);
+  --border-strong:rgba(163,230,53,0.38);
+  --bg:radial-gradient(950px 520px at 22% -8%, rgba(163,230,53,0.12) 0%, transparent 60%), radial-gradient(820px 500px at 90% 15%, rgba(74,222,128,0.08) 0%, transparent 55%), #07080A;
+  --banner:linear-gradient(135deg,#A3E635,#22C55E,#10B981);
+  --btn-bg:linear-gradient(135deg,#84CC16,#22C55E);
+  --btn-text:#07080A;
+  --glow:0 10px 32px rgba(163,230,53,0.26);
+  --sidebar-bg:rgba(9,10,13,0.94);
+  --checkout-bg:linear-gradient(165deg,rgba(19,22,28,0.96),rgba(10,12,16,0.98));
+  --card-bg:rgba(16,18,24,0.86);
+  --card-border:rgba(245,247,250,0.10);
+  --grid-color:rgba(163,230,53,0.05);
+  --orb1:rgba(163,230,53,0.18);
+  --orb2:rgba(34,197,94,0.14);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+h1,h2,.font-orbitron{font-family:'Orbitron','Space Grotesk',sans-serif;letter-spacing:.02em}
+h3,h4,.font-display{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono',monospace}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  background-color:var(--bg-base);
+  background-attachment:fixed;
+  color:var(--text);
+  min-height:1024px;
+  overflow-x:hidden;
+  position:relative;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* AMBIENT ARCHITECTURAL LAYER */
+.ambient-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient-canvas::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.024) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.024) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(ellipse at 50% 28%,rgba(0,0,0,0.85) 12%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 28%,rgba(0,0,0,0.85) 12%,transparent 78%);
+}
+.ambient-orb{position:absolute;border-radius:50%;filter:blur(95px);opacity:0.42;animation:ambientFloat 14s ease-in-out infinite alternate}
+.ambient-orb.a1{width:420px;height:420px;top:-120px;left:18%;background:var(--orb1)}
+.ambient-orb.a2{width:380px;height:380px;top:30%;right:-90px;background:var(--orb2);animation-delay:-6s}
+@keyframes ambientFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(28px,-22px,0) scale(1.1)}}
+
+/* ================= APP SHELL (CONCEPT 1 SIDEBAR + CENTER + RIGHT CHECKOUT) ================= */
+.app-shell{
+  position:relative;z-index:2;
+  display:grid;
+  grid-template-columns:252px minmax(0,1fr);
+  min-height:1024px;
+}
+body.concept-2 .app-shell{
+  grid-template-columns:1fr;
+}
+
+/* LEFT ARCHITECTURAL SIDEBAR (CONCEPT 1 ONLY ON DESKTOP) */
+.app-sidebar{
+  position:sticky;top:0;height:1024px;overflow-y:auto;
+  background:var(--sidebar-bg);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-right:1px solid var(--border-subtle);
+  padding:20px 15px;
+  display:flex;flex-direction:column;gap:20px;
+  z-index:60;scrollbar-width:none;
+}
+body.concept-2 .app-sidebar{display:none}
+body.concept-2 .app-sidebar.open{display:flex}
+
+.sidebar-brand{
+  display:flex;align-items:center;gap:12px;padding:11px;border-radius:16px;
+  background:linear-gradient(145deg,rgba(var(--accent-rgb),0.10),rgba(255,255,255,0.02));
+  border:1px solid var(--border-strong);cursor:pointer;
+}
+#logo,.horiz-logo{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,#11151d,#090b10);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:15px;color:var(--accent);
+  box-shadow:0 0 20px rgba(var(--accent-rgb),0.22);
+  flex-shrink:0;border:1.5px solid var(--border-strong);user-select:none;
+}
+#logo img,.horiz-logo img{width:100%;height:100%;object-fit:cover}
+#storeTitle{min-width:0;cursor:pointer;user-select:none}
+#storeTitle h2{font-family:'Orbitron',sans-serif;color:var(--text);font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#storeTitle small{color:var(--text-muted);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+
+.sidebar-section-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);padding:0 10px;margin-bottom:6px}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px}
+.side-link{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;
+  background:transparent;border:1px solid transparent;box-shadow:none;
+  color:var(--text-muted);font-size:13px;font-weight:500;cursor:pointer;text-align:left;
+  transition:all .2s ease;position:relative;
+}
+.side-link:hover{background:rgba(255,255,255,0.04);color:var(--text)}
+.side-link.active{
+  background:linear-gradient(90deg,rgba(var(--accent-rgb),0.14),rgba(var(--accent-rgb),0.02));
+  border-color:var(--border-strong);color:var(--text);font-weight:600;
+}
+.side-link.active::before{
+  content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 4px 4px 0;
+  background:var(--accent);box-shadow:0 0 10px var(--accent);
+}
+.side-link .sl-left{display:flex;align-items:center;gap:10px}
+.side-ico{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+.side-count{
+  font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 7px;border-radius:99px;
+  background:rgba(255,255,255,0.06);color:var(--text-muted);
+}
+
+.sidebar-telemetry{
+  margin-top:auto;padding:14px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(var(--accent-rgb),0.08),rgba(10,12,16,0.92));
+  border:1px solid var(--border-subtle);
+}
+.tele-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tele-head span{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;color:var(--text)}
+.tele-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tele-stat{background:rgba(0,0,0,0.45);border:1px solid var(--border-subtle);border-radius:10px;padding:8px}
+.tele-stat b{display:block;font-family:'Orbitron',sans-serif;font-size:12px;color:var(--accent)}
+.tele-stat small{font-size:10px;color:var(--text-muted)}
+
+.sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);z-index:55}
+.sidebar-backdrop.show{display:block}
+
+/* ================= TOP HEADER & HORIZONTAL NAV (CONCEPT 2) ================= */
+.main-stage{min-width:0;display:flex;flex-direction:column}
+header.top-header{
+  padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--surface-glass);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border-subtle);
+  position:sticky;top:0;z-index:50;
+}
+.header-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.mobile-menu-btn{
+  display:none;width:40px;height:40px;padding:0;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.06);border:1px solid var(--border-subtle);
+  border-radius:12px;color:var(--text);font-size:18px;box-shadow:none;flex-shrink:0;
+}
+.horiz-brand{display:none;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+body.concept-2 .horiz-brand{display:flex}
+.horiz-brand b{font-family:'Orbitron',sans-serif;font-size:14px;color:var(--text);letter-spacing:.04em}
+.horiz-nav{display:none;align-items:center;gap:6px;margin-left:10px}
+body.concept-2 .horiz-nav{display:flex}
+.horiz-link{
+  padding:7px 12px;border-radius:10px;background:transparent;border:1px solid transparent;
+  color:var(--text-muted);font-size:12px;font-weight:600;box-shadow:none;white-space:nowrap;
+}
+.horiz-link:hover,.horiz-link.active{
+  background:rgba(var(--accent-rgb),0.12);border-color:var(--border-strong);color:var(--text);
+}
+
+.search{
+  flex:1;max-width:360px;margin:0;
+  background:rgba(0,0,0,0.42);padding:9px 13px;border-radius:12px;
+  color:var(--text-muted);font-size:13px;border:1px solid var(--border-subtle);
+  display:flex;align-items:center;gap:9px;transition:border-color .2s,box-shadow .2s;
+}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),0.14)}
+.search input{background:transparent!important;border:0!important;padding:0!important;margin:0!important;color:var(--text)!important;font-size:13px;outline:none;width:100%;font-weight:500}
+.search input::placeholder{color:var(--text-muted)}
+.search-kbd{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,0.06);border:1px solid var(--border-subtle);color:var(--text-muted)}
+
+.header-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+/* DESIGN DIRECTION SWITCHER */
+.concept-switcher{
+  display:inline-flex;align-items:center;padding:3px;border-radius:12px;
+  background:rgba(0,0,0,0.52);border:1px solid var(--border-subtle);gap:3px;
+}
+.cs-pill{
+  padding:6px 11px;border-radius:9px;background:transparent;border:0;box-shadow:none;
+  color:var(--text-muted);font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.cs-pill.active{
+  background:var(--btn-bg);color:var(--btn-text);box-shadow:var(--glow);
+}
+.live{
+  background:rgba(var(--accent-rgb),0.12);color:var(--accent);
+  border:1px solid var(--border-strong);padding:6px 11px;border-radius:99px;
+  font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;
+  display:flex;align-items:center;gap:6px;
+}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulseDot 1.6s infinite}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+/* ================= WORKSPACE BODY: CENTER STORE + RIGHT CHECKOUT DOCK ================= */
+.workspace-split{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 360px;
+  gap:22px;
+  padding:22px 24px 36px;
+  align-items:start;
+}
+.center-column{min-width:0;display:flex;flex-direction:column;gap:24px}
+
+/* CONCEPT 1 HERO: CINEMATIC 3D CONTROLLER ON FUTURISTIC CIRCULAR PLATFORM */
+.hero-c1{
+  border-radius:24px;
+  background:linear-gradient(145deg,#0E1015 0%,#08090C 60%,#12161E 100%);
+  border:1px solid var(--border-strong);
+  box-shadow:0 24px 60px rgba(0,0,0,0.65),inset 0 1px 0 rgba(255,255,255,0.08);
+  padding:28px;
+  display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;
+  position:relative;overflow:hidden;min-height:330px;
+}
+.hero-c1::before{
+  content:'';position:absolute;top:-60px;right:-40px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--accent-rgb),0.16),transparent 68%);pointer-events:none;
+}
+body.concept-2 .hero-c1{display:none}
+.hero-3d-stage{
+  position:relative;height:270px;display:flex;align-items:center;justify-content:center;
+}
+#threeControllerCanvas{width:100%;height:100%;display:block;cursor:grab;position:relative;z-index:2}
+#threeControllerCanvas:active{cursor:grabbing}
+.holo-platform-ring{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%) rotateX(72deg);
+  width:210px;height:210px;border-radius:50%;
+  border:2px solid rgba(var(--accent-rgb),0.45);
+  box-shadow:0 0 36px rgba(var(--accent-rgb),0.3),inset 0 0 28px rgba(var(--accent-rgb),0.18);
+  pointer-events:none;z-index:1;
+}
+.holo-drag-hint{
+  position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);
+  background:rgba(0,0,0,0.65);border:1px solid var(--border-subtle);padding:3px 9px;border-radius:99px;z-index:3;
+  white-space:nowrap;
+}
+
+/* CONCEPT 2 HERO: MIDNIGHT BLUE MARKETPLACE + 3D GAMING CHARACTER */
+.hero-c2{
+  display:none;
+  border-radius:26px;
+  background:linear-gradient(125deg,#04091A 0%,#0B193D 55%,#07122E 100%);
+  border:1px solid rgba(59,130,246,0.38);
+  box-shadow:0 26px 64px rgba(0,0,0,0.6),0 0 40px rgba(0,212,255,0.12);
+  padding:34px;position:relative;overflow:hidden;min-height:330px;
+  align-items:center;
+}
+body.concept-2 .hero-c2{display:flex}
+.hero-c2-art{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:0.92;
+}
+.hero-c2-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(4,8,22,0.96) 0%,rgba(4,8,22,0.82) 48%,rgba(4,8,22,0.18) 100%);
+  z-index:1;
+}
+.hero-c2-copy{position:relative;z-index:2;max-width:520px}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;
+  background:rgba(0,0,0,0.72);border:1px solid var(--border-strong);
+  color:var(--accent);font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;
+}
+.hero-title{
+  font-family:'Orbitron','Space Grotesk',sans-serif;font-weight:800;font-size:30px;line-height:1.18;
+  color:var(--text);text-shadow:0 6px 26px rgba(0,0,0,0.65);
+}
+.hero-sub{margin-top:12px;color:var(--text-muted);font-size:13.5px;line-height:1.55;max-width:460px}
+.hero-actions{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hero-cta-primary{
+  padding:12px 22px;border-radius:12px;background:var(--btn-bg);color:var(--btn-text);
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;
+  box-shadow:var(--glow);border:1px solid rgba(255,255,255,0.22);
+}
+.hero-cta-ghost{
+  padding:12px 18px;border-radius:12px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--border-subtle);color:var(--text);font-size:13px;font-weight:600;box-shadow:none;
+}
+
+/* CATEGORY CHIPS & SECTION HEADERS */
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.filters button{
+  white-space:nowrap;padding:9px 16px;border-radius:11px;border:1px solid var(--border-subtle);
+  background:var(--surface-1);color:var(--text-muted);cursor:pointer;box-shadow:none;
+  font-size:12px;font-weight:600;transition:all .2s;
+}
+.filters button:hover{border-color:var(--border-strong);color:var(--text)}
+.filters button.active{
+  background:var(--btn-bg);color:var(--btn-text);font-weight:700;border-color:transparent;box-shadow:var(--glow);
+}
+
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+h3.sec{margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
+.sec-accent-bar{width:4px;height:20px;border-radius:99px;background:var(--accent);box-shadow:0 0 12px var(--accent);display:inline-block}
+.sec-sub{font-size:12px;color:var(--text-muted)}
+
+/* GAME CARDS WITH MOUSE-FOLLOW SPOTLIGHT & 3D TILT */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body.concept-2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-game{
+  background:var(--card-bg);backdrop-filter:blur(16px);border:1px solid var(--card-border);
+  border-radius:18px;overflow:hidden;cursor:pointer;position:relative;display:flex;flex-direction:column;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,box-shadow .24s;
+  transform-style:preserve-3d;
+}
+.card-game::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(var(--accent-rgb),0.16),transparent 65%);
+}
+.card-game:hover::after{opacity:1}
+.card-game:hover{border-color:var(--border-strong);box-shadow:0 18px 36px rgba(0,0,0,0.48),0 0 0 1px rgba(var(--accent-rgb),0.18)}
+.card-game .top{height:132px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;position:relative;background:#08090c}
+.card-game .top img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .45s ease}
+.card-game:hover .top img{transform:scale(1.07)}
+.card-game .top .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.10) 0%,rgba(0,0,0,0.82) 100%)}
+.card-game .top .emoji{font-size:36px;position:relative;z-index:2}
+.card-game .top .cat-pill{
+  position:absolute;bottom:9px;left:9px;z-index:2;font-size:10px;background:rgba(0,0,0,0.78);
+  padding:3px 9px;border-radius:99px;color:var(--text);font-weight:600;border:1px solid var(--border-subtle);
+}
+.card-game .inner{padding:13px 14px 14px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.badge{
+  display:inline-block;align-self:flex-start;background:rgba(var(--accent-rgb),0.15);
+  border:1px solid var(--border-strong);color:var(--accent);font-family:'Orbitron',sans-serif;
+  font-size:9px;padding:3px 8px;border-radius:99px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.card-game b{font-family:'Space Grotesk',sans-serif;font-size:14.5px;display:block;margin:7px 0 2px;font-weight:700;color:var(--text)}
+.card-game small{color:var(--text-muted);font-size:11px;display:block}
+.card-game .price-cta{
+  font-size:12px;margin-top:11px;padding-top:9px;border-top:1px solid var(--border-subtle);
+  font-weight:700;color:var(--accent);display:flex;align-items:center;justify-content:space-between;
+}
+.card-game .price-cta .buy-pill{
+  font-size:11px;padding:5px 10px;border-radius:8px;background:rgba(var(--accent-rgb),0.14);
+  border:1px solid var(--border-strong);color:var(--text);transition:all .2s;
+}
+.card-game:hover .price-cta .buy-pill{background:var(--btn-bg);color:var(--btn-text);border-color:transparent}
+
+/* CONCEPT 2 EXCLUSIVE: PREMIUM MEMBERSHIP SECTION */
+.membership-sec{
+  display:none;
+  border-radius:22px;padding:24px;
+  background:linear-gradient(135deg,rgba(15,32,76,0.92),rgba(7,15,38,0.96));
+  border:1px solid rgba(59,130,246,0.42);
+  box-shadow:0 20px 48px rgba(0,0,0,0.45);
+  grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;
+}
+body.concept-2 .membership-sec{display:grid}
+.mem-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;
+  background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.42);
+  color:#38BDF8;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;margin-bottom:10px;
+}
+.mem-perks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mem-perk{background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:9px 11px;font-size:11.5px;color:var(--text)}
+.mem-card-cta{
+  background:rgba(4,10,26,0.75);border:1px solid rgba(56,189,248,0.32);
+  border-radius:18px;padding:18px;text-align:center;
+}
+
+/* TRUST ARCHITECTURE STRIP */
+.trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trust-tile{
+  background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:16px;padding:15px 16px;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.trust-ico{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:17px;background:rgba(var(--accent-rgb),0.12);border:1px solid var(--border-strong);color:var(--accent);
+}
+.trust-tile b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13.5px;color:var(--text)}
+.trust-tile p{font-size:11.5px;color:var(--text-muted);margin-top:3px;line-height:1.45;text-wrap:balance}
+
+/* ================= RIGHT-SIDE CHECKOUT INTERFACE (CONCEPT 1 METALLIC GLASS & CONCEPT 2 SAPPHIRE PANEL) ================= */
+.right-checkout-dock{
+  position:sticky;top:82px;
+  border-radius:22px;
+  background:var(--checkout-bg);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid var(--border-strong);
+  box-shadow:0 24px 60px rgba(0,0,0,0.62),inset 0 1px 0 rgba(255,255,255,0.12);
+  padding:18px;
+  display:flex;flex-direction:column;gap:14px;
+}
+body.concept-2 .right-checkout-dock{
+  background:linear-gradient(165deg,rgba(10,22,52,0.94),rgba(5,11,28,0.97));
+  border-color:rgba(56,189,248,0.42);
+}
+.dock-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-subtle)}
+.dock-head h4{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
+.dock-ssl{font-size:10px;font-weight:700;color:var(--accent);background:rgba(var(--accent-rgb),0.12);border:1px solid var(--border-strong);padding:3px 8px;border-radius:99px}
+
+.dock-game-pill{
+  display:flex;align-items:center;gap:11px;padding:10px;border-radius:14px;
+  background:rgba(0,0,0,0.42);border:1px solid var(--border-subtle);
+}
+.dock-game-pill img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.dock-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:5px;display:block}
+.dock-select,.dock-input{
+  width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--border-subtle);
+  background:rgba(0,0,0,0.52);color:var(--text);font-size:12.5px;outline:none;margin:0;
+}
+.dock-select:focus,.dock-input:focus{border-color:var(--accent)}
+
+.dock-uid-row{display:flex;gap:7px}
+.dock-verify-btn{
+  padding:0 13px;border-radius:11px;background:var(--btn-bg);color:var(--btn-text);
+  font-size:11.5px;font-weight:800;white-space:nowrap;box-shadow:none;
+}
+.dock-pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dock-pay-chip{
+  padding:8px 6px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);
+  color:var(--text-muted);font-size:11px;font-weight:700;text-align:center;cursor:pointer;box-shadow:none;
+  transition:all .18s;
+}
+.dock-pay-chip.sel{
+  background:rgba(var(--accent-rgb),0.16);border-color:var(--accent);color:var(--text);
+  box-shadow:0 0 14px rgba(var(--accent-rgb),0.2);
+}
+.dock-promo-row{display:flex;gap:7px}
+.dock-summary{
+  background:rgba(0,0,0,0.42);border:1px solid var(--border-subtle);border-radius:13px;padding:11px 13px;
+  display:flex;flex-direction:column;gap:6px;font-size:12px;
+}
+.dock-sum-row{display:flex;justify-content:space-between;color:var(--text-muted)}
+.dock-sum-row.total{border-top:1px solid var(--border-subtle);padding-top:8px;margin-top:2px;font-size:14px;font-weight:800;color:var(--text)}
+.dock-cta{
+  width:100%;padding:13px;border-radius:13px;background:var(--btn-bg);color:var(--btn-text);
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;box-shadow:var(--glow);
+}
+
+/* FORM CONTROLS & OVERLAYS (PRESERVED & UNIFIED) */
+label{font-size:12px;font-weight:600;color:var(--accent);display:block;margin-top:4px}
+input,textarea,select{width:100%;padding:11px 12px;margin:5px 0 10px;border-radius:12px;border:1px solid var(--border-subtle);background:rgba(0,0,0,.55);color:var(--text);outline:none;font-size:13px}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+button{padding:10px 16px;border:0;border-radius:12px;background:var(--btn-bg);color:var(--btn-text);font-weight:700;cursor:pointer;box-shadow:var(--glow);font-size:13px;transition:transform .15s,opacity .15s}
+button:active{transform:scale(.97)}
+.btn-green{background:var(--btn-bg);color:var(--btn-text);width:100%;padding:13px}
+.btn-red{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;padding:6px 10px;font-size:12px;box-shadow:none}
+.btn-small{background:rgba(255,255,255,.10);color:var(--text);padding:7px 11px;font-size:11px;box-shadow:none;border:1px solid var(--border-subtle)}
+.btn-save{background:var(--text);color:var(--bg-base);width:100%;padding:12px;box-shadow:none;margin-top:6px;font-weight:800}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.45);padding:11px 13px;border-radius:12px;margin:6px 0;border:1px solid var(--border-subtle)}
+.toggle-row input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+
+.overlayPage{display:none;position:fixed;inset:0;background:var(--bg-base);z-index:1000;overflow-y:auto}
+.pageBox{max-width:740px;margin:0 auto;background:var(--bg);background-attachment:fixed;min-height:1024px;padding-bottom:36px;border-left:1px solid var(--border-subtle);border-right:1px solid var(--border-subtle)}
+#adminPage .pageBox{max-width:960px}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--surface-glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-subtle);position:sticky;top:0;z-index:30}
+.admin-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 18px;scrollbar-width:none;background:rgba(0,0,0,.45);border-bottom:1px solid var(--border-subtle)}
+.admin-tab{white-space:nowrap;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--text-muted);font-size:12px;font-weight:700;box-shadow:none;border:1px solid var(--border-subtle)}
+.admin-tab.on{background:var(--btn-bg);color:var(--btn-text);border-color:transparent;box-shadow:var(--glow)}
+.admin-body{padding:16px 18px}
+.admin-sec{display:none}
+.admin-sec.on{display:block}
+.admin-card{background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:18px;padding:16px;margin-bottom:14px}
+.storage-pill{background:rgba(var(--accent-rgb),.12);border:1px solid var(--border-strong);color:var(--accent);padding:9px 12px;border-radius:12px;font-size:11px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+
+.layout-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.layout-opt{background:rgba(0,0,0,.48);border:2px solid var(--border-subtle);border-radius:16px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .2s}
+.layout-opt.selected{border-color:var(--accent);background:rgba(var(--accent-rgb),.10)}
+.layout-mini{width:54px;height:44px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid var(--border-subtle);padding:4px;display:grid;gap:3px;flex-shrink:0}
+.layout-mini i{background:var(--accent);border-radius:3px;opacity:.85;display:block}
+.layout-opt b{display:block;font-size:13px;color:var(--text);margin-bottom:2px}
+.layout-opt small{font-size:11px;color:var(--text-muted);display:block}
+
+.game-edit{background:var(--surface-1);padding:14px;border-radius:16px;margin:12px 0;border:1px solid var(--border-subtle)}
+.game-edit .preview{width:100%;height:105px;border-radius:12px;overflow:hidden;background:#080910;display:flex;align-items:center;justify-content:center;margin:6px 0}
+.game-edit .preview img{width:100%;height:100%;object-fit:cover}
+.pack-edit{background:rgba(var(--accent-rgb),.08);border:1.5px solid var(--border-strong);padding:12px;border-radius:14px;margin:10px 0}
+.pack-edit .p-thumb{width:100%;height:120px;border-radius:10px;overflow:hidden;background:#080910;display:flex;align-items:center;justify-content:center;margin:6px 0;border:1px dashed var(--border-subtle)}
+.pack-edit .p-thumb img{width:100%;height:100%;object-fit:cover}
+.banner-item{position:relative;border-radius:12px;overflow:hidden;height:90px;background:#080910;border:1px solid var(--border-subtle)}
+.banner-item img{width:100%;height:100%;object-fit:cover}
+.banner-item button{position:absolute;top:6px;right:6px;background:#ef4444;color:#fff;padding:5px 9px;font-size:11px;box-shadow:none}
+.row2{display:flex;gap:8px}.row2 input{flex:1}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.theme-opt{padding:14px 10px;border-radius:16px;border:2px solid var(--border-subtle);cursor:pointer;text-align:center;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 6px #000;position:relative;overflow:hidden}
+.theme-opt.selected{border-color:var(--accent);transform:scale(1.02);box-shadow:0 0 0 2px var(--accent)}
+
+.order-row{background:#F8FAFF;color:#080910;padding:13px;border-radius:14px;margin:10px 0;border-left:5px solid #f59e0b;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.order-row.st-Success{border-left-color:#10b981}
+.order-row.st-Failed{border-left-color:#ef4444}
+.status-btn{flex:1;padding:12px;border:3px solid transparent;border-radius:12px;cursor:pointer;font-weight:800;box-shadow:none}
+.status-btn.on{border-color:#F8FAFF;transform:scale(1.03)}
+
+/* PAGE 1..4 OVERLAYS */
+.steps{display:flex;gap:6px;margin:0 16px 14px;padding-top:14px}
+.steps div{flex:1;height:5px;border-radius:10px;background:rgba(255,255,255,.14)}
+.steps div.on{background:var(--btn-bg)}
+.detail-topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--surface-glass);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border-subtle)}
+.detail-banner{position:relative;height:210px;overflow:hidden;background:var(--banner)}
+.detail-banner img{width:100%;height:100%;object-fit:cover}
+.detail-banner .db-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.82))}
+.detail-banner .db-text{position:absolute;left:18px;bottom:16px;right:18px}
+.detail-banner .db-text h1{font-family:'Orbitron',sans-serif;font-size:24px;font-weight:800;text-transform:uppercase;color:#fff}
+.detail-banner .db-text p{font-size:11px;letter-spacing:1px;color:var(--accent);margin-top:4px;font-weight:700}
+
+.sold-wrap{padding:14px 16px 0}
+.sold-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sold-title:before{content:'';width:4px;height:18px;background:var(--accent);border-radius:10px;display:block}
+.sold-scroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.sold-card{min-width:126px;background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:14px;padding:10px;text-align:center}
+.sold-card .s-emoji{font-size:24px}
+.sold-card b{font-size:11px;display:block;margin-top:4px}
+.sold-card small{font-size:10px;color:var(--text-muted)}
+
+.search-player{padding:14px 16px 0}
+.search-player h2{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.search-player h2:before{content:'';width:4px;height:18px;background:var(--accent);border-radius:10px;display:block}
+.search-row{display:flex;gap:8px}
+.search-row input{flex:1;background:#F8FAFF!important;color:#080910!important;border:2px solid #F8FAFF;border-radius:12px;padding:12px;font-size:14px;font-weight:700;margin:0}
+.search-row button{white-space:nowrap;background:var(--btn-bg);color:var(--btn-text);padding:12px 18px;font-size:13px;border-radius:12px}
+.verify-card{background:var(--surface-1);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin:12px 0;border:1px solid var(--border-strong)}
+.verify-card .v-left b{color:var(--text);font-size:15px}
+.verify-card .v-left p{color:var(--accent);font-size:12px;margin-top:4px}
+.verify-card .v-arrow{background:none;color:var(--text);font-size:20px;box-shadow:none;padding:4px 2px;cursor:pointer}
+
+.packs-wrap{padding:16px 16px 0}
+.packs-wrap h2{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.packs-wrap h2:before{content:'';width:4px;height:18px;background:var(--accent);border-radius:10px;display:block}
+.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.pack{border-radius:16px;border:2px solid var(--border-subtle);background:var(--surface-1);cursor:pointer;overflow:hidden;position:relative;transition:transform .15s,border-color .15s}
+.pack.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),var(--glow)}
+.pack.has-photo{padding:0;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:#080910}
+.pack.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pack.no-photo{padding:16px 12px;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--bg-base);width:24px;height:24px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:900;z-index:3}
+.pack.sel .pk-check{display:flex}
+.trust-box{background:rgba(var(--accent-rgb),.08);border:1px solid var(--border-strong);border-radius:16px;padding:14px;margin:14px 0;font-size:12px;line-height:1.9;color:var(--text)}
+
+.co-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--surface-glass);backdrop-filter:blur(18px);border-bottom:1px solid var(--border-subtle);position:sticky;top:0;z-index:20}
+.co-ssl{display:inline-flex;align-items:center;gap:5px;background:rgba(var(--accent-rgb),.12);border:1px solid var(--border-strong);color:var(--accent);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700}
+.co-wrap{padding:14px 16px 32px}
+.co-card{background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.co-account{display:flex;justify-content:space-between;align-items:center}
+.co-verified-pill{background:rgba(var(--accent-rgb),.15);color:var(--accent);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800}
+.co-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13px;color:var(--text-muted)}
+.co-row.total{border-top:1px solid var(--border-subtle);margin-top:6px;padding-top:11px;font-size:16px;font-weight:800;color:var(--text)}
+.co-section-title{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase;margin:14px 0 8px}
+
+.real-card-preview{background:linear-gradient(135deg,#0f172a 0%,#1e293b 52%,#07080a 100%);border-radius:18px;padding:18px;color:#F8FAFF;position:relative;overflow:hidden;border:1px solid var(--border-strong);box-shadow:0 16px 34px rgba(0,0,0,.45);margin:10px 0 12px}
+.rc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rc-chip{width:36px;height:26px;border-radius:6px;background:linear-gradient(135deg,#fde047,#ca8a04)}
+.rc-brand{font-weight:800;font-size:16px;letter-spacing:.05em;font-style:italic}
+.rc-num{font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:2.5px;margin-bottom:16px}
+.rc-bot{display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;text-transform:uppercase}
+.rc-bot b{display:block;color:#fff;font-size:12px;margin-top:2px}
+.co-card-fields{background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.co-card-fields input{background:rgba(0,0,0,.6)!important;border:1px solid var(--border-subtle);color:var(--text)!important;font-family:'JetBrains Mono',monospace;font-size:14px;padding:11px;margin:4px 0 8px}
+
+.pay-voltra{background:#F8FAFF;color:#080910;border-radius:18px;padding:6px;margin:8px 0 12px;overflow:hidden}
+.pay-row{display:flex;align-items:center;gap:12px;padding:13px 12px;border-bottom:1px solid #e2e8f0;cursor:pointer}
+.pay-row:last-child{border-bottom:0}
+.pay-row.sel{background:#eff6ff;border-radius:12px}
+.pay-logo{width:46px;height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900}
+.pay-logo.apple{font-size:18px;background:#080910;color:#F8FAFF;border-radius:7px}
+.pay-logo.visa{color:#1a1f71;font-style:italic;font-size:17px}
+.mc-c{width:32px;height:20px;position:relative}
+.mc-c i{position:absolute;width:20px;height:20px;border-radius:50%;top:0}
+.mc-c i:first-child{background:#eb001b;left:0}
+.mc-c i:last-child{background:#f79e1b;opacity:.9;left:12px}
+.pay-radio{width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.pay-row.sel .pay-radio{border-color:#080910}
+.pay-row.sel .pay-radio:after{content:'';width:12px;height:12px;border-radius:50%;background:#080910;display:block}
+.co-pay-btn{width:100%;padding:16px;font-size:16px;font-weight:800;border-radius:16px;background:var(--btn-bg);color:var(--btn-text);box-shadow:var(--glow)}
+.co-trust-bar{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--text-muted)}
+
+.confirmModal{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.confirmModal.show{display:flex}
+.confirmBox{background:#F8FAFF;color:#080910;border-radius:22px;padding:22px;width:100%;max-width:340px;text-align:center}
+.c-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #cbd5e1;font-size:13px}
+.c-row span{color:#64748b}
+
+.printerTop{background:#1e293b;border-radius:16px 16px 0 0;padding:14px 14px 0;text-align:center}
+.printerTop:before{content:'';display:block;width:60px;height:6px;background:#475569;border-radius:10px;margin:0 auto 10px}
+.printerBody{background:#0f172a;border-radius:12px;padding:10px;display:flex;justify-content:center;gap:6px;align-items:center}
+.printerBody i{width:8px;height:8px;border-radius:50%;display:block}
+.printerSlot{background:#000;height:14px;margin:10px 0 0;border-radius:10px 10px 0 0;position:relative;z-index:5}
+.receiptWrap2{background:transparent;overflow:hidden;padding:0 14px 14px}
+.receiptPaper2{background:#fff;color:#0f172a;padding:18px 15px;transform:translateY(-110%);transition:transform 1.8s ease;position:relative;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.receiptPaper2.show{transform:translateY(0)}
+.r-row2{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;color:#0f172a}
+.r-row2 span{color:#64748b;font-size:12px}
+.stamp{position:absolute;right:20px;top:0;width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;transform:rotate(-18deg) scale(2.8);opacity:0;z-index:5;background:rgba(255,255,255,.78)}
+.stamp.show{animation:stampThap .6s ease forwards}
+@keyframes stampThap{0%{transform:rotate(-18deg) scale(2.8);opacity:0}60%{transform:rotate(-18deg) scale(.9);opacity:1}100%{transform:rotate(-18deg) scale(1);opacity:1}}
+.stamp.paid{border:4px double #087443;color:#087443}.stamp.pending{border:4px double #8a5b00;color:#8a5b00}.stamp.failed{border:4px double #b4232a;color:#b4232a}
+.barcode2{height:43px;margin-top:10px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px)}
+
+/* FOOTER */
+footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid var(--border-subtle)}
+.foot-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;align-items:start}
+.foot-left h2{font-family:'Orbitron',sans-serif;font-size:18px;margin-bottom:8px;color:var(--text)}
+.foot-left p,.foot-right p{color:var(--text-muted);font-size:12.5px;line-height:1.55}
+.foot-right h4{font-family:'Space Grotesk',sans-serif;font-size:15px;color:var(--text);margin-bottom:6px}
+.cs-btn{margin-top:12px;background:var(--btn-bg);color:var(--btn-text);padding:10px 18px;border-radius:12px}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.pay span{background:rgba(255,255,255,0.06);color:var(--text);border:1px solid var(--border-subtle);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700}
+.contact-box{background:var(--surface-1);border:1px solid var(--border-subtle);padding:14px 16px;border-radius:16px}
+.contact-box p{color:var(--text-muted);font-size:12px;line-height:1.85}
+.bottom{border-top:1px solid var(--border-subtle);margin-top:22px;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--text-muted);font-size:11px}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width:1180px){
+  .workspace-split{grid-template-columns:1fr}
+  .right-checkout-dock{position:static}
+}
+@media (max-width:960px){
+  .app-shell{grid-template-columns:1fr}
+  .app-sidebar{position:fixed;left:0;top:0;bottom:0;width:268px;transform:translateX(-105%);transition:transform .28s ease}
+  .app-sidebar.open{transform:translateX(0);display:flex}
+  .mobile-menu-btn{display:inline-flex}
+  .horiz-nav,.live{display:none}
+  header.top-header{padding:11px 14px}
+  .workspace-split{padding:14px 14px 28px}
+  .hero-c1{grid-template-columns:1fr;padding:20px}
+  .hero-3d-stage{height:210px}
+  .membership-sec{grid-template-columns:1fr}
+  .trust-strip,.foot-top{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .hero-title{font-size:22px}
+  .concept-switcher .cs-pill{padding:5px 8px;font-size:9px}
+  .card-game .top{height:106px}
+}
+</style>
+</head>
+<body class="concept-1">
+<div class="ambient-canvas">
+  <div class="ambient-orb a1"></div>
+  <div class="ambient-orb a2"></div>
+</div>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
+
+<div class="app-shell">
+  <!-- CONCEPT 1: ARCHITECTURAL LEFT VERTICAL SIDEBAR -->
+  <aside class="app-sidebar" id="appSidebar">
+    <div class="sidebar-brand" onclick="secretClick()">
+      <div id="logo"><span>LG</span></div>
+      <div id="storeTitle">
+        <h2 id="storeNameTop">LADLA GAME STORE</h2>
+        <small id="storeTaglineTop">Trending Topups • Fast • Secure • Instant</small>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-label">Marketplace</div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </div>
+
+    <div>
+      <div class="sidebar-section-label">Quick Access</div>
+      <nav class="sidebar-nav">
+        <button class="side-link" onclick="document.getElementById(&#39;trendingSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;});toggleMobileSidebar(false)">
+          <span class="sl-left"><span class="sl-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>Trending Drops</span>
+          <span class="side-count">HOT</span>
+        </button>
+        <button class="side-link" onclick="document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;});toggleMobileSidebar(false)">
+          <span class="sl-left"><span class="sl-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></span>Full Catalog</span>
+          <span class="side-count" id="sideTotalCount">8</span>
+        </button>
+        <button class="side-link" onclick="document.getElementById(&#39;rightCheckoutDock&#39;).scrollIntoView({behavior:&#39;smooth&#39;});toggleMobileSidebar(false)">
+          <span class="sl-left"><span class="sl-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></span>Quick Checkout</span>
+          <span class="side-count">PAY</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-telemetry">
+      <div class="tele-head">
+        <span>SYSTEM TELEMETRY</span>
+        <span style="color:var(--accent);font-size:10px">● ONLINE</span>
+      </div>
+      <div class="tele-grid">
+        <div class="tele-stat"><b>&lt; 15s</b><small>Delivery</small></div>
+        <div class="tele-stat"><b>99.9%</b><small>Uptime</small></div>
+        <div class="tele-stat"><b>256-Bit</b><small>SSL Vault</small></div>
+        <div class="tele-stat"><b>24 / 7</b><small>Support</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="main-stage">
+    <header class="top-header">
+      <div class="header-left">
+        <button class="mobile-menu-btn" onclick="toggleMobileSidebar(true)" aria-label="Open navigation">☰</button>
+        <div class="horiz-brand" onclick="secretClick()">
+          <div class="horiz-logo" id="horizLogo"><span>LG</span></div>
+          <b id="horizStoreName">LADLA STORE</b>
+        </div>
+        <nav class="horiz-nav" id="horizNav"></nav>
+        <div class="search">
+          <span>🔍</span>
+          <input type="text" id="homeSearchInput" placeholder="Search games, UC, Diamonds, CP..." oninput="renderAll()">
+          <span class="search-kbd">/</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="concept-switcher" role="group" aria-label="Design Direction Switcher">
+          <button type="button" class="cs-pill active" id="btnConcept1" onclick="setDesignConcept(&#39;concept-1&#39;)">01 LIME 3D</button>
+          <button type="button" class="cs-pill" id="btnConcept2" onclick="setDesignConcept(&#39;concept-2&#39;)">02 BLUE PRO</button>
+        </div>
+        <button id="installAppBtn" onclick="installPWA()" style="display:none;padding:6px 11px;border-radius:10px;font-size:11px;box-shadow:none">📲 Install</button>
+        <span class="live">LIVE</span>
+      </div>
+    </header>
+
+    <!-- CENTER CONTENT + SEPARATE RIGHT-SIDE CHECKOUT INTERFACE -->
+    <div class="workspace-split">
+      <div class="center-column">
+        <!-- CONCEPT 1 HERO: CINEMATIC 3D CONTROLLER ON FUTURISTIC CIRCULAR PLATFORM -->
+        <section class="hero-c1" id="heroConcept1">
+          <div>
+            <div class="hero-eyebrow">⚡ ARCHITECTURAL VAULT • INSTANT UID</div>
+            <h1 class="hero-title" id="bannerText">PRECISION<br>GAME TOP-UPS</h1>
+            <p class="hero-sub">Engineered for competitive players. Direct UID recharge with 3D-secured checkout, real-time verification, and instant digital receipts.</p>
+            <div class="hero-actions">
+              <button class="hero-cta-primary" onclick="openGame(0)">⚡ Top Up Now</button>
+              <button class="hero-cta-ghost" onclick="document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Browse Catalog</button>
+            </div>
+          </div>
+          <div class="hero-3d-stage">
+            <canvas id="threeControllerCanvas"></canvas>
+            <div class="holo-platform-ring"></div>
+            <span class="holo-drag-hint">Interactive 3D Controller • Drag to Rotate</span>
+          </div>
+        </section>
+
+        <!-- CONCEPT 2 HERO: PREMIUM BLUE MARKETPLACE + 3D CHARACTER ARTWORK -->
+        <section class="hero-c2" id="heroConcept2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMcdG8pod_4N2ZjGOWUYX4FX9erAf7ksjlKulYNbRdt8QhxHqP9TaOXmWrsIhjq058EZDyYo4SZsyJ6Yu7E8CFmpOzQyAD16FCfEnOaJtzUNXfwpmVwuQgZocpEB5xQMioald6p_WScDGNLP0OnI4x6O6IgrGvLnwobKfW3gkyCMEGpIocs87RMiARKreT6rxDrUaeAa4l1k4oLRf_rfEqcgdQZjjAq4mTeJRPJsGgD28L9wLm6W3eL7JP2g" class="hero-c2-art" alt="3D Cybernetic Gaming Character" data-stitch-original-src="cb0993c2c7a746ee===../../images/hero_blue_character.jpg">
+          <div class="hero-c2-scrim"></div>
+          <div class="hero-c2-copy">
+            <div class="hero-eyebrow">★ MIDNIGHT BLUE MARKETPLACE • ELITE TIER</div>
+            <h1 class="hero-title">NEXT-GEN DIGITAL<br>GAMING ARENA</h1>
+            <p class="hero-sub">Instant battle royale UC, MOBA Diamonds, and tactical FPS credits delivered directly to your verified Player ID in seconds.</p>
+            <div class="hero-actions">
+              <button class="hero-cta-primary" onclick="openGame(0)">🚀 Launch Quick Top-Up</button>
+              <button class="hero-cta-ghost" onclick="document.getElementById(&#39;membershipSection&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">View Elite Pass</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CATEGORY FILTER CHIPS -->
+        <div class="filters" id="filterBar"></div>
+
+        <!-- TRENDING SECTION -->
+        <section id="trendingSec">
+          <div class="sec-head">
+            <h3 class="sec"><span class="sec-accent-bar"></span>🔥 Trending Now</h3>
+            <span class="sec-sub">Click any card to open full packs or load into Quick Checkout</span>
+          </div>
+          <div class="grid" id="trendingGrid"></div>
+        </section>
+
+        <!-- ALL GAMES CATALOG -->
+        <section id="allGamesSec">
+          <div class="sec-head">
+            <h3 class="sec"><span class="sec-accent-bar"></span>🎮 All Games</h3>
+            <span class="sec-sub" id="catalogCountLabel">8 Games Available</span>
+          </div>
+          <div class="grid" id="allGrid"></div>
+        </section>
+
+        <!-- CONCEPT 2 EXCLUSIVE: PREMIUM MEMBERSHIP SECTION -->
+        <section class="membership-sec" id="membershipSection">
+          <div>
+            <span class="mem-badge">👑 LADLA ELITE MEMBERSHIP</span>
+            <h3 style="font-family:&#39;Orbitron&#39;,sans-serif;font-size:20px;color:#fff">Unlock Zero-Fee VIP Recharges</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.5">Priority routing, exclusive bundle pricing, and 5% instant store credit on every verified top-up.</p>
+            <div class="mem-perks">
+              <div class="mem-perk">⚡ Priority &lt;10s Queue</div>
+              <div class="mem-perk">💎 5% Bonus Credit</div>
+              <div class="mem-perk">🛡️ VIP Dispute Shield</div>
+              <div class="mem-perk">🎁 Weekly Drop Access</div>
+            </div>
+          </div>
+          <div class="mem-card-cta">
+            <div style="font-size:11px;color:#38BDF8;font-weight:700;letter-spacing:.08em">ELITE PASS</div>
+            <div style="font-family:&#39;Orbitron&#39;,sans-serif;font-size:28px;font-weight:800;color:#fff;margin:6px 0">$9.99<span style="font-size:12px;color:var(--text-muted)">/mo</span></div>
+            <button class="hero-cta-primary" style="width:100%;margin-top:8px" onclick="applyPromoPreset(&#39;VIP20&#39;)">Apply VIP20 (20% Off) →</button>
+          </div>
+        </section>
+
+        <!-- PAYMENT TRUST SECTION -->
+        <section class="trust-strip">
+          <div class="trust-tile">
+            <div class="trust-ico">⚡</div>
+            <div><b>Automated 15s Delivery</b><p>Verified UID orders route directly through official digital recharge rails.</p></div>
+          </div>
+          <div class="trust-tile">
+            <div class="trust-ico">🛡️</div>
+            <div><b>100% Ban-Safe Protocol</b><p>Zero account credentials required—only your public Player ID.</p></div>
+          </div>
+          <div class="trust-tile">
+            <div class="trust-ico">🧾</div>
+            <div><b>3D Secure &amp; Receipts</b><p>Every order generates a verifiable digital voucher with Order ID.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SEPARATE RIGHT-SIDE CHECKOUT INTERFACE -->
+      <aside class="right-checkout-dock" id="rightCheckoutDock">
+        <div class="dock-head">
+          <h4><span>⚡</span> EXPRESS CHECKOUT</h4>
+          <span class="dock-ssl">🔒 256-BIT SSL</span>
+        </div>
+
+        <div class="dock-game-pill">
+          <img id="dockGameImg" src="https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI" alt="Selected game" data-stitch-original-src="869dc43952d53898===../../images/game_pubg_uc.jpg">
+          <div style="min-width:0;flex:1">
+            <div style="font-size:10px;color:var(--accent);font-weight:700;text-transform:uppercase">Selected Title</div>
+            <b id="dockGameName" style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PUBG Mobile UC</b>
+          </div>
+          <button type="button" class="btn-small" onclick="openGame(dockGameIdx)">Packs</button>
+        </div>
+
+        <div>
+          <label class="dock-label">1. Select Game &amp; Package</label>
+          <select class="dock-select" id="dockGameSelect" onchange="selectDockGame(this.value)" style="margin-bottom:8px"></select>
+          <select class="dock-select" id="dockPackSelect" onchange="selectDockPack(this.value)"></select>
+        </div>
+
+        <div>
+          <label class="dock-label" id="dockUidLabel">2. Player ID Verification</label>
+          <div class="dock-uid-row">
+            <input type="text" class="dock-input" id="dockUidInput" placeholder="Enter Player ID">
+            <button type="button" class="dock-verify-btn" onclick="verifyDockUid()">Verify</button>
+          </div>
+          <div id="dockUidStatus" style="font-size:11px;margin-top:6px;color:var(--text-muted)">Enter UID to verify account</div>
+        </div>
+
+        <div>
+          <label class="dock-label">3. Payment Method</label>
+          <div class="dock-pay-grid" id="dockPayGrid">
+            <button type="button" class="dock-pay-chip sel" onclick="setDockPay(&#39;Apple Pay&#39;,this)">🍎 Apple</button>
+            <button type="button" class="dock-pay-chip" onclick="setDockPay(&#39;Visa Credit&#39;,this)">💳 Visa</button>
+            <button type="button" class="dock-pay-chip" onclick="setDockPay(&#39;Debit Card&#39;,this)">💳 MC</button>
+            <button type="button" class="dock-pay-chip" onclick="setDockPay(&#39;USDT&#39;,this)">₮ USDT</button>
+            <button type="button" class="dock-pay-chip" onclick="setDockPay(&#39;Bitcoin&#39;,this)">₿ BTC</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="dock-label">4. Promo / Discount Code</label>
+          <div class="dock-promo-row">
+            <input type="text" class="dock-input" id="dockPromoInput" placeholder="Try LADLA10 or VIP20">
+            <button type="button" class="btn-small" onclick="applyDockPromo()">Apply</button>
+          </div>
+          <div id="dockPromoMsg" style="font-size:11px;margin-top:4px;color:var(--accent)"></div>
+        </div>
+
+        <div class="dock-summary">
+          <div class="dock-sum-row"><span>Package</span><b id="dockSumPack" style="color:var(--text)">25K UC</b></div>
+          <div class="dock-sum-row"><span>Subtotal</span><span id="dockSumSub">$300</span></div>
+          <div class="dock-sum-row"><span>Discount</span><span id="dockSumDisc" style="color:var(--accent)">-$0</span></div>
+          <div class="dock-sum-row total"><span>Total Due</span><span id="dockSumTotal" style="color:var(--accent)">$300</span></div>
+        </div>
+
+        <button type="button" class="dock-cta" onclick="launchDockCheckout()">Proceed to Secure Payment →</button>
+        <div style="text-align:center;font-size:10.5px;color:var(--text-muted)">🔒 PCI-DSS Level 1 • Instant Digital Receipt</div>
+      </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="storeFooter">
+      <div class="foot-top">
+        <div class="foot-left">
+          <h2 id="storeNameFoot">LADLA GAME STORE</h2>
+          <p><span id="storeDescFoot">LADLA GAME STORE</span> is your trusted digital gaming recharge marketplace.</p>
+          <div class="pay"><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>USDT</span><span>Bitcoin</span></div>
+        </div>
+        <div class="foot-right">
+          <h4>Customer Support</h4>
+          <p>Need help with an order or UID verification? Reach our 24/7 desk anytime.</p>
+          <button class="cs-btn">✉️ Customer Service</button>
+        </div>
+        <div class="contact-box">
+          <p>📞 <b>Official Contact:</b> <span id="showContact">Not set yet</span></p>
+          <p>📍 <b>Address:</b> <span id="showAddress">Not set yet</span></p>
+          <p>💻 <b>Developed By: Binrao</b></p>
+        </div>
+      </div>
+      <div class="bottom">
+        <span>Terms | Privacy | Cookie Policy</span>
+        <span>Copyright © <span id="storeCopyFoot">LADLA GAME STORE</span>. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ADMIN PANEL (5-TAP SECRET ACCESS) -->
+<div class="overlayPage" id="adminPage">
+  <div class="pageBox">
+    <div class="admin-topbar">
+      <div><b style="font-size:16px">⚙️ Admin Control Center</b><div style="font-size:11px;color:var(--text-muted)">No PIN • Tap Back to return to store</div></div>
+      <button onclick="closeAdminPage()" class="btn-red">← Back to Store</button>
+    </div>
+    <div class="admin-nav" id="adminTabs">
+      <button class="admin-tab on" onclick="switchAdminTab(&#39;orders&#39;,this)">📦 Orders</button>
+      <button class="admin-tab" onclick="switchAdminTab(&#39;games&#39;,this)">🎮 Games &amp; Packs</button>
+      <button class="admin-tab" onclick="switchAdminTab(&#39;layouts&#39;,this)">📐 Design Direction</button>
+      <button class="admin-tab" onclick="switchAdminTab(&#39;themes&#39;,this)">✨ 10 Luxury Themes</button>
+      <button class="admin-tab" onclick="switchAdminTab(&#39;banners&#39;,this)">🖼️ Banners &amp; Logo</button>
+      <button class="admin-tab" onclick="switchAdminTab(&#39;store&#39;,this)">🏪 Store &amp; Pay</button>
+      <button class="admin-tab" onclick="switchAdminTab(&#39;backup&#39;,this)">💾 Backup</button>
+    </div>
+    <div class="admin-body">
+      <div class="storage-pill"><span>💾 Unlimited Storage Active (IndexedDB)</span><span id="storageCountText">8 Games Ready</span></div>
+      <div class="admin-sec on" id="tab-orders">
+        <div class="admin-card" style="border-color:rgba(250,204,21,.45)">
+          <b style="color:#facc15;font-size:14px">🎯 NEXT ORDER RESULT</b>
+          <p style="font-size:11px;color:var(--text-muted);margin:3px 0 8px">Choose what the customer sees after checkout:</p>
+          <div style="display:flex;gap:8px">
+            <button id="defSuccess" class="status-btn" onclick="setDefaultStatus(&#39;Success&#39;)" style="background:#10b981;color:#fff">✅ SUCCESS</button>
+            <button id="defPending" class="status-btn" onclick="setDefaultStatus(&#39;Pending&#39;)" style="background:#facc15;color:#000">⏳ PENDING</button>
+            <button id="defFailed" class="status-btn" onclick="setDefaultStatus(&#39;Failed&#39;)" style="background:#ef4444;color:#fff">❌ FAILED</button>
+          </div>
+          <p id="defaultStatusText" style="color:#facc15;font-weight:700;font-size:12px;margin-top:8px">Current: ⏳ Pending</p>
+          <button onclick="saveOrderSettings()" class="btn-save" style="background:#facc15;color:#000">✅ SAVE ORDER RESULT</button>
+        </div>
+        <div class="admin-card">
+          <b style="font-size:13px">📝 Pending / Failed Description</b>
+          <label>⏳ Pending Reason</label><textarea id="pendingReason"></textarea>
+          <label>❌ Failed Reason</label><textarea id="failedReason"></textarea>
+          <button onclick="saveReasonSettings()" class="btn-save">✅ SAVE REASONS</button>
+        </div>
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>📋 Customer Orders</b><button onclick="clearOrders()" class="btn-small">🗑️ Clear All</button></div>
+          <div id="ordersList"></div>
+        </div>
+      </div>
+
+      <div class="admin-sec" id="tab-games">
+        <div class="admin-card">
+          <b style="color:var(--accent);font-size:13px">⚡ Quick Jump to Game</b>
+          <select id="quickGameSelect" onchange="scrollToGameEditor(this.value)" style="margin-top:6px"></select>
+        </div>
+        <div class="admin-card" style="border:1.5px dashed var(--accent)">
+          <b style="color:var(--accent)">➕ Add New Game</b>
+          <input type="text" id="newName" placeholder="New Game Name">
+          <div class="row2"><input type="text" id="newCat" placeholder="Category"><input type="text" id="newPrice" placeholder="Price - From $300"></div>
+          <div class="row2"><input type="text" id="newBadge" placeholder="Badge - HOT"><input type="text" id="newIcon" placeholder="Emoji"></div>
+          <input type="text" id="newUserLabel" placeholder="Username Field">
+          <div class="row2"><input type="text" id="newFixedUser" placeholder="Fixed Username"><input type="text" id="newFixedUid" placeholder="Fixed UID"></div>
+          <button class="btn-green" onclick="addGame()">➕ ADD NEW GAME</button>
+        </div>
+        <div id="gamesEditor"></div>
+      </div>
+
+      <div class="admin-sec" id="tab-layouts">
+        <div class="admin-card">
+          <b style="font-size:15px">📐 Design Direction Switcher</b>
+          <p style="font-size:12px;color:var(--text-muted);margin:4px 0 10px">Switch between the two complete architectural concepts:</p>
+          <div class="layout-grid" id="layoutGrid"></div>
+        </div>
+      </div>
+
+      <div class="admin-sec" id="tab-themes">
+        <div class="admin-card">
+          <b style="font-size:15px">✨ 10 Complete Premium Color Themes</b>
+          <p style="font-size:12px;color:var(--text-muted);margin:4px 0 10px">Each theme updates surfaces, accents, typography, sidebar, checkout, modals, and footer globally.</p>
+          <div class="theme-grid" id="themeGrid"></div>
+          <button onclick="saveTheme()" class="btn-save">✅ SAVE THEME</button>
+        </div>
+      </div>
+
+      <div class="admin-sec" id="tab-banners">
+        <div class="admin-card">
+          <b>🖼️ Main Page Banners (Unlimited)</b>
+          <input type="file" id="bannerPhotosInput" accept="image/*" multiple onchange="uploadBannerPhotos(event)">
+          <div id="bannerPhotosList" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"></div>
+          <p id="bannerCountText" style="color:var(--accent);font-size:12px;font-weight:700;margin-top:8px">0 Banners</p>
+          <button onclick="saveMainBanners()" class="btn-save">✅ SAVE MAIN BANNERS</button>
+          <button onclick="clearAllBanners()" class="btn-red" style="width:100%;margin-top:8px;padding:10px">🗑️ Delete All Banners</button>
+        </div>
+        <div class="admin-card">
+          <b>🏷️ Store Logo Photo</b>
+          <input type="file" id="logoInput" accept="image/*">
+          <button onclick="saveLogo()" class="btn-save">✅ SAVE LOGO</button>
+        </div>
+      </div>
+
+      <div class="admin-sec" id="tab-store">
+        <div class="admin-card">
+          <b>🏪 Store Name &amp; Tagline</b>
+          <label>Store Name</label><input type="text" id="storeNameInput" value="LADLA GAME STORE">
+          <label>Tagline</label><input type="text" id="storeTaglineInput" value="Trending Topups • Fast • Secure • Instant">
+          <button onclick="applyStoreName()" class="btn-save">✅ SAVE STORE NAME</button>
+        </div>
+        <div class="admin-card">
+          <b>📞 Official Contact &amp; Address</b>
+          <label>Official Contact</label><input type="text" id="contactInput" placeholder="Enter contact number">
+          <label>Address</label><textarea id="addressInput" placeholder="Enter address"></textarea>
+          <button onclick="saveContact()" class="btn-save">✅ SAVE CONTACT &amp; ADDRESS</button>
+        </div>
+        <div class="admin-card">
+          <b>💳 Payment Channels</b>
+          <div class="toggle-row"><span>💳 Card (Visa / Mastercard)</span><input type="checkbox" id="payCard" checked></div>
+          <div class="toggle-row"><span>🍎 Apple Pay</span><input type="checkbox" id="payApple" checked></div>
+          <div class="toggle-row"><span>🪙 USDT</span><input type="checkbox" id="payUsdt" checked></div>
+          <div class="toggle-row"><span>₿ Bitcoin</span><input type="checkbox" id="payBtc" checked></div>
+          <button onclick="savePaymentSettings()" class="btn-save">✅ SAVE PAYMENT SETTINGS</button>
+        </div>
+        <div class="admin-card">
+          <b>🔘 Category Filter Buttons</b>
+          <input type="text" id="filterInput" value="All, Trending, Battle Royale, Diamonds, Coins">
+          <button onclick="saveFilterSettings()" class="btn-save">✅ SAVE FILTERS</button>
+        </div>
+      </div>
+
+      <div class="admin-sec" id="tab-backup">
+        <div class="admin-card">
+          <b>💾 Save &amp; Backup All Data</b>
+          <button onclick="saveAll()" class="btn-green">💾 SAVE ALL</button>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button onclick="exportBackup()" style="flex:1;background:#334155;color:#fff;box-shadow:none">📋 COPY BACKUP</button>
+            <button onclick="importBackup()" style="flex:1;background:#334155;color:#fff;box-shadow:none">📥 PASTE BACKUP</button>
+          </div>
+          <p id="savedMsg" style="color:var(--accent);margin-top:8px;display:none;font-weight:700">✅ Saved!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 1: GAME DETAIL & PACKS -->
+<div class="overlayPage" id="page1"><div class="pageBox">
+  <div class="detail-topbar">
+    <div style="display:flex;gap:10px;align-items:center"><button onclick="closeFlow()" class="btn-small">← Back</button><b id="p1Title">Game</b></div>
+    <span>🛒</span>
+  </div>
+  <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
+  <div class="detail-banner" id="p1Banner"></div>
+  <div class="sold-wrap"><div class="sold-title">RECENTLY SOLD</div><div class="sold-scroll" id="soldScroll"></div></div>
+  <div class="search-player">
+    <h2>ENTER PLAYER ID</h2>
+    <div class="search-row"><input type="text" id="usernameInput" placeholder="Enter Player ID"><button onclick="verifyUid()">🔗 VERIFY</button></div>
+    <p id="usernameError" style="color:#ef4444;font-size:13px;display:none;margin-top:8px">❌ Wrong ID!</p>
+    <p id="usernameOk" style="color:var(--accent);font-size:13px;display:none;margin-top:8px">✅ Connected</p>
+    <p id="usernameLabel" style="color:var(--text-muted);font-size:12px;margin-top:6px">Player ID</p>
+  </div>
+  <div id="verifiedCard" style="display:none;padding:0 16px"></div>
+  <div class="packs-wrap"><h2 id="packsTitle">💎 SELECT PACK</h2><div class="pack-grid" id="packGrid"></div></div>
+  <div id="afterVerify" style="display:none;padding:0 16px">
+    <div class="trust-box">
+      <b>🛡️ 100% TRUSTED - POLICY</b><br>
+      ✅ 100% Safe &amp; Secure • ✅ Instant Delivery Guaranteed<br>
+      ✅ 100% Ban-Safe Official Top-Up • ✅ 24/7 Customer Support
+    </div>
+    <button class="btn-green" onclick="goToPayment()" style="padding:15px;font-size:16px">Continue to Checkout →</button>
+  </div>
+</div></div>
+
+<!-- PAGE 2: FLAGSHIP CHECKOUT -->
+<div class="overlayPage" id="page2"><div class="pageBox">
+  <div class="co-header">
+    <div style="display:flex;align-items:center;gap:10px"><button onclick="backToPage1()" class="btn-small">← Back</button><b style="font-size:16px">Checkout</b></div>
+    <span class="co-ssl">🔒 256-Bit SSL</span>
+  </div>
+  <div class="steps"><div class="on"></div><div class="on"></div><div></div><div></div></div>
+  <div class="co-wrap">
+    <div id="p2UserTop" class="co-card"></div>
+    <div id="p2Summary" class="co-card"></div>
+    <div class="co-section-title">Payment Method</div>
+    <div id="payMethods"></div>
+    <div id="cardCheckoutSection">
+      <div class="real-card-preview" id="realCardPreview">
+        <div class="rc-top"><div class="rc-chip"></div><div class="rc-brand" id="rcBrandText">VISA</div></div>
+        <div class="rc-num" id="rcNumText">4532 •••• •••• 4821</div>
+        <div class="rc-bot">
+          <div>CARD HOLDER<b id="rcHolderText">PLAYER</b></div>
+          <div>EXPIRES<b id="rcExpText">09/29</b></div>
+          <div>CVV<b id="rcCvvText">•••</b></div>
+        </div>
+      </div>
+      <div class="co-card-fields">
+        <label>Card Number</label><input id="cardNumInput" value="4532 •••• •••• 4821" maxlength="19" inputmode="numeric" oninput="syncCardPreview()">
+        <div class="row2">
+          <div><label>Expiry Date</label><input id="cardExpInput" value="09/29" maxlength="5" oninput="syncCardPreview()"></div>
+          <div><label>CVC / CVV</label><input id="cvcInput" placeholder="•••" maxlength="4" inputmode="numeric" oninput="syncCardPreview()"></div>
+        </div>
+      </div>
+    </div>
+    <button class="co-pay-btn" id="coPayBtn" onclick="goToLoading()">Pay Securely →</button>
+    <div class="co-trust-bar"><span>🔒 SSL Encrypted</span><span>✅ 3D Secure</span><span>🛡️ Instant Delivery</span></div>
+  </div>
+</div></div>
+
+<!-- PAGE 3: LOADING -->
+<div class="overlayPage" id="page3"><div class="pageBox" style="padding:22px;text-align:center">
+  <div class="steps" style="margin:0 0 14px;padding:0"><div class="on"></div><div class="on"></div><div class="on"></div><div></div></div>
+  <div style="display:flex;justify-content:space-between;margin-top:10px">
+    <span style="font-size:12px;color:var(--text-muted)">🔒 SECURE TRANSACTION</span>
+    <span style="font-size:11px;background:var(--surface-1);padding:5px 10px;border-radius:20px">3D Secure</span>
+  </div>
+  <h2 style="font-size:26px;margin:34px 0 6px">Processing Payment</h2>
+  <p style="color:var(--text-muted);font-size:13px" id="p3UidLine">UID: —</p>
+  <div id="p3UserTop" style="background:var(--surface-1);border:1px solid var(--border-subtle);color:var(--text);padding:12px;border-radius:12px;margin:14px 0;font-size:13px"></div>
+  <div style="background:#1e293b;height:16px;border-radius:20px;margin:22px 5px 10px;overflow:hidden">
+    <div id="p3Bar" style="height:100%;width:0%;background:var(--btn-bg);transition:width .25s linear"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;padding:0 8px">
+    <b id="p3Pct" style="font-size:22px;color:var(--accent)">0%</b>
+    <span id="p3Msg" style="font-size:13px;color:var(--text-muted)">Connecting to bank...</span>
+  </div>
+</div></div>
+
+<!-- PAGE 4: VOLTRA RECEIPT -->
+<div class="overlayPage" id="page4"><div class="pageBox" style="text-align:center;padding:26px 16px">
+  <div class="steps" style="margin:0 0 14px;padding:0"><div class="on"></div><div class="on"></div><div class="on"></div><div class="on"></div></div>
+  <div id="resultBox"></div>
+</div></div>
+
+<!-- CONFIRM MODAL -->
+<div class="confirmModal" id="confirmModal"><div class="confirmBox">
+  <h3 style="margin:0">Confirm payment</h3>
+  <div id="cfPrice" style="font-size:28px;font-weight:800;margin:10px 0">$300</div>
+  <div class="c-row"><span>Package</span><b id="cfPack">25K UC</b></div>
+  <div class="c-row"><span>UID</span><b id="cfUid" class="mono">—</b></div>
+  <div class="c-row"><span>Username</span><b id="cfUser">—</b></div>
+  <div class="c-row"><span>Order ID</span><b id="cfOrder" class="mono">—</b></div>
+  <div class="c-row"><span>Pay With</span><b id="cfPay">VISA</b></div>
+  <div style="display:flex;gap:9px;margin-top:16px">
+    <button onclick="closeConfirm()" style="flex:1;background:#e2e8f0;color:#080910;box-shadow:none">Cancel</button>
+    <button onclick="confirmPayNow()" style="flex:1">Pay Now</button>
+  </div>
+</div></div>
+
+<script data-stitch-original-script="869dc43952d53898===../../images/game_pubg_uc.jpg|||869dc43952d53898===../../images/game_pubg_uc.jpg|||869dc43952d53898===../../images/game_pubg_uc.jpg|||869dc43952d53898===../../images/game_pubg_uc.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||ab5a4e0b32e67bf4===../../images/game_cod_cp.jpg|||ab5a4e0b32e67bf4===../../images/game_cod_cp.jpg|||b5142d9cb81ad2fc===../../images/game_mlbb_diamonds.jpg|||b5142d9cb81ad2fc===../../images/game_mlbb_diamonds.jpg|||55fe4fbc62388019===../../images/game_valorant_vp.jpg|||55fe4fbc62388019===../../images/game_valorant_vp.jpg|||869dc43952d53898===../../images/game_pubg_uc.jpg">
+/* ================= MOBILE SIDEBAR & KEYBOARD ================= */
+function toggleMobileSidebar(open){
+  const sb=document.getElementById('appSidebar'),bd=document.getElementById('sidebarBackdrop');
+  if(!sb||!bd)return;
+  sb.classList.toggle('open',!!open);bd.classList.toggle('show',!!open);
+}
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='/' && document.activeElement.tagName!=='INPUT' && document.activeElement.tagName!=='TEXTAREA'){
+    e.preventDefault();document.getElementById('homeSearchInput')?.focus();
+  }
+});
+
+/* ================= INDEXEDDB + SAFE LOCALSTORAGE ================= */
+const DB_NAME='LadlaStoreDB',DB_STORE='kv';let dbPromise=null;
+function openDB(){
+  if(dbPromise)return dbPromise;
+  dbPromise=new Promise((resolve)=>{
+    if(!window.indexedDB){resolve(null);return;}
+    const req=indexedDB.open(DB_NAME,1);
+    req.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE);};
+    req.onsuccess=e=>resolve(e.target.result);req.onerror=()=>resolve(null);
+  });return dbPromise;
+}
+async function idbGet(key){
+  try{const db=await openDB();if(!db)return null;return await new Promise(res=>{const req=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get(key);req.onsuccess=()=>res(req.result!==undefined?req.result:null);req.onerror=()=>res(null);});}catch(e){return null;}
+}
+const SMALL_LS_KEYS=new Set(['deal_theme','deal_concept','deal_store_name','deal_store_tagline','deal_default_status','deal_contact','deal_address','deal_pending_reason','deal_failed_reason']);
+async function idbSet(key,val){
+  try{const db=await openDB();if(db){await new Promise(res=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(val,key);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);});}}catch(e){}
+  if(SMALL_LS_KEYS.has(key)){try{localStorage.setItem(key,typeof val==='string'?val:JSON.stringify(val));}catch(e){}}
+}
+function safeLSGet(k,f){try{const v=localStorage.getItem(k);return v!==null?v:f;}catch(e){return f;}}
+function safeLSSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function compressImageFile(file,maxW,quality,cb){
+  const r=new FileReader();
+  r.onload=ev=>{const img=new Image();img.onload=()=>{let w=img.width,h=img.height;if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',quality));};img.src=ev.target.result;};
+  r.readAsDataURL(file);
+}
+
+/* ================= 5-CLICK SECRET ADMIN ================= */
+let clickCount=0,clickTimer=null;
+function secretClick(){
+  clickCount++;if(clickTimer)clearTimeout(clickTimer);
+  clickTimer=setTimeout(()=>{clickCount=0},2000);
+  if(clickCount>=5){clickCount=0;document.getElementById('adminPage').style.display='block';document.getElementById('adminPage').scrollTop=0;}
+}
+function closeAdminPage(){document.getElementById('adminPage').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+function switchAdminTab(tab,btn){
+  document.querySelectorAll('.admin-sec').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.admin-tab').forEach(el=>el.classList.remove('on'));
+  document.getElementById('tab-'+tab)?.classList.add('on');if(btn)btn.classList.add('on');
+}
+function scrollToGameEditor(idx){if(idx!=='')document.getElementById('game-edit-'+idx)?.scrollIntoView({behavior:'smooth',block:'start'});}
+
+/* ================= TWO DISTINCT DESIGN DIRECTIONS ================= */
+let currentConcept=safeLSGet('deal_concept','concept-1');
+function setDesignConcept(c,skipTheme){
+  currentConcept=c;
+  document.body.classList.remove('concept-1','concept-2');
+  document.body.classList.add(c);
+  document.getElementById('btnConcept1')?.classList.toggle('active',c==='concept-1');
+  document.getElementById('btnConcept2')?.classList.toggle('active',c==='concept-2');
+  if(!skipTheme){
+    if(c==='concept-1' && currentTheme==='midnight-cobalt')applyTheme('lime-sovereign');
+    if(c==='concept-2' && currentTheme==='lime-sovereign')applyTheme('midnight-cobalt');
+  }
+  idbSet('deal_concept',c);
+  renderLayoutGrid();
+  if(c==='concept-1')setTimeout(initThreeController,60);
+}
+function renderLayoutGrid(){
+  const el=document.getElementById('layoutGrid');if(!el)return;
+  const opts=[
+    {id:'concept-1',name:'01. Black & Lime Architectural',desc:'Left vertical sidebar, 3D controller stage, metallic right checkout'},
+    {id:'concept-2',name:'02. Midnight Blue Marketplace',desc:'Horizontal top nav, 3D character hero, Elite Pass & sapphire quick-buy'}
+  ];
+  el.innerHTML=opts.map(o=>`<div class="layout-opt ${o.id===currentConcept?'selected':''}" onclick="setDesignConcept('${o.id}')"><div class="layout-mini" style="grid-template-columns:1fr 1fr"><i></i><i></i></div><div><b>${o.name}</b><small>${o.desc}</small></div></div>`).join('');
+}
+
+/* ================= 10 COMPLETE PREMIUM COLOR THEMES ================= */
+const THEMES=[
+  {id:"lime-sovereign",name:"1. Black & Lime Sovereign",bgBase:"#07080A",bg:"radial-gradient(950px 520px at 22% -8%, rgba(163,230,53,0.12) 0%, transparent 60%), radial-gradient(820px 500px at 90% 15%, rgba(74,222,128,0.08) 0%, transparent 55%), #07080A",accent:"#A3E635",accentRgb:"163,230,53",banner:"linear-gradient(135deg,#A3E635,#22C55E,#10B981)",btn:"linear-gradient(135deg,#84CC16,#22C55E)",btnText:"#07080A",glow:"0 10px 32px rgba(163,230,53,.26)",sidebar:"rgba(9,10,13,0.94)",card:"rgba(16,18,24,0.86)",checkout:"linear-gradient(165deg,rgba(19,22,28,0.96),rgba(10,12,16,0.98))",orb1:"rgba(163,230,53,0.18)",orb2:"rgba(34,197,94,0.14)"},
+  {id:"midnight-cobalt",name:"2. Midnight Cobalt Pro",bgBase:"#040816",bg:"radial-gradient(1000px 560px at 15% -5%, rgba(59,130,246,0.20) 0%, transparent 60%), radial-gradient(850px 500px at 92% 20%, rgba(0,212,255,0.15) 0%, transparent 55%), #040816",accent:"#38BDF8",accentRgb:"56,189,248",banner:"linear-gradient(135deg,#2563EB,#00D4FF,#38BDF8)",btn:"linear-gradient(135deg,#2563EB,#0EA5E9)",btnText:"#F8FAFF",glow:"0 10px 34px rgba(56,189,248,.30)",sidebar:"rgba(6,12,30,0.94)",card:"rgba(10,20,46,0.84)",checkout:"linear-gradient(165deg,rgba(10,22,52,0.96),rgba(5,11,28,0.98))",orb1:"rgba(37,99,235,0.24)",orb2:"rgba(0,212,255,0.18)"},
+  {id:"crimson-carbon",name:"3. Crimson Carbon",bgBase:"#090608",bg:"radial-gradient(950px 520px at 20% 0%, rgba(239,68,68,0.16) 0%, transparent 60%), #090608",accent:"#F87171",accentRgb:"248,113,113",banner:"linear-gradient(135deg,#DC2626,#F97316,#EF4444)",btn:"linear-gradient(135deg,#DC2626,#EA580C)",btnText:"#FFFFFF",glow:"0 10px 34px rgba(239,68,68,.30)",sidebar:"rgba(12,8,10,0.95)",card:"rgba(22,14,17,0.86)",checkout:"linear-gradient(165deg,rgba(24,14,18,0.96),rgba(10,6,8,0.98))",orb1:"rgba(239,68,68,0.20)",orb2:"rgba(249,115,22,0.14)"},
+  {id:"royal-obsidian",name:"4. Royal Obsidian Gold",bgBase:"#08070B",bg:"radial-gradient(950px 520px at 20% 0%, rgba(250,204,21,0.14) 0%, transparent 60%), radial-gradient(800px 500px at 88% 80%, rgba(139,92,246,0.12) 0%, transparent 60%), #08070B",accent:"#FACC15",accentRgb:"250,204,21",banner:"linear-gradient(135deg,#D97706,#FACC15,#FEF08A)",btn:"linear-gradient(135deg,#D97706,#FACC15)",btnText:"#08070B",glow:"0 10px 34px rgba(250,204,21,.28)",sidebar:"rgba(11,10,16,0.95)",card:"rgba(18,16,24,0.86)",checkout:"linear-gradient(165deg,rgba(20,18,26,0.96),rgba(9,8,12,0.98))",orb1:"rgba(250,204,21,0.18)",orb2:"rgba(139,92,246,0.14)"},
+  {id:"cyber-matrix",name:"5. Cyber Cyan Matrix",bgBase:"#030A0E",bg:"radial-gradient(950px 520px at 15% 0%, rgba(0,240,255,0.15) 0%, transparent 60%), #030A0E",accent:"#00F0FF",accentRgb:"0,240,255",banner:"linear-gradient(135deg,#00F0FF,#10B981,#06B6D4)",btn:"linear-gradient(135deg,#06B6D4,#10B981)",btnText:"#030A0E",glow:"0 10px 34px rgba(0,240,255,.30)",sidebar:"rgba(5,13,18,0.95)",card:"rgba(8,20,27,0.86)",checkout:"linear-gradient(165deg,rgba(9,22,30,0.96),rgba(4,10,14,0.98))",orb1:"rgba(0,240,255,0.20)",orb2:"rgba(16,185,129,0.14)"},
+  {id:"arctic-titanium",name:"6. Arctic Titanium",bgBase:"#070B12",bg:"radial-gradient(950px 520px at 20% 0%, rgba(148,163,184,0.16) 0%, transparent 60%), #070B12",accent:"#7DD3FC",accentRgb:"125,211,252",banner:"linear-gradient(135deg,#38BDF8,#94A3B8,#E2E8F0)",btn:"linear-gradient(135deg,#0284C7,#38BDF8)",btnText:"#F8FAFF",glow:"0 10px 34px rgba(125,211,252,.28)",sidebar:"rgba(10,15,24,0.95)",card:"rgba(16,23,36,0.86)",checkout:"linear-gradient(165deg,rgba(18,26,40,0.96),rgba(8,12,20,0.98))",orb1:"rgba(125,211,252,0.18)",orb2:"rgba(148,163,184,0.14)"},
+  {id:"emerald-stealth",name:"7. Emerald Stealth",bgBase:"#040D09",bg:"radial-gradient(950px 520px at 20% 0%, rgba(16,185,129,0.16) 0%, transparent 60%), #040D09",accent:"#34D399",accentRgb:"52,211,153",banner:"linear-gradient(135deg,#059669,#34D399,#6EE7B7)",btn:"linear-gradient(135deg,#059669,#10B981)",btnText:"#040D09",glow:"0 10px 34px rgba(52,211,153,.28)",sidebar:"rgba(6,16,12,0.95)",card:"rgba(10,24,18,0.86)",checkout:"linear-gradient(165deg,rgba(11,26,20,0.96),rgba(5,12,9,0.98))",orb1:"rgba(16,185,129,0.20)",orb2:"rgba(52,211,153,0.14)"},
+  {id:"violet-hyperion",name:"8. Violet Hyperion",bgBase:"#070412",bg:"radial-gradient(950px 520px at 20% 0%, rgba(168,85,247,0.18) 0%, transparent 60%), radial-gradient(800px 500px at 90% 90%, rgba(236,72,153,0.12) 0%, transparent 60%), #070412",accent:"#C084FC",accentRgb:"192,132,252",banner:"linear-gradient(135deg,#7C3AED,#C084FC,#EC4899)",btn:"linear-gradient(135deg,#7C3AED,#A855F7)",btnText:"#F8FAFF",glow:"0 10px 34px rgba(168,85,247,.32)",sidebar:"rgba(10,6,22,0.95)",card:"rgba(18,12,34,0.86)",checkout:"linear-gradient(165deg,rgba(20,14,38,0.96),rgba(9,6,18,0.98))",orb1:"rgba(168,85,247,0.22)",orb2:"rgba(236,72,153,0.14)"},
+  {id:"copper-forge",name:"9. Molten Copper Forge",bgBase:"#0C0705",bg:"radial-gradient(950px 520px at 20% 0%, rgba(249,115,22,0.16) 0%, transparent 60%), #0C0705",accent:"#FB923C",accentRgb:"251,146,60",banner:"linear-gradient(135deg,#C2410C,#F97316,#FBBF24)",btn:"linear-gradient(135deg,#EA580C,#F59E0B)",btnText:"#0C0705",glow:"0 10px 34px rgba(249,115,22,.30)",sidebar:"rgba(16,10,7,0.95)",card:"rgba(24,16,12,0.86)",checkout:"linear-gradient(165deg,rgba(28,18,13,0.96),rgba(12,7,5,0.98))",orb1:"rgba(249,115,22,0.20)",orb2:"rgba(251,191,36,0.14)"},
+  {id:"pearl-platinum",name:"10. Pearl Platinum",bgBase:"#0A0B0E",bg:"radial-gradient(950px 520px at 20% 0%, rgba(226,232,240,0.14) 0%, transparent 60%), #0A0B0E",accent:"#E2E8F0",accentRgb:"226,232,240",banner:"linear-gradient(135deg,#64748B,#CBD5E1,#F8FAFC)",btn:"linear-gradient(135deg,#475569,#94A3B8)",btnText:"#FFFFFF",glow:"0 10px 34px rgba(226,232,240,.22)",sidebar:"rgba(14,15,19,0.95)",card:"rgba(22,24,30,0.86)",checkout:"linear-gradient(165deg,rgba(24,26,33,0.96),rgba(11,12,15,0.98))",orb1:"rgba(226,232,240,0.16)",orb2:"rgba(148,163,184,0.12)"}
+];
+let currentTheme=safeLSGet('deal_theme','lime-sovereign');
+function applyTheme(id){
+  const t=THEMES.find(x=>x.id===id)||THEMES[0];
+  currentTheme=t.id;
+  const r=document.documentElement.style;
+  r.setProperty('--bg-base',t.bgBase);r.setProperty('--bg',t.bg);r.setProperty('--accent',t.accent);
+  r.setProperty('--accent-rgb',t.accentRgb);r.setProperty('--border-strong',`rgba(${t.accentRgb},0.38)`);
+  r.setProperty('--banner',t.banner);r.setProperty('--btn-bg',t.btn);r.setProperty('--btn-text',t.btnText);
+  r.setProperty('--glow',t.glow);r.setProperty('--sidebar-bg',t.sidebar);r.setProperty('--card-bg',t.card);
+  r.setProperty('--checkout-bg',t.checkout);r.setProperty('--orb1',t.orb1);r.setProperty('--orb2',t.orb2);
+  idbSet('deal_theme',t.id);
+  renderThemeGrid();
+  if(window._threeAccentLight){window._threeAccentLight.color.set(t.accent);}
+  if(window._threeRingMat){window._threeRingMat.color.set(t.accent);}
+}
+function renderThemeGrid(){
+  const el=document.getElementById('themeGrid');if(!el)return;
+  el.innerHTML=THEMES.map(t=>`<div class="theme-opt ${t.id===currentTheme?'selected':''}" onclick="applyTheme('${t.id}')" style="background:${t.banner}">${t.name}</div>`).join('');
+}
+function saveTheme(){idbSet('deal_theme',currentTheme);alert('✅ Theme Saved Globally!');}
+
+/* ================= THREE.JS REALISTIC 3D GAMING CONTROLLER ON CIRCULAR PLATFORM ================= */
+let _threeInitialized=false;
+function initThreeController(){
+  const canvas=document.getElementById('threeControllerCanvas');
+  if(!canvas||!window.THREE||_threeInitialized)return;
+  _threeInitialized=true;
+  const rect=canvas.parentElement.getBoundingClientRect();
+  const w=Math.max(rect.width,280),h=Math.max(rect.height,220);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(38,w/h,0.1,100);
+  camera.position.set(0,1.45,5.0);
+  camera.lookAt(0,0.05,0);
+
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setSize(w,h);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+
+  const amb=new THREE.AmbientLight(0xffffff,0.65);scene.add(amb);
+  const key=new THREE.DirectionalLight(0xffffff,1.15);key.position.set(3,5,4);scene.add(key);
+  const accentL=new THREE.PointLight(0xA3E635,2.4,10);accentL.position.set(0,-0.8,2.2);scene.add(accentL);
+  window._threeAccentLight=accentL;
+
+  // Futuristic Circular Platform
+  const platGroup=new THREE.Group();
+  const discGeo=new THREE.CylinderGeometry(1.55,1.68,0.10,48);
+  const discMat=new THREE.MeshStandardMaterial({color:0x111318,metalness:0.85,roughness:0.25});
+  const disc=new THREE.Mesh(discGeo,discMat);disc.position.y=-1.02;platGroup.add(disc);
+  const ringGeo=new THREE.TorusGeometry(1.58,0.032,16,64);
+  const ringMat=new THREE.MeshBasicMaterial({color:0xA3E635});
+  window._threeRingMat=ringMat;
+  const ring=new THREE.Mesh(ringGeo,ringMat);ring.rotation.x=Math.PI/2;ring.position.y=-0.95;platGroup.add(ring);
+  scene.add(platGroup);
+
+  // 3D Pro Gaming Controller
+  const ctrl=new THREE.Group();
+  const bodyMat=new THREE.MeshStandardMaterial({color:0x191c24,metalness:0.55,roughness:0.32});
+  const gripMat=new THREE.MeshStandardMaterial({color:0x111318,metalness:0.4,roughness:0.55});
+  const glowMat=new THREE.MeshBasicMaterial({color:0xA3E635});
+
+  const center=new THREE.Mesh(new THREE.BoxGeometry(1.65,0.78,0.42),bodyMat);
+  ctrl.add(center);
+  const leftGrip=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.19,1.05,20),gripMat);
+  leftGrip.position.set(-0.92,-0.32,0.08);leftGrip.rotation.z=0.38;leftGrip.rotation.x=0.18;ctrl.add(leftGrip);
+  const rightGrip=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.19,1.05,20),gripMat);
+  rightGrip.position.set(0.92,-0.32,0.08);rightGrip.rotation.z=-0.38;rightGrip.rotation.x=0.18;ctrl.add(rightGrip);
+
+  // Analog sticks
+  [-0.42,0.34].forEach((xPos,idx)=>{
+    const stick=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.16,0.16,20),gripMat);
+    stick.rotation.x=Math.PI/2;stick.position.set(xPos,idx===0?0.08:-0.14,0.26);ctrl.add(stick);
+    const cap=new THREE.Mesh(new THREE.TorusGeometry(0.12,0.02,10,24),glowMat);
+    cap.position.set(xPos,idx===0?0.08:-0.14,0.34);ctrl.add(cap);
+  });
+  // ABXY Buttons
+  [[0.52,0.18],[0.64,0.06],[0.52,-0.06],[0.40,0.06]].forEach(([bx,by])=>{
+    const btn=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.06,16),glowMat);
+    btn.rotation.x=Math.PI/2;btn.position.set(bx,by,0.24);ctrl.add(btn);
+  });
+  // Central Glowing Emblem
+  const core=new THREE.Mesh(new THREE.OctahedronGeometry(0.11,0),glowMat);
+  core.position.set(0,0.12,0.24);ctrl.add(core);
+
+  ctrl.position.y=0.08;ctrl.rotation.x=-0.18;
+  scene.add(ctrl);
+
+  let targetRotY=0.25,targetRotX=-0.18,dragging=false,prevX=0;
+  canvas.addEventListener('pointerdown',e=>{dragging=true;prevX=e.clientX;});
+  window.addEventListener('pointerup',()=>dragging=false);
+  window.addEventListener('pointermove',e=>{
+    if(dragging){targetRotY+=(e.clientX-prevX)*0.012;prevX=e.clientX;}
+  });
+
+  function animate(t){
+    requestAnimationFrame(animate);
+    ctrl.position.y=0.08+Math.sin(t*0.0022)*0.11;
+    if(!dragging)targetRotY+=0.0035;
+    ctrl.rotation.y+=(targetRotY-ctrl.rotation.y)*0.08;
+    ctrl.rotation.x+=(targetRotX-ctrl.rotation.x)*0.08;
+    renderer.render(scene,camera);
+  }
+  animate(0);
+
+  window.addEventListener('resize',()=>{
+    const r=canvas.parentElement?.getBoundingClientRect();if(!r||r.width<50)return;
+    camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height);
+  });
+}
+
+/* ================= STORE DATA & PRESERVED LOGIC ================= */
+let storeName=safeLSGet('deal_store_name','LADLA GAME STORE');
+let storeTagline=safeLSGet('deal_store_tagline','Trending Topups • Fast • Secure • Instant');
+let storeLogoData=safeLSGet('deal_logo','');
+function applyStoreName(){storeName=document.getElementById('storeNameInput').value.trim()||'LADLA GAME STORE';storeTagline=document.getElementById('storeTaglineInput').value.trim()||'Trending Topups • Fast • Secure • Instant';idbSet('deal_store_name',storeName);idbSet('deal_store_tagline',storeTagline);updateStoreNameUI();alert('✅ Store Name Changed: '+storeName);}
+function updateStoreNameUI(){
+  document.getElementById('storeNameTop').textContent=storeName;
+  document.getElementById('storeTaglineTop').textContent=storeTagline;
+  document.getElementById('storeNameFoot').textContent=storeName;
+  document.getElementById('storeDescFoot').textContent=storeName;
+  document.getElementById('storeCopyFoot').textContent=storeName;
+  document.getElementById('horizStoreName').textContent=storeName;
+  document.title=storeName;
+  const initials=storeName.slice(0,2).toUpperCase();
+  const logoHtml=storeLogoData?`<img src="${storeLogoData}">`:`<span>${initials}</span>`;
+  document.getElementById('logo').innerHTML=logoHtml;
+  document.getElementById('horizLogo').innerHTML=logoHtml;
+}
+function saveLogo(){const inp=document.getElementById('logoInput');if(!inp.files[0]){alert('First select logo photo');return;}compressImageFile(inp.files[0],400,0.85,(d)=>{storeLogoData=d;idbSet('deal_logo',d);updateStoreNameUI();alert('✅ Logo Saved!');});}
+
+let mainBannerPhotos=[];let mainBannerIdx=0;
+function renderBannerPhotosList(){let el=document.getElementById('bannerPhotosList');if(!el)return;document.getElementById('bannerCountText').textContent='Now '+mainBannerPhotos.length+' Banners';el.innerHTML=mainBannerPhotos.map((src,i)=>`<div class="banner-item"><img src="${src}"><button onclick="deleteBannerPhoto(${i})">🗑️</button></div>`).join('')||'<p style="color:#aaa;font-size:12px">No custom banner yet.</p>';}
+function uploadBannerPhotos(e){let files=Array.from(e.target.files||[]);if(!files.length)return;let done=0;files.forEach(f=>{compressImageFile(f,1200,0.82,(d)=>{mainBannerPhotos.push(d);done++;if(done===files.length){idbSet('deal_main_banners',mainBannerPhotos);renderBannerPhotosList();alert('✅ Banners Saved!');}});});e.target.value='';}
+function deleteBannerPhoto(i){mainBannerPhotos.splice(i,1);idbSet('deal_main_banners',mainBannerPhotos);renderBannerPhotosList();}
+function clearAllBanners(){mainBannerPhotos=[];idbSet('deal_main_banners',[]);renderBannerPhotosList();}
+function saveMainBanners(){idbSet('deal_main_banners',mainBannerPhotos);alert('✅ Main Banners Saved!');}
+
+function makeBigPacks(unit){return [{name:"25K "+unit,price:"$300",photo:""},{name:"50K "+unit,price:"$600",photo:""},{name:"75K "+unit,price:"$900",photo:""},{name:"100K "+unit,price:"$1200",photo:""},{name:"125K "+unit,price:"$1500",photo:""},{name:"150K "+unit,price:"$1800",photo:""},{name:"175K "+unit,price:"$2100",photo:""},{name:"200K "+unit,price:"$2500",photo:""}];}
+let defaultGames=[
+  {name:"PUBG Mobile UC",cat:"Battle Royale",price:"From $300",badge:"HOT",color:"#8B5CF6",icon:"🪙",photo:"https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI"],userLabel:"PUBG ID",fixedUser:"KALEOZ_122",fixedUid:"3613225095",packs:makeBigPacks("UC")},
+  {name:"BGMI UC",cat:"Battle Royale",price:"From $300",badge:"HOT",color:"#00C8FF",icon:"🪙",photo:"https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI"],userLabel:"BGMI ID",fixedUser:"KALEOZ_122",fixedUid:"3613225095",packs:makeBigPacks("UC")},
+  {name:"Free Fire Diamonds",cat:"Diamonds",price:"From $300",badge:"HOT",color:"#FF2D95",icon:"💎",photo:"https://lh3.googleusercontent.com/aida/ALJJyrBm9MTemhiHtrRo5PLxHLvesdAfOGainFPXkv9dQUVY6cgAfSqnpDTwqOD0S7uw_EIfCpueKsdJr27lHai79dO2GdENANt3zsebUNtzoNox3GAkXvJEq1cq0lO7iZdX-xc5hI91rdzOTOoQHWqFcrQ-foZnSo9lHSsvnarPG8aOy0YI0J24XS6zO8XJsCyX6VOadhL-atOHsCCcuHbb2C2zpOZTu3rP3AmHdrGkLgoO2flg-fLzd-EM_g",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrBm9MTemhiHtrRo5PLxHLvesdAfOGainFPXkv9dQUVY6cgAfSqnpDTwqOD0S7uw_EIfCpueKsdJr27lHai79dO2GdENANt3zsebUNtzoNox3GAkXvJEq1cq0lO7iZdX-xc5hI91rdzOTOoQHWqFcrQ-foZnSo9lHSsvnarPG8aOy0YI0J24XS6zO8XJsCyX6VOadhL-atOHsCCcuHbb2C2zpOZTu3rP3AmHdrGkLgoO2flg-fLzd-EM_g"],userLabel:"Free Fire ID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("Diamonds")},
+  {name:"Free Fire MAX Diamonds",cat:"Diamonds",price:"From $300",badge:"TRENDING",color:"#8B5CF6",icon:"💎",photo:"https://lh3.googleusercontent.com/aida/ALJJyrBm9MTemhiHtrRo5PLxHLvesdAfOGainFPXkv9dQUVY6cgAfSqnpDTwqOD0S7uw_EIfCpueKsdJr27lHai79dO2GdENANt3zsebUNtzoNox3GAkXvJEq1cq0lO7iZdX-xc5hI91rdzOTOoQHWqFcrQ-foZnSo9lHSsvnarPG8aOy0YI0J24XS6zO8XJsCyX6VOadhL-atOHsCCcuHbb2C2zpOZTu3rP3AmHdrGkLgoO2flg-fLzd-EM_g",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrBm9MTemhiHtrRo5PLxHLvesdAfOGainFPXkv9dQUVY6cgAfSqnpDTwqOD0S7uw_EIfCpueKsdJr27lHai79dO2GdENANt3zsebUNtzoNox3GAkXvJEq1cq0lO7iZdX-xc5hI91rdzOTOoQHWqFcrQ-foZnSo9lHSsvnarPG8aOy0YI0J24XS6zO8XJsCyX6VOadhL-atOHsCCcuHbb2C2zpOZTu3rP3AmHdrGkLgoO2flg-fLzd-EM_g"],userLabel:"Free Fire MAX ID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("Diamonds")},
+  {name:"COD Mobile CP",cat:"Battle Royale",price:"From $300",badge:"TRENDING",color:"#00C8FF",icon:"🪖",photo:"https://lh3.googleusercontent.com/aida/ALJJyrDx-7bNG7AwJRdjZA_MPvsb_BPEbZa7jnT4lRC93C8m2hrtwH129TGhZUmzEZYqiSbk9N23JaDtMbk_C4MYCo58uABajT0vOMterl9y3UWvdAqjjMdwDPs_CJNYDAo4T0_cdRiyvCJZKb1_dYXY5tAg7UBpbCTapu6mi7HufTkuGneDHfQLKbJu334BZw2Fx3oQXU6j_QQUd6_DIPSWz-GRc0Zrg188JSudgf7971lPsS67zLE",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrDx-7bNG7AwJRdjZA_MPvsb_BPEbZa7jnT4lRC93C8m2hrtwH129TGhZUmzEZYqiSbk9N23JaDtMbk_C4MYCo58uABajT0vOMterl9y3UWvdAqjjMdwDPs_CJNYDAo4T0_cdRiyvCJZKb1_dYXY5tAg7UBpbCTapu6mi7HufTkuGneDHfQLKbJu334BZw2Fx3oQXU6j_QQUd6_DIPSWz-GRc0Zrg188JSudgf7971lPsS67zLE"],userLabel:"COD UID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("CP")},
+  {name:"Mobile Legends Diamonds",cat:"Diamonds",price:"From $300",badge:"TRENDING",color:"#00C8FF",icon:"💎",photo:"https://lh3.googleusercontent.com/aida/ALJJyrBHBtJmhsNLovMcP8NHKCfZNquJhnh8bZapUcXnsfLKWsFL4yIiFbZvSuXTMuy72dvKt--A-Cr_2wheii_JNO-dlYSIqr4jY40-kOJEqssW0JTKLI07IGZGdQy9I6Bm23QhoTLsjPDndU6BY6FpAnVYFjUSp7sdgUTHtS-hsOCl5s5rg_0NDwbMqTh-tx9SIL1yFb3fXns6xjGvn5bWUsMjdqV1T2HY25KC5UzcjTbhiVRntxfO50lhYx6h",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrBHBtJmhsNLovMcP8NHKCfZNquJhnh8bZapUcXnsfLKWsFL4yIiFbZvSuXTMuy72dvKt--A-Cr_2wheii_JNO-dlYSIqr4jY40-kOJEqssW0JTKLI07IGZGdQy9I6Bm23QhoTLsjPDndU6BY6FpAnVYFjUSp7sdgUTHtS-hsOCl5s5rg_0NDwbMqTh-tx9SIL1yFb3fXns6xjGvn5bWUsMjdqV1T2HY25KC5UzcjTbhiVRntxfO50lhYx6h"],userLabel:"MLBB ID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("Diamonds")},
+  {name:"TikTok Coins",cat:"Coins",price:"From $300",badge:"HOT",color:"#FF2D95",icon:"🪙",photo:"",iconPhoto:"",banners:[],userLabel:"TikTok Username",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("Coins")},
+  {name:"Valorant Points",cat:"Coins",price:"From $300",badge:"TRENDING",color:"#8B5CF6",icon:"🔴",photo:"https://lh3.googleusercontent.com/aida/ALJJyrAjG9l49BKjRICUgVf7aANeYCQQ7eQTYCqsJArD-d-9mPQcZn6iU_SY8eqcUiX4BY_5dPyHvKlF9urDQuXupZjzf5ZCZdXjc-iK1ppUwH2-eQC_vvN6zP-MU7kaA7TTYyQ7GrNJYx4YnkIou0LG6Dgdh3xYieK8pE4ACihXHAftbJgpT3J06ncNGPWlXYE1SakXOFNT09ScNKWzTV4RgEsYXEer5kXxHQjT0jQgG6uIfwAe_w6t53Mjkw",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrAjG9l49BKjRICUgVf7aANeYCQQ7eQTYCqsJArD-d-9mPQcZn6iU_SY8eqcUiX4BY_5dPyHvKlF9urDQuXupZjzf5ZCZdXjc-iK1ppUwH2-eQC_vvN6zP-MU7kaA7TTYyQ7GrNJYx4YnkIou0LG6Dgdh3xYieK8pE4ACihXHAftbJgpT3J06ncNGPWlXYE1SakXOFNT09ScNKWzTV4RgEsYXEer5kXxHQjT0jQgG6uIfwAe_w6t53Mjkw"],userLabel:"Riot ID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("VP")}
+];
+let games=defaultGames;
+function normalizeGames(arr){
+  return (arr||defaultGames).map((g,idx)=>{
+    let pk=Array.isArray(g.packs)?g.packs:makeBigPacks("UC");
+    pk=pk.map(p=>({name:p.name||"Pack",price:p.price||"$300",photo:p.photo||""}));
+    const def=defaultGames[idx]||{};
+    let photo=g.photo||def.photo||"";
+    let banners=(g.banners&&g.banners.length)?g.banners:(photo?[photo]:[]);
+    return {...g,photo,iconPhoto:g.iconPhoto||"",banners,userLabel:g.userLabel||"Player ID",fixedUser:g.fixedUser||"BINRAO",fixedUid:g.fixedUid||"5308075875",packs:pk};
+  });
+}
+
+let filters=["All","Trending","Battle Royale","Diamonds","Coins"];
+let activeFilter="All",orders=[],defaultStatus="Pending";
+let pendingReason="Server is busy, please wait.",failedReason="Payment not verified. Please try again or contact Customer Service.";
+
+function updateDefaultUI(){const a=document.getElementById('defSuccess');if(!a)return;document.getElementById('defSuccess').classList.toggle('on',defaultStatus==="Success");document.getElementById('defPending').classList.toggle('on',defaultStatus==="Pending");document.getElementById('defFailed').classList.toggle('on',defaultStatus==="Failed");document.getElementById('defaultStatusText').textContent="Current: "+defaultStatus;document.getElementById('pendingReason').value=pendingReason;document.getElementById('failedReason').value=failedReason;}
+function setDefaultStatus(s){defaultStatus=s;idbSet('deal_default_status',s);updateDefaultUI();}
+function saveOrderSettings(){idbSet('deal_default_status',defaultStatus);alert('✅ Order Settings Saved!');}
+function saveReasonSettings(){pendingReason=document.getElementById('pendingReason').value;failedReason=document.getElementById('failedReason').value;idbSet('deal_pending_reason',pendingReason);idbSet('deal_failed_reason',failedReason);alert('✅ Reasons Saved!');}
+function savePaymentSettings(){safeLSSet('deal_payCard',document.getElementById('payCard').checked?'1':'0');safeLSSet('deal_payApple',document.getElementById('payApple').checked?'1':'0');safeLSSet('deal_payUsdt',document.getElementById('payUsdt').checked?'1':'0');safeLSSet('deal_payBtc',document.getElementById('payBtc').checked?'1':'0');updatePay();alert('✅ Payment Settings Saved!');}
+function saveFilterSettings(){const f=document.getElementById('filterInput').value.split(',').map(s=>s.trim()).filter(Boolean);if(f.length){filters=f;idbSet('deal_filters',filters);renderAll();}alert('✅ Filters Saved!');}
+function saveContact(){idbSet('deal_contact',document.getElementById('contactInput').value);idbSet('deal_address',document.getElementById('addressInput').value);document.getElementById('showContact').textContent=document.getElementById('contactInput').value||"Not set yet";document.getElementById('showAddress').textContent=document.getElementById('addressInput').value||"Not set yet";alert('✅ Contact Saved!');}
+function saveGame(i){collectGames();idbSet('deal_games',games);renderAll();alert('✅ Game '+(i+1)+' Saved!');}
+function collectGames(){games.forEach((g,i)=>{let n=document.querySelector('[data-name="'+i+'"]');if(n)g.name=n.value;let c=document.querySelector('[data-cat="'+i+'"]');if(c)g.cat=c.value;let pr=document.querySelector('[data-price="'+i+'"]');if(pr)g.price=pr.value;let b=document.querySelector('[data-badge="'+i+'"]');if(b)g.badge=b.value;let ic=document.querySelector('[data-icon="'+i+'"]');if(ic)g.icon=ic.value;let ul=document.querySelector('[data-userlabel="'+i+'"]');if(ul)g.userLabel=ul.value;let fu=document.querySelector('[data-fixeduser="'+i+'"]');if(fu)g.fixedUser=fu.value;let fuid=document.querySelector('[data-fixeduid="'+i+'"]');if(fuid)g.fixedUid=fuid.value;g.packs.forEach((p,pi)=>{let pn=document.querySelector('[data-packname="'+i+'-'+pi+'"]');if(pn)p.name=pn.value;let pp=document.querySelector('[data-packprice="'+i+'-'+pi+'"]');if(pp)p.price=pp.value;});});}
+function saveAll(){collectGames();idbSet('deal_games',games);document.getElementById('savedMsg').style.display='block';setTimeout(()=>document.getElementById('savedMsg').style.display='none',2000);}
+function exportBackup(){navigator.clipboard.writeText(JSON.stringify({games,orders,storeName,storeTagline,defaultStatus,concept:currentConcept,theme:currentTheme})).then(()=>alert('✅ Backup Copied!'));}
+async function importBackup(){let s=prompt('Paste Backup Here');if(!s)return;try{let d=JSON.parse(s);if(d.games)games=normalizeGames(d.games);if(d.orders)orders=d.orders;if(d.storeName)storeName=d.storeName;if(d.concept)currentConcept=d.concept;if(d.theme)currentTheme=d.theme;await idbSet('deal_games',games);await idbSet('deal_orders',orders);await idbSet('deal_store_name',storeName);await idbSet('deal_concept',currentConcept);await idbSet('deal_theme',currentTheme);location.reload();}catch(e){alert('❌ Invalid Backup');}}
+function addGame(){let name=document.getElementById('newName').value.trim();if(!name){alert('Enter Game Name');return;}games.push({name,cat:document.getElementById('newCat').value||"Battle Royale",price:document.getElementById('newPrice').value||"From $300",badge:document.getElementById('newBadge').value||"HOT",color:"#8B5CF6",icon:document.getElementById('newIcon').value||"🎮",photo:"",iconPhoto:"",banners:[],userLabel:document.getElementById('newUserLabel').value||"Player ID",fixedUser:document.getElementById('newFixedUser').value||"BINRAO",fixedUid:document.getElementById('newFixedUid').value||"5308075875",packs:makeBigPacks("UC")});idbSet('deal_games',games);renderAll();alert('✅ Game Added!');}
+function deleteGame(i){if(!confirm('Delete '+games[i].name+'?'))return;games.splice(i,1);idbSet('deal_games',games);renderAll();}
+function uploadGameIcon(e,i){const f=e.target.files[0];if(!f)return;compressImageFile(f,500,0.8,(d)=>{collectGames();games[i].iconPhoto=d;idbSet('deal_games',games);renderAll();});}
+function removeGameIcon(i){collectGames();games[i].iconPhoto="";idbSet('deal_games',games);renderAll();}
+function uploadGameBanners(e,i){let files=Array.from(e.target.files||[]);if(!files.length)return;let done=0;files.forEach(f=>{compressImageFile(f,1000,0.8,(d)=>{collectGames();games[i].banners.push(d);if(games[i].banners.length===1)games[i].photo=d;done++;if(done===files.length){idbSet('deal_games',games);renderAll();}});});e.target.value='';}
+function deleteGameBanner(gi,bi){collectGames();games[gi].banners.splice(bi,1);games[gi].photo=games[gi].banners[0]||"";idbSet('deal_games',games);renderAll();}
+function clearGameBanners(i){collectGames();games[i].banners=[];games[i].photo="";idbSet('deal_games',games);renderAll();}
+function uploadPackPhoto(e,gi,pi){const f=e.target.files[0];if(!f)return;compressImageFile(f,600,0.82,(d)=>{collectGames();games[gi].packs[pi].photo=d;idbSet('deal_games',games);renderAll();});}
+function addPack(gi){collectGames();games[gi].packs.push({name:"New Pack",price:"$300",photo:""});idbSet('deal_games',games);renderAll();}
+function deletePack(gi,pi){if(!confirm('Delete pack?'))return;collectGames();games[gi].packs.splice(pi,1);idbSet('deal_games',games);renderAll();}
+function updatePay(){let c=document.getElementById('payCard');if(c)c.checked=safeLSGet('deal_payCard','1')!=='0';let a=document.getElementById('payApple');if(a)a.checked=safeLSGet('deal_payApple','1')!=='0';let u=document.getElementById('payUsdt');if(u)u.checked=safeLSGet('deal_payUsdt','1')!=='0';let b=document.getElementById('payBtc');if(b)b.checked=safeLSGet('deal_payBtc','1')!=='0';}
+
+/* ================= RIGHT-SIDE EXPRESS CHECKOUT DOCK LOGIC ================= */
+let dockGameIdx=0,dockPackIdx=0,dockPay="Apple Pay",dockVerified=false,dockUser="",dockDiscountPct=0;
+function initDockSelectors(){
+  const gs=document.getElementById('dockGameSelect');if(!gs)return;
+  gs.innerHTML=games.map((g,i)=>`<option value="${i}" ${i===dockGameIdx?'selected':''}>${g.name}</option>`).join('');
+  updateDockState();
+}
+function selectDockGame(idx){dockGameIdx=parseInt(idx,10)||0;dockPackIdx=0;dockVerified=false;dockUser="";document.getElementById('dockUidStatus').textContent="Enter UID to verify account";document.getElementById('dockUidStatus').style.color="var(--text-muted)";updateDockState();}
+function selectDockPack(idx){dockPackIdx=parseInt(idx,10)||0;updateDockSummary();}
+function updateDockState(){
+  const g=games[dockGameIdx]||games[0];if(!g)return;
+  document.getElementById('dockGameName').textContent=g.name;
+  document.getElementById('dockGameImg').src=g.iconPhoto||g.photo||'https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI';
+  document.getElementById('dockUidLabel').textContent="2. "+g.userLabel+" Verification";
+  const ps=document.getElementById('dockPackSelect');
+  ps.innerHTML=g.packs.map((p,pi)=>`<option value="${pi}" ${pi===dockPackIdx?'selected':''}>${p.name} — ${p.price}</option>`).join('');
+  updateDockSummary();
+}
+function updateDockSummary(){
+  const g=games[dockGameIdx]||games[0];const p=g.packs[dockPackIdx]||g.packs[0];
+  const raw=parseFloat(String(p.price).replace(/[^0-9.]/g,''))||300;
+  const disc=Math.round(raw*(dockDiscountPct/100));
+  const total=Math.max(0,raw-disc);
+  document.getElementById('dockSumPack').textContent=p.name;
+  document.getElementById('dockSumSub').textContent="$"+raw;
+  document.getElementById('dockSumDisc').textContent="-$"+disc;
+  document.getElementById('dockSumTotal').textContent="$"+total;
+}
+function verifyDockUid(){
+  const g=games[dockGameIdx]||games[0];
+  const v=document.getElementById('dockUidInput').value.trim();
+  const st=document.getElementById('dockUidStatus');
+  if(v && v===g.fixedUid){
+    dockVerified=true;dockUser=g.fixedUser;
+    st.textContent=`✅ Verified: ${g.fixedUser} (${g.fixedUid})`;st.style.color="var(--accent)";
+  }else{
+    dockVerified=false;dockUser="";
+    st.textContent=`❌ Wrong ID (Try ${g.fixedUid})`;st.style.color="#f87171";
+  }
+}
+function setDockPay(method,btn){
+  dockPay=method;
+  document.querySelectorAll('#dockPayGrid .dock-pay-chip').forEach(el=>el.classList.remove('sel'));
+  if(btn)btn.classList.add('sel');
+}
+function applyDockPromo(){
+  const code=(document.getElementById('dockPromoInput').value||'').trim().toUpperCase();
+  const msg=document.getElementById('dockPromoMsg');
+  if(code==='LADLA10'){dockDiscountPct=10;msg.textContent='✅ LADLA10 applied (10% OFF)';}
+  else if(code==='VIP20'){dockDiscountPct=20;msg.textContent='✅ VIP20 applied (20% OFF)';}
+  else{dockDiscountPct=0;msg.textContent='Invalid code. Try LADLA10 or VIP20';}
+  updateDockSummary();
+}
+function applyPromoPreset(code){
+  document.getElementById('dockPromoInput').value=code;applyDockPromo();
+  document.getElementById('rightCheckoutDock').scrollIntoView({behavior:'smooth'});
+}
+function launchDockCheckout(){
+  curGame=games[dockGameIdx]||games[0];
+  curPack=curGame.packs[dockPackIdx]||curGame.packs[0];
+  if(!dockVerified){
+    openGame(dockGameIdx);
+    return;
+  }
+  verifiedUid=true;verifiedUser=dockUser;curPay=dockPay;
+  goToPayment();
+}
+
+/* ================= RENDER FILTERS & CARDS ================= */
+let curGame=null,curPack=null,curPay="Apple Pay",verifiedUid=false,verifiedUser="",curOrderId="",_curCard="",_curBrand="Apple Pay";
+let gameBannerTimer=null,gameBannerIdx=0;
+
+function renderFilters(){
+  const bar=document.getElementById('filterBar'),sideNav=document.getElementById('sidebarNav'),horizNav=document.getElementById('horizNav');
+  bar.innerHTML='';if(sideNav)sideNav.innerHTML='';if(horizNav)horizNav.innerHTML='';
+  const icoSvg=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+  filters.forEach(f=>{
+    const b=document.createElement('button');b.textContent=f;if(f===activeFilter)b.classList.add('active');
+    b.onclick=()=>{activeFilter=f;renderAll();};bar.appendChild(b);
+    if(sideNav){
+      let count=f==="All"?games.length:f==="Trending"?games.filter(g=>g.badge==="HOT"||g.badge==="TRENDING").length:games.filter(g=>g.cat===f).length;
+      const sb=document.createElement('button');sb.className='side-link'+(f===activeFilter?' active':'');
+      sb.innerHTML=`<span class="sl-left"><span class="side-ico">${icoSvg}</span>${f}</span><span class="side-count">${count}</span>`;
+      sb.onclick=()=>{activeFilter=f;renderAll();toggleMobileSidebar(false);};sideNav.appendChild(sb);
+    }
+    if(horizNav){
+      const hb=document.createElement('button');hb.className='horiz-link'+(f===activeFilter?' active':'');
+      hb.textContent=f;hb.onclick=()=>{activeFilter=f;renderAll();};horizNav.appendChild(hb);
+    }
+  });
+  let fi=document.getElementById('filterInput');if(fi)fi.value=filters.join(', ');
+}
+function gameCard(g,idx){
+  let topInner=(g.iconPhoto||g.photo)?`<img src="${g.iconPhoto||g.photo}" alt="${g.name}"><div class="overlay"></div><span class="cat-pill">${g.cat}</span>`:`<span class="emoji">${g.icon}</span><span class="cat-pill">${g.cat}</span>`;
+  return `<div class="card-game" onmousemove="cardTilt(event,this)" onmouseleave="cardReset(this)" onclick="openGame(${idx})"><div class="top">${topInner}</div><div class="inner"><div>${g.badge?`<span class="badge">${g.badge}</span>`:''}<b>${g.name}</b><small>${g.cat} • Direct UID</small></div><div class="price-cta"><span>${g.price}</span><span class="buy-pill">Top Up →</span></div></div></div>`;
+}
+function cardTilt(e,el){
+  const r=el.getBoundingClientRect();
+  const x=e.clientX-r.left,y=e.clientY-r.top;
+  el.style.setProperty('--mx',x+'px');el.style.setProperty('--my',y+'px');
+  const rx=((y/r.height)-0.5)*-6,ry=((x/r.width)-0.5)*6;
+  el.style.transform=`perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+}
+function cardReset(el){el.style.transform='';}
+
+function renderAll(){
+  renderFilters();initDockSelectors();
+  const q=(document.getElementById('homeSearchInput')?.value||'').trim().toLowerCase();
+  let list=games;
+  if(activeFilter!=="All"&&activeFilter!=="Trending")list=games.filter(g=>g.cat===activeFilter);
+  if(activeFilter==="Trending")list=games.filter(g=>g.badge==="HOT"||g.badge==="TRENDING");
+  if(q)list=list.filter(g=>g.name.toLowerCase().includes(q)||g.cat.toLowerCase().includes(q));
+  document.getElementById('trendingGrid').innerHTML=games.slice(0,6).map(g=>gameCard(g,games.indexOf(g))).join('');
+  document.getElementById('allGrid').innerHTML=list.map(g=>gameCard(g,games.indexOf(g))).join('');
+  document.getElementById('catalogCountLabel').textContent=`${list.length} Game${list.length===1?'':'s'} Available`;
+  document.getElementById('sideTotalCount').textContent=games.length;
+  renderOrders();renderThemeGrid();renderLayoutGrid();updateDefaultUI();renderBannerPhotosList();
+  const qs=document.getElementById('quickGameSelect');
+  if(qs)qs.innerHTML=`<option value="">Jump to a game...</option>`+games.map((g,i)=>`<option value="${i}">${i+1}. ${g.name}</option>`).join('');
+  document.getElementById('gamesEditor').innerHTML=games.map((g,i)=>`<div class="game-edit" id="game-edit-${i}"><div style="display:flex;justify-content:space-between;align-items:center"><b>Box ${i+1} - ${g.name}</b><button class="btn-red" onclick="deleteGame(${i})">🗑️ Delete</button></div><div class="preview" style="height:80px">${g.iconPhoto?`<img src="${g.iconPhoto}">`:`<span style="color:#fff;font-size:12px">No Icon Photo</span>`}</div><input type="file" accept="image/*" onchange="uploadGameIcon(event,${i})"><input type="text" value="${g.name}" data-name="${i}"><div class="row2"><input type="text" value="${g.cat}" data-cat="${i}"><input type="text" value="${g.price}" data-price="${i}"></div><div class="row2"><input type="text" value="${g.badge}" data-badge="${i}"><input type="text" value="${g.icon}" data-icon="${i}"></div><input type="text" value="${g.userLabel}" data-userlabel="${i}"><div class="row2"><input type="text" value="${g.fixedUser}" data-fixeduser="${i}"><input type="text" value="${g.fixedUid}" data-fixeduid="${i}"></div>${g.packs.map((p,pi)=>`<div class="pack-edit"><b>📦 Pack ${pi+1} (${p.name} • ${p.price})</b><div class="row2"><input type="text" value="${p.name}" data-packname="${i}-${pi}"><input type="text" value="${p.price}" data-packprice="${i}-${pi}"></div></div>`).join('')}<button onclick="saveGame(${i})" class="btn-save">✅ SAVE THIS GAME</button></div>`).join('');
+}
+
+function renderOrders(){
+  const el=document.getElementById('ordersList');if(!el)return;
+  if(!orders.length){el.innerHTML=`<p style="color:var(--text-muted);font-size:12px">No orders yet.</p>`;return;}
+  el.innerHTML=orders.slice().reverse().map((o,revIdx)=>{
+    const i=orders.length-1-revIdx;
+    return `<div class="order-row st-${o.status}"><div style="display:flex;justify-content:space-between"><b>${o.game} • ${o.pack}</b><b>${o.price}</b></div><div style="font-size:11px;color:#475569;margin:4px 0">🆔 ${o.id} • 👤 ${o.username} | UID: ${o.uid} | 💳 ${o.pay}</div><div style="display:flex;gap:6px;margin-top:6px"><button onclick="setOrderStatus(${i},'Success')" style="flex:1;background:#10b981;box-shadow:none;padding:7px;font-size:11px">✅ Success</button><button onclick="setOrderStatus(${i},'Pending')" style="flex:1;background:#facc15;color:#000;box-shadow:none;padding:7px;font-size:11px">⏳ Pending</button><button onclick="setOrderStatus(${i},'Failed')" style="flex:1;background:#ef4444;box-shadow:none;padding:7px;font-size:11px">❌ Failed</button></div></div>`;
+  }).join('');
+}
+function setOrderStatus(i,s){orders[i].status=s;idbSet('deal_orders',orders);renderOrders();}
+function clearOrders(){if(!confirm('Delete all orders?'))return;orders=[];idbSet('deal_orders',[]);renderOrders();}
+
+/* ================= 4-STEP CHECKOUT OVERLAYS (PRESERVED) ================= */
+function openGame(idx){
+  curGame=games[idx];verifiedUid=false;verifiedUser="";curPack=curGame.packs[0];gameBannerIdx=0;
+  if(gameBannerTimer)clearInterval(gameBannerTimer);
+  document.getElementById('p1Title').textContent=curGame.name;
+  let bannerEl=document.getElementById('p1Banner'),banners=(curGame.banners&&curGame.banners.length)?curGame.banners:(curGame.photo?[curGame.photo]:[]);
+  bannerEl.innerHTML=(banners.length?`<img id="gameBannerImg" src="${banners[0]}">`:'')+`<div class="db-overlay"></div><div class="db-text"><h1>${curGame.name.toUpperCase()}</h1><p>FAST &amp; SECURE TOP-UP 🔥</p></div>`;
+  document.getElementById('packsTitle').textContent=`${curGame.icon} SELECT PACK`;
+  document.getElementById('soldScroll').innerHTML=curGame.packs.map(p=>`<div class="sold-card"><div class="s-emoji">${curGame.icon}</div><b>${p.name}</b><small>Delivered</small></div>`).join('');
+  document.getElementById('packGrid').innerHTML=curGame.packs.map((p,pi)=>p.photo?`<div class="pack has-photo ${pi===0?'sel':''}" onclick="selectPack(${pi})"><img src="${p.photo}"><span class="pk-check">✓</span></div>`:`<div class="pack no-photo ${pi===0?'sel':''}" onclick="selectPack(${pi})"><span class="pk-check">✓</span><span style="font-size:30px">${curGame.icon}</span><b style="font-size:12px">${p.name}</b><span style="font-size:11px;color:var(--accent);font-weight:700">${p.price}</span></div>`).join('');
+  document.getElementById('usernameLabel').textContent=curGame.userLabel;document.getElementById('usernameInput').value='';
+  document.getElementById('usernameError').style.display='none';document.getElementById('usernameOk').style.display='none';
+  document.getElementById('verifiedCard').style.display='none';document.getElementById('afterVerify').style.display='none';
+  document.getElementById('page1').style.display='block';window.scrollTo(0,0);
+}
+function verifyUid(){
+  const v=document.getElementById('usernameInput').value.trim();
+  if(v && v===curGame.fixedUid){
+    verifiedUid=true;verifiedUser=curGame.fixedUser;
+    document.getElementById('usernameError').style.display='none';document.getElementById('usernameOk').style.display='block';
+    document.getElementById('usernameOk').textContent='✅ Connected - '+curGame.fixedUser;
+    document.getElementById('verifiedCard').style.display='block';
+    document.getElementById('verifiedCard').innerHTML=`<div class="verify-card"><div class="v-left"><b>≡ ${curGame.fixedUser} ≡</b><p class="mono">Player ID: ${curGame.fixedUid}</p></div><button class="v-arrow" onclick="logoutAccount()">⇄</button></div>`;
+    document.getElementById('afterVerify').style.display='block';
+  }else{
+    document.getElementById('usernameError').style.display='block';document.getElementById('usernameOk').style.display='none';
+    document.getElementById('verifiedCard').style.display='none';document.getElementById('afterVerify').style.display='none';
+  }
+}
+function logoutAccount(){verifiedUid=false;verifiedUser="";document.getElementById('verifiedCard').style.display='none';document.getElementById('afterVerify').style.display='none';document.getElementById('usernameOk').style.display='none';document.getElementById('usernameInput').value='';}
+function selectPack(pi){curPack=curGame.packs[pi];document.querySelectorAll('#packGrid .pack').forEach((el,i)=>el.classList.toggle('sel',i===pi));}
+function closeFlow(){['page1','page2','page3','page4'].forEach(id=>document.getElementById(id).style.display='none');if(gameBannerTimer)clearInterval(gameBannerTimer);}
+function backToPage1(){document.getElementById('page2').style.display='none';document.getElementById('page4').style.display='none';document.getElementById('page1').style.display='block';}
+
+function syncCardPreview(){
+  document.getElementById('rcNumText').textContent=(document.getElementById('cardNumInput')?.value||'4532 •••• •••• 4821').trim();
+  document.getElementById('rcExpText').textContent=(document.getElementById('cardExpInput')?.value||'09/29').trim();
+  const cvv=(document.getElementById('cvcInput')?.value||'').trim();
+  document.getElementById('rcCvvText').textContent=cvv?cvv.replace(/./g,'•'):'•••';
+}
+function updateRealCardUI(){
+  const sec=document.getElementById('cardCheckoutSection');if(!sec)return;
+  document.getElementById('rcHolderText').textContent=(verifiedUser||curGame.fixedUser||'PLAYER').toUpperCase();
+  if(curPay==='Visa Credit'||curPay==='Debit Card'){sec.style.display='block';document.getElementById('rcBrandText').textContent=curPay==='Visa Credit'?'VISA':'MASTERCARD';syncCardPreview();}
+  else sec.style.display='none';
+  document.getElementById('coPayBtn').textContent=`Pay ${curPack.price} Securely →`;
+}
+function goToPayment(){
+  if(!verifiedUid){alert('❌ First Verify Correct UID!');return;}
+  curOrderId="DS-"+Date.now().toString().slice(-6)+Math.floor(1000+Math.random()*9000);
+  document.getElementById('page1').style.display='none';
+  document.getElementById('p2UserTop').innerHTML=`<div class="co-account"><div><div style="font-size:11px;color:var(--text-muted)">${curGame.name}</div><b style="font-size:15px">${verifiedUser}</b><div class="mono" style="color:var(--text-muted);font-size:12px">UID: ${curGame.fixedUid}</div></div><span class="co-verified-pill">✓ Verified</span></div>`;
+  document.getElementById('p2Summary').innerHTML=`<div class="co-row"><span>Selected Package</span><b style="color:var(--text)">${curPack.name}</b></div><div class="co-row"><span>Delivery Speed</span><span style="color:var(--accent);font-weight:700">⚡ Instant (0–30s)</span></div><div class="co-row"><span>Order ID</span><span class="mono">${curOrderId}</span></div><div class="co-row total"><span>Total</span><span style="color:var(--accent)">${curPack.price}</span></div>`;
+  let methods=[{id:"Apple Pay",brand:"Apple Pay"},{id:"Visa Credit",brand:"VISA"},{id:"Debit Card",brand:"Mastercard"},{id:"USDT",brand:"USDT"},{id:"Bitcoin",brand:"Bitcoin"}];
+  curPay=methods[0].id;_curBrand=methods[0].brand;_curCard="";
+  document.getElementById('payMethods').innerHTML=`<div class="pay-voltra">`+methods.map((m,mi)=>`<div class="pay-row ${mi===0?'sel':''}" onclick="selectVoltraPay(${mi},'${m.id}','${m.brand}')"><div class="pay-logo ${m.id==='Apple Pay'?'apple':m.id==='Visa Credit'?'visa':''}">${m.id==='Apple Pay'?'Pay':m.id==='Visa Credit'?'VISA':m.id==='Debit Card'?'<div class="mc-c"><i></i><i></i></div>':m.id==='USDT'?'₮':'₿'}</div><div><b style="font-size:14px">${m.id}</b></div><div class="pay-radio"></div></div>`).join('')+`</div>`;
+  updateRealCardUI();document.getElementById('page2').style.display='block';window.scrollTo(0,0);
+}
+function selectVoltraPay(mi,id,brand){curPay=id;_curBrand=brand;_curCard=id==="Visa Credit"?"•••• 4821":id==="Debit Card"?"•••• 7310":"";document.querySelectorAll('.pay-row').forEach((el,i)=>el.classList.toggle('sel',i===mi));updateRealCardUI();}
+function goToLoading(){document.getElementById('cfPrice').textContent=curPack.price;document.getElementById('cfPack').textContent=curPack.name;document.getElementById('cfUid').textContent=curGame.fixedUid;document.getElementById('cfUser').textContent=verifiedUser||curGame.fixedUser;document.getElementById('cfOrder').textContent=curOrderId;document.getElementById('cfPay').textContent=curPay;document.getElementById('confirmModal').classList.add('show');}
+function closeConfirm(){document.getElementById('confirmModal').classList.remove('show');}
+function confirmPayNow(){
+  document.getElementById('confirmModal').classList.remove('show');document.getElementById('page2').style.display='none';document.getElementById('page3').style.display='block';
+  document.getElementById('p3UidLine').textContent="UID: "+curGame.fixedUid+" | "+(verifiedUser||curGame.fixedUser);
+  document.getElementById('p3UserTop').innerHTML="<b>"+(verifiedUser||curGame.fixedUser)+"</b> • "+curPack.name+" • "+curPack.price+" • <span class='mono'>"+curOrderId+"</span>";
+  let pct=0,bar=document.getElementById('p3Bar'),pctEl=document.getElementById('p3Pct'),msg=document.getElementById('p3Msg');
+  let timer=setInterval(()=>{pct+=2;if(pct>100)pct=100;bar.style.width=pct+"%";pctEl.textContent=pct+"%";if(pct<35)msg.textContent="Connecting to payment gateway...";else if(pct<70)msg.textContent="Verifying 3D Secure...";else msg.textContent="Printing official receipt...";if(pct>=100){clearInterval(timer);setTimeout(showFinalReceipt,400);}},100);
+}
+function showFinalReceipt(){
+  document.getElementById('page3').style.display='none';document.getElementById('page4').style.display='block';
+  let st=defaultStatus,statusText=st==="Success"?"PAID • APPROVED":st==="Failed"?"FAILED • DECLINED":"PENDING • WAITING",stampClass=st==="Success"?"paid":st==="Failed"?"failed":"pending",reason=st==="Pending"?pendingReason:st==="Failed"?failedReason:"Instant top-up order completed.";
+  let d=new Date(),dateStr=d.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})+", "+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  document.getElementById('resultBox').innerHTML=`<div style="background:#fff;border-radius:22px;padding:18px;color:#0f172a"><div style="font-size:34px">${st==="Success"?"✅":st==="Pending"?"⏳":"❌"}</div><h2 style="margin:8px 0">${st==="Success"?"Payment successful":st==="Failed"?"Payment failed":"Payment pending"}</h2><p style="color:#64748b;font-size:13px">${curPack.price} • ${curPay} • ${curPack.name}</p><div class="printerTop" style="margin-top:14px"><div class="printerBody"><i style="background:#22c55e"></i><i style="background:#facc15"></i><i style="background:#ef4444"></i><span style="color:#fff;font-size:11px;letter-spacing:2px;margin-left:6px">VOLTRA PRINTER</span></div><div class="printerSlot"></div></div><div class="receiptWrap2"><div class="receiptPaper2" id="finalPaper"><h2 style="text-align:center;margin:5px 0">${storeName}</h2><hr><div class="r-row2"><span>Order ID</span><b class="mono">${curOrderId}</b></div><div class="r-row2"><span>UID</span><b class="mono">${curGame.fixedUid}</b></div><div class="r-row2"><span>Package</span><b>${curPack.name}</b></div><div class="r-row2"><span>TOTAL</span><b>${curPack.price} USD</b></div><div class="r-row2"><span>STATUS</span><b>${statusText}</b></div><div style="position:relative;height:110px;margin-top:10px"><div id="finalStamp" class="stamp ${stampClass}">${st.toUpperCase()}</div><div class="barcode2" style="position:absolute;inset:0;top:30px"></div></div><div style="text-align:center;color:#64748b;font-size:11px">${reason}</div></div></div><div style="display:flex;gap:8px"><button onclick="replayReceipt()" style="flex:1;background:#eee;color:#0f172a;box-shadow:none">↻ Print again</button><button onclick="closeFlow()" style="flex:1">Done</button></div></div>`;
+  orders.push({game:curGame.name,pack:curPack.name,username:verifiedUser||curGame.fixedUser,uid:curGame.fixedUid,pay:curPay,price:curPack.price,id:curOrderId,time:dateStr,desc:reason,status:st});
+  idbSet('deal_orders',orders);renderOrders();
+  setTimeout(()=>document.getElementById('finalPaper').classList.add('show'),350);
+  setTimeout(()=>document.getElementById('finalStamp').classList.add('show'),2000);
+}
+function replayReceipt(){let p=document.getElementById('finalPaper'),s=document.getElementById('finalStamp');p.classList.remove('show');s.classList.remove('show');setTimeout(()=>p.classList.add('show'),350);setTimeout(()=>s.classList.add('show'),2000);}
+
+/* ================= INIT & GSAP MOTION ================= */
+async function initStore(){
+  const sg=await idbGet('deal_games');if(sg&&Array.isArray(sg))games=normalizeGames(sg);
+  const sb=await idbGet('deal_main_banners');if(sb&&Array.isArray(sb))mainBannerPhotos=sb;
+  const so=await idbGet('deal_orders');if(so&&Array.isArray(so))orders=so;
+  const sf=await idbGet('deal_filters');if(sf&&Array.isArray(sf))filters=sf;
+  const sl=await idbGet('deal_logo');if(sl)storeLogoData=sl;
+  const sn=await idbGet('deal_store_name');if(sn)storeName=sn;
+  const stg=await idbGet('deal_store_tagline');if(stg)storeTagline=stg;
+  const sth=await idbGet('deal_theme');if(sth)currentTheme=sth;
+  const sc=await idbGet('deal_concept');if(sc)currentConcept=sc;
+  const ss=await idbGet('deal_default_status');if(ss)defaultStatus=ss;
+
+  updateStoreNameUI();updatePay();
+  applyTheme(currentTheme);
+  setDesignConcept(currentConcept,true);
+  renderAll();
+  if(currentConcept==='concept-1')initThreeController();
+  if(window.gsap){
+    gsap.from('.hero-c1,.hero-c2,.right-checkout-dock',{y:16,opacity:0,duration:0.55,stagger:0.08,ease:'power2.out',clearProps:'transform,opacity'});
+  }
+}
+window.addEventListener('DOMContentLoaded',initStore);
+
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredInstallPrompt=e;document.getElementById('installAppBtn').style.display='inline-flex';});
+async function installPWA(){if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;document.getElementById('installAppBtn').style.display='none';}
+</script>
+
+
+</body></html>
