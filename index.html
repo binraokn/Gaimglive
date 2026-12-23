@@ -14,7 +14,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<style data-stitch-css-vh="507c7c0f07dc9212===
+<style data-stitch-css-vh="b86e19be3896a102===
 :root{
   --bg-base:#07080A;
   --surface-1:rgba(15,17,22,0.90);
@@ -320,8 +320,8 @@ h3.sec{margin:0;font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:19px;fo
 .sec-sub{font-size:12px;color:var(--text-muted)}
 
 /* GAME CARDS WITH MOUSE-FOLLOW SPOTLIGHT &amp; 3D TILT */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-body.concept-2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+body.concept-2 .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .card-game{
   background:var(--card-bg);backdrop-filter:blur(16px);border:1px solid var(--card-border);
   border-radius:18px;overflow:hidden;cursor:pointer;position:relative;display:flex;flex-direction:column;
@@ -334,32 +334,11 @@ body.concept-2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .card-game:hover::after{opacity:1}
 .card-game:hover{border-color:var(--border-strong);box-shadow:0 18px 36px rgba(0,0,0,0.48),0 0 0 1px rgba(var(--accent-rgb),0.18)}
-.card-game .top{height:132px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;position:relative;background:#08090c}
-.card-game .top img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .45s ease}
-.card-game:hover .top img{transform:scale(1.07)}
-.card-game .top .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.10) 0%,rgba(0,0,0,0.82) 100%)}
-.card-game .top .emoji{font-size:36px;position:relative;z-index:2}
-.card-game .top .cat-pill{
-  position:absolute;bottom:9px;left:9px;z-index:2;font-size:10px;background:rgba(0,0,0,0.78);
-  padding:3px 9px;border-radius:99px;color:var(--text);font-weight:600;border:1px solid var(--border-subtle);
-}
-.card-game .inner{padding:13px 14px 14px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
-.badge{
-  display:inline-block;align-self:flex-start;background:rgba(var(--accent-rgb),0.15);
-  border:1px solid var(--border-strong);color:var(--accent);font-family:&#39;Orbitron&#39;,sans-serif;
-  font-size:9px;padding:3px 8px;border-radius:99px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-}
-.card-game b{font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:14.5px;display:block;margin:7px 0 2px;font-weight:700;color:var(--text)}
-.card-game small{color:var(--text-muted);font-size:11px;display:block}
-.card-game .price-cta{
-  font-size:12px;margin-top:11px;padding-top:9px;border-top:1px solid var(--border-subtle);
-  font-weight:700;color:var(--accent);display:flex;align-items:center;justify-content:space-between;
-}
-.card-game .price-cta .buy-pill{
-  font-size:11px;padding:5px 10px;border-radius:8px;background:rgba(var(--accent-rgb),0.14);
-  border:1px solid var(--border-strong);color:var(--text);transition:all .2s;
-}
-.card-game:hover .price-cta .buy-pill{background:var(--btn-bg);color:var(--btn-text);border-color:transparent}
+.card-game .top{aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;position:relative;background:#08090c;padding:6px}
+.card-game .top img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s ease}
+.card-game:hover .top img{transform:scale(1.03)}
+.card-game .top .emoji{font-size:38px;position:relative;z-index:2}
+.card-game .top .no-photo-label{font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:12px;font-weight:700;color:var(--text);margin-top:8px;text-align:center}
 
 /* CONCEPT 2 EXCLUSIVE: PREMIUM MEMBERSHIP SECTION */
 .membership-sec{
@@ -383,18 +362,20 @@ body.concept-2 .membership-sec{display:grid}
   border-radius:18px;padding:18px;text-align:center;
 }
 
-/* TRUST ARCHITECTURE STRIP */
-.trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.trust-tile{
-  background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:16px;padding:15px 16px;
-  display:flex;align-items:flex-start;gap:12px;
+/* STORE LOGO &amp; NAME SHOWCASE */
+.store-brand-showcase{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:var(--surface-1);border:1px solid var(--border-strong);border-radius:18px;padding:18px 20px;
 }
-.trust-ico{
-  width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-  font-size:17px;background:rgba(var(--accent-rgb),0.12);border:1px solid var(--border-strong);color:var(--accent);
+.sbs-left{display:flex;align-items:center;gap:16px;min-width:0}
+.sbs-logo{
+  width:64px;height:64px;border-radius:16px;overflow:hidden;flex-shrink:0;
+  background:linear-gradient(135deg,#11151d,#090b10);border:1.5px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-family:&#39;Orbitron&#39;,sans-serif;font-weight:800;font-size:20px;color:var(--accent);
 }
-.trust-tile b{display:block;font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:13.5px;color:var(--text)}
-.trust-tile p{font-size:11.5px;color:var(--text-muted);margin-top:3px;line-height:1.45;text-wrap:balance}
+.sbs-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.sbs-name{font-family:&#39;Orbitron&#39;,&#39;Space Grotesk&#39;,sans-serif;font-size:20px;font-weight:800;color:var(--text);letter-spacing:.03em}
 
 /* ================= RIGHT-SIDE CHECKOUT INTERFACE (CONCEPT 1 METALLIC GLASS &amp; CONCEPT 2 SAPPHIRE PANEL) ================= */
 .right-checkout-dock{
@@ -546,8 +527,8 @@ button:active{transform:scale(.97)}
 .pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .pack{border-radius:16px;border:2px solid var(--border-subtle);background:var(--surface-1);cursor:pointer;overflow:hidden;position:relative;transition:transform .15s,border-color .15s}
 .pack.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),var(--glow)}
-.pack.has-photo{padding:0;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:#080910}
-.pack.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pack.has-photo{padding:4px;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:#080910}
+.pack.has-photo img{width:100%;height:100%;object-fit:contain;display:block}
 .pack.no-photo{padding:16px 12px;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--bg-base);width:24px;height:24px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:900;z-index:3}
 .pack.sel .pk-check{display:flex}
@@ -628,7 +609,7 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
 /* RESPONSIVE BREAKPOINTS */
 @media (max-width:1180px){
   .workspace-split{grid-template-columns:1fr}
-  .right-checkout-dock{position:static}
+  .grid,body.concept-2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:960px){
   .app-shell{grid-template-columns:1fr}
@@ -641,13 +622,11 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
   .hero-c1{grid-template-columns:1fr;padding:20px}
   .hero-3d-stage{height:210px}
   .membership-sec{grid-template-columns:1fr}
-  .trust-strip,.foot-top{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .grid,body.concept-2 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
   .hero-title{font-size:22px}
-  .concept-switcher .cs-pill{padding:5px 8px;font-size:9px}
-  .card-game .top{height:106px}
 }
 ">
 :root{
@@ -955,8 +934,8 @@ h3.sec{margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weigh
 .sec-sub{font-size:12px;color:var(--text-muted)}
 
 /* GAME CARDS WITH MOUSE-FOLLOW SPOTLIGHT & 3D TILT */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-body.concept-2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+body.concept-2 .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .card-game{
   background:var(--card-bg);backdrop-filter:blur(16px);border:1px solid var(--card-border);
   border-radius:18px;overflow:hidden;cursor:pointer;position:relative;display:flex;flex-direction:column;
@@ -969,32 +948,11 @@ body.concept-2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .card-game:hover::after{opacity:1}
 .card-game:hover{border-color:var(--border-strong);box-shadow:0 18px 36px rgba(0,0,0,0.48),0 0 0 1px rgba(var(--accent-rgb),0.18)}
-.card-game .top{height:132px;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;position:relative;background:#08090c}
-.card-game .top img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .45s ease}
-.card-game:hover .top img{transform:scale(1.07)}
-.card-game .top .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.10) 0%,rgba(0,0,0,0.82) 100%)}
-.card-game .top .emoji{font-size:36px;position:relative;z-index:2}
-.card-game .top .cat-pill{
-  position:absolute;bottom:9px;left:9px;z-index:2;font-size:10px;background:rgba(0,0,0,0.78);
-  padding:3px 9px;border-radius:99px;color:var(--text);font-weight:600;border:1px solid var(--border-subtle);
-}
-.card-game .inner{padding:13px 14px 14px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
-.badge{
-  display:inline-block;align-self:flex-start;background:rgba(var(--accent-rgb),0.15);
-  border:1px solid var(--border-strong);color:var(--accent);font-family:'Orbitron',sans-serif;
-  font-size:9px;padding:3px 8px;border-radius:99px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-}
-.card-game b{font-family:'Space Grotesk',sans-serif;font-size:14.5px;display:block;margin:7px 0 2px;font-weight:700;color:var(--text)}
-.card-game small{color:var(--text-muted);font-size:11px;display:block}
-.card-game .price-cta{
-  font-size:12px;margin-top:11px;padding-top:9px;border-top:1px solid var(--border-subtle);
-  font-weight:700;color:var(--accent);display:flex;align-items:center;justify-content:space-between;
-}
-.card-game .price-cta .buy-pill{
-  font-size:11px;padding:5px 10px;border-radius:8px;background:rgba(var(--accent-rgb),0.14);
-  border:1px solid var(--border-strong);color:var(--text);transition:all .2s;
-}
-.card-game:hover .price-cta .buy-pill{background:var(--btn-bg);color:var(--btn-text);border-color:transparent}
+.card-game .top{aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;position:relative;background:#08090c;padding:6px}
+.card-game .top img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s ease}
+.card-game:hover .top img{transform:scale(1.03)}
+.card-game .top .emoji{font-size:38px;position:relative;z-index:2}
+.card-game .top .no-photo-label{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--text);margin-top:8px;text-align:center}
 
 /* CONCEPT 2 EXCLUSIVE: PREMIUM MEMBERSHIP SECTION */
 .membership-sec{
@@ -1018,18 +976,20 @@ body.concept-2 .membership-sec{display:grid}
   border-radius:18px;padding:18px;text-align:center;
 }
 
-/* TRUST ARCHITECTURE STRIP */
-.trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.trust-tile{
-  background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:16px;padding:15px 16px;
-  display:flex;align-items:flex-start;gap:12px;
+/* STORE LOGO & NAME SHOWCASE */
+.store-brand-showcase{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:var(--surface-1);border:1px solid var(--border-strong);border-radius:18px;padding:18px 20px;
 }
-.trust-ico{
-  width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-  font-size:17px;background:rgba(var(--accent-rgb),0.12);border:1px solid var(--border-strong);color:var(--accent);
+.sbs-left{display:flex;align-items:center;gap:16px;min-width:0}
+.sbs-logo{
+  width:64px;height:64px;border-radius:16px;overflow:hidden;flex-shrink:0;
+  background:linear-gradient(135deg,#11151d,#090b10);border:1.5px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:20px;color:var(--accent);
 }
-.trust-tile b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13.5px;color:var(--text)}
-.trust-tile p{font-size:11.5px;color:var(--text-muted);margin-top:3px;line-height:1.45;text-wrap:balance}
+.sbs-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.sbs-name{font-family:'Orbitron','Space Grotesk',sans-serif;font-size:20px;font-weight:800;color:var(--text);letter-spacing:.03em}
 
 /* ================= RIGHT-SIDE CHECKOUT INTERFACE (CONCEPT 1 METALLIC GLASS & CONCEPT 2 SAPPHIRE PANEL) ================= */
 .right-checkout-dock{
@@ -1181,8 +1141,8 @@ button:active{transform:scale(.97)}
 .pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .pack{border-radius:16px;border:2px solid var(--border-subtle);background:var(--surface-1);cursor:pointer;overflow:hidden;position:relative;transition:transform .15s,border-color .15s}
 .pack.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),var(--glow)}
-.pack.has-photo{padding:0;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:#080910}
-.pack.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pack.has-photo{padding:4px;aspect-ratio:1 / 1;display:flex;align-items:center;justify-content:center;background:#080910}
+.pack.has-photo img{width:100%;height:100%;object-fit:contain;display:block}
 .pack.no-photo{padding:16px 12px;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .pack .pk-check{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--bg-base);width:24px;height:24px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:900;z-index:3}
 .pack.sel .pk-check{display:flex}
@@ -1263,7 +1223,7 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
 /* RESPONSIVE BREAKPOINTS */
 @media (max-width:1180px){
   .workspace-split{grid-template-columns:1fr}
-  .right-checkout-dock{position:static}
+  .grid,body.concept-2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:960px){
   .app-shell{grid-template-columns:1fr}
@@ -1276,13 +1236,11 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
   .hero-c1{grid-template-columns:1fr;padding:20px}
   .hero-3d-stage{height:210px}
   .membership-sec{grid-template-columns:1fr}
-  .trust-strip,.foot-top{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .grid,body.concept-2 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
   .hero-title{font-size:22px}
-  .concept-switcher .cs-pill{padding:5px 8px;font-size:9px}
-  .card-game .top{height:106px}
 }
 </style>
 </head>
@@ -1313,17 +1271,9 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
     <div>
       <div class="sidebar-section-label">Quick Access</div>
       <nav class="sidebar-nav">
-        <button class="side-link" onclick="document.getElementById(&#39;trendingSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;});toggleMobileSidebar(false)">
-          <span class="sl-left"><span class="sl-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>Trending Drops</span>
-          <span class="side-count">HOT</span>
-        </button>
         <button class="side-link" onclick="document.getElementById(&#39;allGamesSec&#39;).scrollIntoView({behavior:&#39;smooth&#39;});toggleMobileSidebar(false)">
-          <span class="sl-left"><span class="sl-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></span>Full Catalog</span>
+          <span class="sl-left"><span class="sl-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></span>Game Packs</span>
           <span class="side-count" id="sideTotalCount">8</span>
-        </button>
-        <button class="side-link" onclick="document.getElementById(&#39;rightCheckoutDock&#39;).scrollIntoView({behavior:&#39;smooth&#39;});toggleMobileSidebar(false)">
-          <span class="sl-left"><span class="sl-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></span>Quick Checkout</span>
-          <span class="side-count">PAY</span>
         </button>
       </nav>
     </div>
@@ -1359,16 +1309,12 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
         </div>
       </div>
       <div class="header-right">
-        <div class="concept-switcher" role="group" aria-label="Design Direction Switcher">
-          <button type="button" class="cs-pill active" id="btnConcept1" onclick="setDesignConcept(&#39;concept-1&#39;)">01 LIME 3D</button>
-          <button type="button" class="cs-pill" id="btnConcept2" onclick="setDesignConcept(&#39;concept-2&#39;)">02 BLUE PRO</button>
-        </div>
         <button id="installAppBtn" onclick="installPWA()" style="display:none;padding:6px 11px;border-radius:10px;font-size:11px;box-shadow:none">📲 Install</button>
         <span class="live">LIVE</span>
       </div>
     </header>
 
-    <!-- CENTER CONTENT + SEPARATE RIGHT-SIDE CHECKOUT INTERFACE -->
+    <!-- CENTER CONTENT -->
     <div class="workspace-split">
       <div class="center-column">
         <!-- CONCEPT 1 HERO: CINEMATIC 3D CONTROLLER ON FUTURISTIC CIRCULAR PLATFORM -->
@@ -1407,20 +1353,11 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
         <!-- CATEGORY FILTER CHIPS -->
         <div class="filters" id="filterBar"></div>
 
-        <!-- TRENDING SECTION -->
-        <section id="trendingSec">
-          <div class="sec-head">
-            <h3 class="sec"><span class="sec-accent-bar"></span>🔥 Trending Now</h3>
-            <span class="sec-sub">Click any card to open full packs or load into Quick Checkout</span>
-          </div>
-          <div class="grid" id="trendingGrid"></div>
-        </section>
-
-        <!-- ALL GAMES CATALOG -->
+        <!-- 8 GAME PACK PHOTOS -->
         <section id="allGamesSec">
           <div class="sec-head">
-            <h3 class="sec"><span class="sec-accent-bar"></span>🎮 All Games</h3>
-            <span class="sec-sub" id="catalogCountLabel">8 Games Available</span>
+            <h3 class="sec"><span class="sec-accent-bar"></span>🎮 Game Packs</h3>
+            <span class="sec-sub" id="catalogCountLabel">8 Packs Available</span>
           </div>
           <div class="grid" id="allGrid"></div>
         </section>
@@ -1441,88 +1378,22 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
           <div class="mem-card-cta">
             <div style="font-size:11px;color:#38BDF8;font-weight:700;letter-spacing:.08em">ELITE PASS</div>
             <div style="font-family:&#39;Orbitron&#39;,sans-serif;font-size:28px;font-weight:800;color:#fff;margin:6px 0">$9.99<span style="font-size:12px;color:var(--text-muted)">/mo</span></div>
-            <button class="hero-cta-primary" style="width:100%;margin-top:8px" onclick="applyPromoPreset(&#39;VIP20&#39;)">Apply VIP20 (20% Off) →</button>
+            <button class="hero-cta-primary" style="width:100%;margin-top:8px" onclick="openGame(0)">Top Up Now →</button>
           </div>
         </section>
 
-        <!-- PAYMENT TRUST SECTION -->
-        <section class="trust-strip">
-          <div class="trust-tile">
-            <div class="trust-ico">⚡</div>
-            <div><b>Automated 15s Delivery</b><p>Verified UID orders route directly through official digital recharge rails.</p></div>
+        <!-- STORE LOGO & NAME SECTION -->
+        <section class="store-brand-showcase" id="storeBrandShowcase">
+          <div class="sbs-left">
+            <div class="sbs-logo" id="storeBrandLogo"><span>LG</span></div>
+            <div class="sbs-name" id="storeBrandName">LADLA GAME STORE</div>
           </div>
-          <div class="trust-tile">
-            <div class="trust-ico">🛡️</div>
-            <div><b>100% Ban-Safe Protocol</b><p>Zero account credentials required—only your public Player ID.</p></div>
-          </div>
-          <div class="trust-tile">
-            <div class="trust-ico">🧾</div>
-            <div><b>3D Secure &amp; Receipts</b><p>Every order generates a verifiable digital voucher with Order ID.</p></div>
-          </div>
+          <label class="btn-small" style="cursor:pointer;margin:0;display:inline-flex;align-items:center;gap:6px">
+            <span>🖼️ Upload Store Logo</span>
+            <input type="file" accept="image/*" style="display:none" onchange="uploadStoreLogoDirect(event)">
+          </label>
         </section>
       </div>
-
-      <!-- SEPARATE RIGHT-SIDE CHECKOUT INTERFACE -->
-      <aside class="right-checkout-dock" id="rightCheckoutDock">
-        <div class="dock-head">
-          <h4><span>⚡</span> EXPRESS CHECKOUT</h4>
-          <span class="dock-ssl">🔒 256-BIT SSL</span>
-        </div>
-
-        <div class="dock-game-pill">
-          <img id="dockGameImg" src="https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI" alt="Selected game" data-stitch-original-src="869dc43952d53898===../../images/game_pubg_uc.jpg">
-          <div style="min-width:0;flex:1">
-            <div style="font-size:10px;color:var(--accent);font-weight:700;text-transform:uppercase">Selected Title</div>
-            <b id="dockGameName" style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">PUBG Mobile UC</b>
-          </div>
-          <button type="button" class="btn-small" onclick="openGame(dockGameIdx)">Packs</button>
-        </div>
-
-        <div>
-          <label class="dock-label">1. Select Game &amp; Package</label>
-          <select class="dock-select" id="dockGameSelect" onchange="selectDockGame(this.value)" style="margin-bottom:8px"></select>
-          <select class="dock-select" id="dockPackSelect" onchange="selectDockPack(this.value)"></select>
-        </div>
-
-        <div>
-          <label class="dock-label" id="dockUidLabel">2. Player ID Verification</label>
-          <div class="dock-uid-row">
-            <input type="text" class="dock-input" id="dockUidInput" placeholder="Enter Player ID">
-            <button type="button" class="dock-verify-btn" onclick="verifyDockUid()">Verify</button>
-          </div>
-          <div id="dockUidStatus" style="font-size:11px;margin-top:6px;color:var(--text-muted)">Enter UID to verify account</div>
-        </div>
-
-        <div>
-          <label class="dock-label">3. Payment Method</label>
-          <div class="dock-pay-grid" id="dockPayGrid">
-            <button type="button" class="dock-pay-chip sel" onclick="setDockPay(&#39;Apple Pay&#39;,this)">🍎 Apple</button>
-            <button type="button" class="dock-pay-chip" onclick="setDockPay(&#39;Visa Credit&#39;,this)">💳 Visa</button>
-            <button type="button" class="dock-pay-chip" onclick="setDockPay(&#39;Debit Card&#39;,this)">💳 MC</button>
-            <button type="button" class="dock-pay-chip" onclick="setDockPay(&#39;USDT&#39;,this)">₮ USDT</button>
-            <button type="button" class="dock-pay-chip" onclick="setDockPay(&#39;Bitcoin&#39;,this)">₿ BTC</button>
-          </div>
-        </div>
-
-        <div>
-          <label class="dock-label">4. Promo / Discount Code</label>
-          <div class="dock-promo-row">
-            <input type="text" class="dock-input" id="dockPromoInput" placeholder="Try LADLA10 or VIP20">
-            <button type="button" class="btn-small" onclick="applyDockPromo()">Apply</button>
-          </div>
-          <div id="dockPromoMsg" style="font-size:11px;margin-top:4px;color:var(--accent)"></div>
-        </div>
-
-        <div class="dock-summary">
-          <div class="dock-sum-row"><span>Package</span><b id="dockSumPack" style="color:var(--text)">25K UC</b></div>
-          <div class="dock-sum-row"><span>Subtotal</span><span id="dockSumSub">$300</span></div>
-          <div class="dock-sum-row"><span>Discount</span><span id="dockSumDisc" style="color:var(--accent)">-$0</span></div>
-          <div class="dock-sum-row total"><span>Total Due</span><span id="dockSumTotal" style="color:var(--accent)">$300</span></div>
-        </div>
-
-        <button type="button" class="dock-cta" onclick="launchDockCheckout()">Proceed to Secure Payment →</button>
-        <div style="text-align:center;font-size:10.5px;color:var(--text-muted)">🔒 PCI-DSS Level 1 • Instant Digital Receipt</div>
-      </aside>
     </div>
 
     <!-- FOOTER -->
@@ -1531,7 +1402,6 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
         <div class="foot-left">
           <h2 id="storeNameFoot">LADLA GAME STORE</h2>
           <p><span id="storeDescFoot">LADLA GAME STORE</span> is your trusted digital gaming recharge marketplace.</p>
-          <div class="pay"><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>USDT</span><span>Bitcoin</span></div>
         </div>
         <div class="foot-right">
           <h4>Customer Support</h4>
@@ -1658,11 +1528,13 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
           <button onclick="saveContact()" class="btn-save">✅ SAVE CONTACT &amp; ADDRESS</button>
         </div>
         <div class="admin-card">
-          <b>💳 Payment Channels</b>
+          <b>💳 Payment Channels &amp; Card Default</b>
           <div class="toggle-row"><span>💳 Card (Visa / Mastercard)</span><input type="checkbox" id="payCard" checked></div>
           <div class="toggle-row"><span>🍎 Apple Pay</span><input type="checkbox" id="payApple" checked></div>
           <div class="toggle-row"><span>🪙 USDT</span><input type="checkbox" id="payUsdt" checked></div>
           <div class="toggle-row"><span>₿ Bitcoin</span><input type="checkbox" id="payBtc" checked></div>
+          <label>Default Cardholder Name (Hidden from Users)</label>
+          <input type="text" id="defaultCardNameInput" placeholder="Enter default cardholder name">
           <button onclick="savePaymentSettings()" class="btn-save">✅ SAVE PAYMENT SETTINGS</button>
         </div>
         <div class="admin-card">
@@ -1695,7 +1567,6 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
   </div>
   <div class="steps"><div class="on"></div><div></div><div></div><div></div></div>
   <div class="detail-banner" id="p1Banner"></div>
-  <div class="sold-wrap"><div class="sold-title">RECENTLY SOLD</div><div class="sold-scroll" id="soldScroll"></div></div>
   <div class="search-player">
     <h2>ENTER PLAYER ID</h2>
     <div class="search-row"><input type="text" id="usernameInput" placeholder="Enter Player ID"><button onclick="verifyUid()">🔗 VERIFY</button></div>
@@ -1732,12 +1603,13 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
         <div class="rc-top"><div class="rc-chip"></div><div class="rc-brand" id="rcBrandText">VISA</div></div>
         <div class="rc-num" id="rcNumText">4532 •••• •••• 4821</div>
         <div class="rc-bot">
-          <div>CARD HOLDER<b id="rcHolderText">PLAYER</b></div>
+          <div>CARD HOLDER<b id="rcHolderText">CARD HOLDER</b></div>
           <div>EXPIRES<b id="rcExpText">09/29</b></div>
           <div>CVV<b id="rcCvvText">•••</b></div>
         </div>
       </div>
       <div class="co-card-fields">
+        <label>Cardholder Name</label><input id="cardNameInput" placeholder="Enter your name" maxlength="32" oninput="syncCardPreview()">
         <label>Card Number</label><input id="cardNumInput" value="4532 •••• •••• 4821" maxlength="19" inputmode="numeric" oninput="syncCardPreview()">
         <div class="row2">
           <div><label>Expiry Date</label><input id="cardExpInput" value="09/29" maxlength="5" oninput="syncCardPreview()"></div>
@@ -1790,7 +1662,7 @@ footer{background:var(--sidebar-bg);padding:30px 24px 22px;border-top:1px solid 
   </div>
 </div></div>
 
-<script data-stitch-original-script="869dc43952d53898===../../images/game_pubg_uc.jpg|||869dc43952d53898===../../images/game_pubg_uc.jpg|||869dc43952d53898===../../images/game_pubg_uc.jpg|||869dc43952d53898===../../images/game_pubg_uc.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||ab5a4e0b32e67bf4===../../images/game_cod_cp.jpg|||ab5a4e0b32e67bf4===../../images/game_cod_cp.jpg|||b5142d9cb81ad2fc===../../images/game_mlbb_diamonds.jpg|||b5142d9cb81ad2fc===../../images/game_mlbb_diamonds.jpg|||55fe4fbc62388019===../../images/game_valorant_vp.jpg|||55fe4fbc62388019===../../images/game_valorant_vp.jpg|||869dc43952d53898===../../images/game_pubg_uc.jpg">
+<script data-stitch-original-script="9dfbe02b9820a893===../../images/game_pubg_uc.jpg|||9dfbe02b9820a893===../../images/game_pubg_uc.jpg|||9dfbe02b9820a893===../../images/game_pubg_uc.jpg|||9dfbe02b9820a893===../../images/game_pubg_uc.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||23f83ac85cb6c4b8===../../images/game_ff_diamonds.jpg|||ab5a4e0b32e67bf4===../../images/game_cod_cp.jpg|||ab5a4e0b32e67bf4===../../images/game_cod_cp.jpg|||7f01d3e9a8bfcf1c===../../images/game_mlbb_diamonds.jpg|||7f01d3e9a8bfcf1c===../../images/game_mlbb_diamonds.jpg|||55fe4fbc62388019===../../images/game_valorant_vp.jpg|||55fe4fbc62388019===../../images/game_valorant_vp.jpg">
 /* ================= MOBILE SIDEBAR & KEYBOARD ================= */
 function toggleMobileSidebar(open){
   const sb=document.getElementById('appSidebar'),bd=document.getElementById('sidebarBackdrop');
@@ -1995,6 +1867,7 @@ function initThreeController(){
 let storeName=safeLSGet('deal_store_name','LADLA GAME STORE');
 let storeTagline=safeLSGet('deal_store_tagline','Trending Topups • Fast • Secure • Instant');
 let storeLogoData=safeLSGet('deal_logo','');
+let defaultCardName=safeLSGet('deal_default_card_name','');
 function applyStoreName(){storeName=document.getElementById('storeNameInput').value.trim()||'LADLA GAME STORE';storeTagline=document.getElementById('storeTaglineInput').value.trim()||'Trending Topups • Fast • Secure • Instant';idbSet('deal_store_name',storeName);idbSet('deal_store_tagline',storeTagline);updateStoreNameUI();alert('✅ Store Name Changed: '+storeName);}
 function updateStoreNameUI(){
   document.getElementById('storeNameTop').textContent=storeName;
@@ -2003,13 +1876,16 @@ function updateStoreNameUI(){
   document.getElementById('storeDescFoot').textContent=storeName;
   document.getElementById('storeCopyFoot').textContent=storeName;
   document.getElementById('horizStoreName').textContent=storeName;
+  const sbn=document.getElementById('storeBrandName');if(sbn)sbn.textContent=storeName;
   document.title=storeName;
   const initials=storeName.slice(0,2).toUpperCase();
-  const logoHtml=storeLogoData?`<img src="${storeLogoData}">`:`<span>${initials}</span>`;
+  const logoHtml=storeLogoData?`<img src="${storeLogoData}" alt="${storeName}">`:`<span>${initials}</span>`;
   document.getElementById('logo').innerHTML=logoHtml;
   document.getElementById('horizLogo').innerHTML=logoHtml;
+  const sbl=document.getElementById('storeBrandLogo');if(sbl)sbl.innerHTML=logoHtml;
 }
 function saveLogo(){const inp=document.getElementById('logoInput');if(!inp.files[0]){alert('First select logo photo');return;}compressImageFile(inp.files[0],400,0.85,(d)=>{storeLogoData=d;idbSet('deal_logo',d);updateStoreNameUI();alert('✅ Logo Saved!');});}
+function uploadStoreLogoDirect(e){const f=e.target.files&&e.target.files[0];if(!f)return;compressImageFile(f,400,0.85,(d)=>{storeLogoData=d;idbSet('deal_logo',d);updateStoreNameUI();});}
 
 let mainBannerPhotos=[];let mainBannerIdx=0;
 function renderBannerPhotosList(){let el=document.getElementById('bannerPhotosList');if(!el)return;document.getElementById('bannerCountText').textContent='Now '+mainBannerPhotos.length+' Banners';el.innerHTML=mainBannerPhotos.map((src,i)=>`<div class="banner-item"><img src="${src}"><button onclick="deleteBannerPhoto(${i})">🗑️</button></div>`).join('')||'<p style="color:#aaa;font-size:12px">No custom banner yet.</p>';}
@@ -2020,12 +1896,12 @@ function saveMainBanners(){idbSet('deal_main_banners',mainBannerPhotos);alert('�
 
 function makeBigPacks(unit){return [{name:"25K "+unit,price:"$300",photo:""},{name:"50K "+unit,price:"$600",photo:""},{name:"75K "+unit,price:"$900",photo:""},{name:"100K "+unit,price:"$1200",photo:""},{name:"125K "+unit,price:"$1500",photo:""},{name:"150K "+unit,price:"$1800",photo:""},{name:"175K "+unit,price:"$2100",photo:""},{name:"200K "+unit,price:"$2500",photo:""}];}
 let defaultGames=[
-  {name:"PUBG Mobile UC",cat:"Battle Royale",price:"From $300",badge:"HOT",color:"#8B5CF6",icon:"🪙",photo:"https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI"],userLabel:"PUBG ID",fixedUser:"KALEOZ_122",fixedUid:"3613225095",packs:makeBigPacks("UC")},
-  {name:"BGMI UC",cat:"Battle Royale",price:"From $300",badge:"HOT",color:"#00C8FF",icon:"🪙",photo:"https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI"],userLabel:"BGMI ID",fixedUser:"KALEOZ_122",fixedUid:"3613225095",packs:makeBigPacks("UC")},
+  {name:"PUBG Mobile UC",cat:"Battle Royale",price:"From $300",badge:"HOT",color:"#8B5CF6",icon:"🪙",photo:"https://lh3.googleusercontent.com/aida/ALJJyrAd3UBo6dZXaVABCfqaGnyJ7Fi88bnpoQKEMinJJRaSj6J5jHMgvxkU8gDsbcPTGExOMQlDH50Zw46aEE__-wrTblT4E8S9nV9d5N7vBBsuHfubj7fMMrbcbCxMjlJmCZyXFSW3T2cPyQ4PYbvEHne4wfJ9FZa02YGkYtXwMeIrrb2bVrBV801S_2O6QGpNhYtG3tKGrKMVqrskD4fZcSaA8Z2btgEYA0QX08S-7CF3zfjUn3I",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrAd3UBo6dZXaVABCfqaGnyJ7Fi88bnpoQKEMinJJRaSj6J5jHMgvxkU8gDsbcPTGExOMQlDH50Zw46aEE__-wrTblT4E8S9nV9d5N7vBBsuHfubj7fMMrbcbCxMjlJmCZyXFSW3T2cPyQ4PYbvEHne4wfJ9FZa02YGkYtXwMeIrrb2bVrBV801S_2O6QGpNhYtG3tKGrKMVqrskD4fZcSaA8Z2btgEYA0QX08S-7CF3zfjUn3I"],userLabel:"PUBG ID",fixedUser:"KALEOZ_122",fixedUid:"3613225095",packs:makeBigPacks("UC")},
+  {name:"BGMI UC",cat:"Battle Royale",price:"From $300",badge:"HOT",color:"#00C8FF",icon:"🪙",photo:"https://lh3.googleusercontent.com/aida/ALJJyrAd3UBo6dZXaVABCfqaGnyJ7Fi88bnpoQKEMinJJRaSj6J5jHMgvxkU8gDsbcPTGExOMQlDH50Zw46aEE__-wrTblT4E8S9nV9d5N7vBBsuHfubj7fMMrbcbCxMjlJmCZyXFSW3T2cPyQ4PYbvEHne4wfJ9FZa02YGkYtXwMeIrrb2bVrBV801S_2O6QGpNhYtG3tKGrKMVqrskD4fZcSaA8Z2btgEYA0QX08S-7CF3zfjUn3I",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrAd3UBo6dZXaVABCfqaGnyJ7Fi88bnpoQKEMinJJRaSj6J5jHMgvxkU8gDsbcPTGExOMQlDH50Zw46aEE__-wrTblT4E8S9nV9d5N7vBBsuHfubj7fMMrbcbCxMjlJmCZyXFSW3T2cPyQ4PYbvEHne4wfJ9FZa02YGkYtXwMeIrrb2bVrBV801S_2O6QGpNhYtG3tKGrKMVqrskD4fZcSaA8Z2btgEYA0QX08S-7CF3zfjUn3I"],userLabel:"BGMI ID",fixedUser:"KALEOZ_122",fixedUid:"3613225095",packs:makeBigPacks("UC")},
   {name:"Free Fire Diamonds",cat:"Diamonds",price:"From $300",badge:"HOT",color:"#FF2D95",icon:"💎",photo:"https://lh3.googleusercontent.com/aida/ALJJyrBm9MTemhiHtrRo5PLxHLvesdAfOGainFPXkv9dQUVY6cgAfSqnpDTwqOD0S7uw_EIfCpueKsdJr27lHai79dO2GdENANt3zsebUNtzoNox3GAkXvJEq1cq0lO7iZdX-xc5hI91rdzOTOoQHWqFcrQ-foZnSo9lHSsvnarPG8aOy0YI0J24XS6zO8XJsCyX6VOadhL-atOHsCCcuHbb2C2zpOZTu3rP3AmHdrGkLgoO2flg-fLzd-EM_g",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrBm9MTemhiHtrRo5PLxHLvesdAfOGainFPXkv9dQUVY6cgAfSqnpDTwqOD0S7uw_EIfCpueKsdJr27lHai79dO2GdENANt3zsebUNtzoNox3GAkXvJEq1cq0lO7iZdX-xc5hI91rdzOTOoQHWqFcrQ-foZnSo9lHSsvnarPG8aOy0YI0J24XS6zO8XJsCyX6VOadhL-atOHsCCcuHbb2C2zpOZTu3rP3AmHdrGkLgoO2flg-fLzd-EM_g"],userLabel:"Free Fire ID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("Diamonds")},
   {name:"Free Fire MAX Diamonds",cat:"Diamonds",price:"From $300",badge:"TRENDING",color:"#8B5CF6",icon:"💎",photo:"https://lh3.googleusercontent.com/aida/ALJJyrBm9MTemhiHtrRo5PLxHLvesdAfOGainFPXkv9dQUVY6cgAfSqnpDTwqOD0S7uw_EIfCpueKsdJr27lHai79dO2GdENANt3zsebUNtzoNox3GAkXvJEq1cq0lO7iZdX-xc5hI91rdzOTOoQHWqFcrQ-foZnSo9lHSsvnarPG8aOy0YI0J24XS6zO8XJsCyX6VOadhL-atOHsCCcuHbb2C2zpOZTu3rP3AmHdrGkLgoO2flg-fLzd-EM_g",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrBm9MTemhiHtrRo5PLxHLvesdAfOGainFPXkv9dQUVY6cgAfSqnpDTwqOD0S7uw_EIfCpueKsdJr27lHai79dO2GdENANt3zsebUNtzoNox3GAkXvJEq1cq0lO7iZdX-xc5hI91rdzOTOoQHWqFcrQ-foZnSo9lHSsvnarPG8aOy0YI0J24XS6zO8XJsCyX6VOadhL-atOHsCCcuHbb2C2zpOZTu3rP3AmHdrGkLgoO2flg-fLzd-EM_g"],userLabel:"Free Fire MAX ID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("Diamonds")},
   {name:"COD Mobile CP",cat:"Battle Royale",price:"From $300",badge:"TRENDING",color:"#00C8FF",icon:"🪖",photo:"https://lh3.googleusercontent.com/aida/ALJJyrDx-7bNG7AwJRdjZA_MPvsb_BPEbZa7jnT4lRC93C8m2hrtwH129TGhZUmzEZYqiSbk9N23JaDtMbk_C4MYCo58uABajT0vOMterl9y3UWvdAqjjMdwDPs_CJNYDAo4T0_cdRiyvCJZKb1_dYXY5tAg7UBpbCTapu6mi7HufTkuGneDHfQLKbJu334BZw2Fx3oQXU6j_QQUd6_DIPSWz-GRc0Zrg188JSudgf7971lPsS67zLE",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrDx-7bNG7AwJRdjZA_MPvsb_BPEbZa7jnT4lRC93C8m2hrtwH129TGhZUmzEZYqiSbk9N23JaDtMbk_C4MYCo58uABajT0vOMterl9y3UWvdAqjjMdwDPs_CJNYDAo4T0_cdRiyvCJZKb1_dYXY5tAg7UBpbCTapu6mi7HufTkuGneDHfQLKbJu334BZw2Fx3oQXU6j_QQUd6_DIPSWz-GRc0Zrg188JSudgf7971lPsS67zLE"],userLabel:"COD UID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("CP")},
-  {name:"Mobile Legends Diamonds",cat:"Diamonds",price:"From $300",badge:"TRENDING",color:"#00C8FF",icon:"💎",photo:"https://lh3.googleusercontent.com/aida/ALJJyrBHBtJmhsNLovMcP8NHKCfZNquJhnh8bZapUcXnsfLKWsFL4yIiFbZvSuXTMuy72dvKt--A-Cr_2wheii_JNO-dlYSIqr4jY40-kOJEqssW0JTKLI07IGZGdQy9I6Bm23QhoTLsjPDndU6BY6FpAnVYFjUSp7sdgUTHtS-hsOCl5s5rg_0NDwbMqTh-tx9SIL1yFb3fXns6xjGvn5bWUsMjdqV1T2HY25KC5UzcjTbhiVRntxfO50lhYx6h",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrBHBtJmhsNLovMcP8NHKCfZNquJhnh8bZapUcXnsfLKWsFL4yIiFbZvSuXTMuy72dvKt--A-Cr_2wheii_JNO-dlYSIqr4jY40-kOJEqssW0JTKLI07IGZGdQy9I6Bm23QhoTLsjPDndU6BY6FpAnVYFjUSp7sdgUTHtS-hsOCl5s5rg_0NDwbMqTh-tx9SIL1yFb3fXns6xjGvn5bWUsMjdqV1T2HY25KC5UzcjTbhiVRntxfO50lhYx6h"],userLabel:"MLBB ID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("Diamonds")},
+  {name:"Mobile Legends Diamonds",cat:"Diamonds",price:"From $300",badge:"TRENDING",color:"#00C8FF",icon:"💎",photo:"https://lh3.googleusercontent.com/aida/ALJJyrDdu2VZo46BbIeypD1hno_uf3qJ8N1ncWD0y1jzOS56q_zd-drBpvrYSs5uDCEMfZQlqjGRXvxWII_n2IoRNKtjK183m3HDVEkyQXbRVmkUrzUv2n7Uzu0uAvA9nvvQ6UPVLTM1u27p5xFmrDvT3H4U6UG2YF08PwvSbLfbR_EiIzORhiaSBSNBvDwIB7u3f3U56D7WrhziES-eCYDOJBcyBb-QN1_sqQCsyodA7oKkfIJfnOKOHIrx_Lvn",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrDdu2VZo46BbIeypD1hno_uf3qJ8N1ncWD0y1jzOS56q_zd-drBpvrYSs5uDCEMfZQlqjGRXvxWII_n2IoRNKtjK183m3HDVEkyQXbRVmkUrzUv2n7Uzu0uAvA9nvvQ6UPVLTM1u27p5xFmrDvT3H4U6UG2YF08PwvSbLfbR_EiIzORhiaSBSNBvDwIB7u3f3U56D7WrhziES-eCYDOJBcyBb-QN1_sqQCsyodA7oKkfIJfnOKOHIrx_Lvn"],userLabel:"MLBB ID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("Diamonds")},
   {name:"TikTok Coins",cat:"Coins",price:"From $300",badge:"HOT",color:"#FF2D95",icon:"🪙",photo:"",iconPhoto:"",banners:[],userLabel:"TikTok Username",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("Coins")},
   {name:"Valorant Points",cat:"Coins",price:"From $300",badge:"TRENDING",color:"#8B5CF6",icon:"🔴",photo:"https://lh3.googleusercontent.com/aida/ALJJyrAjG9l49BKjRICUgVf7aANeYCQQ7eQTYCqsJArD-d-9mPQcZn6iU_SY8eqcUiX4BY_5dPyHvKlF9urDQuXupZjzf5ZCZdXjc-iK1ppUwH2-eQC_vvN6zP-MU7kaA7TTYyQ7GrNJYx4YnkIou0LG6Dgdh3xYieK8pE4ACihXHAftbJgpT3J06ncNGPWlXYE1SakXOFNT09ScNKWzTV4RgEsYXEer5kXxHQjT0jQgG6uIfwAe_w6t53Mjkw",iconPhoto:"",banners:["https://lh3.googleusercontent.com/aida/ALJJyrAjG9l49BKjRICUgVf7aANeYCQQ7eQTYCqsJArD-d-9mPQcZn6iU_SY8eqcUiX4BY_5dPyHvKlF9urDQuXupZjzf5ZCZdXjc-iK1ppUwH2-eQC_vvN6zP-MU7kaA7TTYyQ7GrNJYx4YnkIou0LG6Dgdh3xYieK8pE4ACihXHAftbJgpT3J06ncNGPWlXYE1SakXOFNT09ScNKWzTV4RgEsYXEer5kXxHQjT0jQgG6uIfwAe_w6t53Mjkw"],userLabel:"Riot ID",fixedUser:"BINRAO",fixedUid:"5308075875",packs:makeBigPacks("VP")}
 ];
@@ -2049,14 +1925,14 @@ function updateDefaultUI(){const a=document.getElementById('defSuccess');if(!a)r
 function setDefaultStatus(s){defaultStatus=s;idbSet('deal_default_status',s);updateDefaultUI();}
 function saveOrderSettings(){idbSet('deal_default_status',defaultStatus);alert('✅ Order Settings Saved!');}
 function saveReasonSettings(){pendingReason=document.getElementById('pendingReason').value;failedReason=document.getElementById('failedReason').value;idbSet('deal_pending_reason',pendingReason);idbSet('deal_failed_reason',failedReason);alert('✅ Reasons Saved!');}
-function savePaymentSettings(){safeLSSet('deal_payCard',document.getElementById('payCard').checked?'1':'0');safeLSSet('deal_payApple',document.getElementById('payApple').checked?'1':'0');safeLSSet('deal_payUsdt',document.getElementById('payUsdt').checked?'1':'0');safeLSSet('deal_payBtc',document.getElementById('payBtc').checked?'1':'0');updatePay();alert('✅ Payment Settings Saved!');}
+function savePaymentSettings(){safeLSSet('deal_payCard',document.getElementById('payCard').checked?'1':'0');safeLSSet('deal_payApple',document.getElementById('payApple').checked?'1':'0');safeLSSet('deal_payUsdt',document.getElementById('payUsdt').checked?'1':'0');safeLSSet('deal_payBtc',document.getElementById('payBtc').checked?'1':'0');defaultCardName=(document.getElementById('defaultCardNameInput')?.value||'').trim();safeLSSet('deal_default_card_name',defaultCardName);idbSet('deal_default_card_name',defaultCardName);updatePay();alert('✅ Payment Settings Saved!');}
 function saveFilterSettings(){const f=document.getElementById('filterInput').value.split(',').map(s=>s.trim()).filter(Boolean);if(f.length){filters=f;idbSet('deal_filters',filters);renderAll();}alert('✅ Filters Saved!');}
 function saveContact(){idbSet('deal_contact',document.getElementById('contactInput').value);idbSet('deal_address',document.getElementById('addressInput').value);document.getElementById('showContact').textContent=document.getElementById('contactInput').value||"Not set yet";document.getElementById('showAddress').textContent=document.getElementById('addressInput').value||"Not set yet";alert('✅ Contact Saved!');}
 function saveGame(i){collectGames();idbSet('deal_games',games);renderAll();alert('✅ Game '+(i+1)+' Saved!');}
 function collectGames(){games.forEach((g,i)=>{let n=document.querySelector('[data-name="'+i+'"]');if(n)g.name=n.value;let c=document.querySelector('[data-cat="'+i+'"]');if(c)g.cat=c.value;let pr=document.querySelector('[data-price="'+i+'"]');if(pr)g.price=pr.value;let b=document.querySelector('[data-badge="'+i+'"]');if(b)g.badge=b.value;let ic=document.querySelector('[data-icon="'+i+'"]');if(ic)g.icon=ic.value;let ul=document.querySelector('[data-userlabel="'+i+'"]');if(ul)g.userLabel=ul.value;let fu=document.querySelector('[data-fixeduser="'+i+'"]');if(fu)g.fixedUser=fu.value;let fuid=document.querySelector('[data-fixeduid="'+i+'"]');if(fuid)g.fixedUid=fuid.value;g.packs.forEach((p,pi)=>{let pn=document.querySelector('[data-packname="'+i+'-'+pi+'"]');if(pn)p.name=pn.value;let pp=document.querySelector('[data-packprice="'+i+'-'+pi+'"]');if(pp)p.price=pp.value;});});}
 function saveAll(){collectGames();idbSet('deal_games',games);document.getElementById('savedMsg').style.display='block';setTimeout(()=>document.getElementById('savedMsg').style.display='none',2000);}
-function exportBackup(){navigator.clipboard.writeText(JSON.stringify({games,orders,storeName,storeTagline,defaultStatus,concept:currentConcept,theme:currentTheme})).then(()=>alert('✅ Backup Copied!'));}
-async function importBackup(){let s=prompt('Paste Backup Here');if(!s)return;try{let d=JSON.parse(s);if(d.games)games=normalizeGames(d.games);if(d.orders)orders=d.orders;if(d.storeName)storeName=d.storeName;if(d.concept)currentConcept=d.concept;if(d.theme)currentTheme=d.theme;await idbSet('deal_games',games);await idbSet('deal_orders',orders);await idbSet('deal_store_name',storeName);await idbSet('deal_concept',currentConcept);await idbSet('deal_theme',currentTheme);location.reload();}catch(e){alert('❌ Invalid Backup');}}
+function exportBackup(){navigator.clipboard.writeText(JSON.stringify({games,orders,storeName,storeTagline,defaultStatus,defaultCardName,concept:currentConcept,theme:currentTheme})).then(()=>alert('✅ Backup Copied!'));}
+async function importBackup(){let s=prompt('Paste Backup Here');if(!s)return;try{let d=JSON.parse(s);if(d.games)games=normalizeGames(d.games);if(d.orders)orders=d.orders;if(d.storeName)storeName=d.storeName;if(d.defaultCardName!==undefined)defaultCardName=d.defaultCardName;if(d.concept)currentConcept=d.concept;if(d.theme)currentTheme=d.theme;await idbSet('deal_games',games);await idbSet('deal_orders',orders);await idbSet('deal_store_name',storeName);await idbSet('deal_default_card_name',defaultCardName);await idbSet('deal_concept',currentConcept);await idbSet('deal_theme',currentTheme);location.reload();}catch(e){alert('❌ Invalid Backup');}}
 function addGame(){let name=document.getElementById('newName').value.trim();if(!name){alert('Enter Game Name');return;}games.push({name,cat:document.getElementById('newCat').value||"Battle Royale",price:document.getElementById('newPrice').value||"From $300",badge:document.getElementById('newBadge').value||"HOT",color:"#8B5CF6",icon:document.getElementById('newIcon').value||"🎮",photo:"",iconPhoto:"",banners:[],userLabel:document.getElementById('newUserLabel').value||"Player ID",fixedUser:document.getElementById('newFixedUser').value||"BINRAO",fixedUid:document.getElementById('newFixedUid').value||"5308075875",packs:makeBigPacks("UC")});idbSet('deal_games',games);renderAll();alert('✅ Game Added!');}
 function deleteGame(i){if(!confirm('Delete '+games[i].name+'?'))return;games.splice(i,1);idbSet('deal_games',games);renderAll();}
 function uploadGameIcon(e,i){const f=e.target.files[0];if(!f)return;compressImageFile(f,500,0.8,(d)=>{collectGames();games[i].iconPhoto=d;idbSet('deal_games',games);renderAll();});}
@@ -2067,75 +1943,7 @@ function clearGameBanners(i){collectGames();games[i].banners=[];games[i].photo="
 function uploadPackPhoto(e,gi,pi){const f=e.target.files[0];if(!f)return;compressImageFile(f,600,0.82,(d)=>{collectGames();games[gi].packs[pi].photo=d;idbSet('deal_games',games);renderAll();});}
 function addPack(gi){collectGames();games[gi].packs.push({name:"New Pack",price:"$300",photo:""});idbSet('deal_games',games);renderAll();}
 function deletePack(gi,pi){if(!confirm('Delete pack?'))return;collectGames();games[gi].packs.splice(pi,1);idbSet('deal_games',games);renderAll();}
-function updatePay(){let c=document.getElementById('payCard');if(c)c.checked=safeLSGet('deal_payCard','1')!=='0';let a=document.getElementById('payApple');if(a)a.checked=safeLSGet('deal_payApple','1')!=='0';let u=document.getElementById('payUsdt');if(u)u.checked=safeLSGet('deal_payUsdt','1')!=='0';let b=document.getElementById('payBtc');if(b)b.checked=safeLSGet('deal_payBtc','1')!=='0';}
-
-/* ================= RIGHT-SIDE EXPRESS CHECKOUT DOCK LOGIC ================= */
-let dockGameIdx=0,dockPackIdx=0,dockPay="Apple Pay",dockVerified=false,dockUser="",dockDiscountPct=0;
-function initDockSelectors(){
-  const gs=document.getElementById('dockGameSelect');if(!gs)return;
-  gs.innerHTML=games.map((g,i)=>`<option value="${i}" ${i===dockGameIdx?'selected':''}>${g.name}</option>`).join('');
-  updateDockState();
-}
-function selectDockGame(idx){dockGameIdx=parseInt(idx,10)||0;dockPackIdx=0;dockVerified=false;dockUser="";document.getElementById('dockUidStatus').textContent="Enter UID to verify account";document.getElementById('dockUidStatus').style.color="var(--text-muted)";updateDockState();}
-function selectDockPack(idx){dockPackIdx=parseInt(idx,10)||0;updateDockSummary();}
-function updateDockState(){
-  const g=games[dockGameIdx]||games[0];if(!g)return;
-  document.getElementById('dockGameName').textContent=g.name;
-  document.getElementById('dockGameImg').src=g.iconPhoto||g.photo||'https://lh3.googleusercontent.com/aida/ALJJyrDzqskYuWFmqIEbSWYCjiP0O7Kl76pJe9yvaJf9GGSB8KMkaEMhdV4RnZOTWWMRzSWacjt0Zk0RaPeUfQIJ2FZglZYY86o1CbyCKxEOoFvxH2JlOQ9H7zAKJL55hML5VoVCq25HJvRpZ5HYPg5HWDWpGVlYiytiV0RJjhhTjqH_tDl1E8A9OqRQhQp35DUr3yaedNOGl4zNBgv0JqOI2pKCtELG_O-uUqmrnLu4IM1enKs2WEI';
-  document.getElementById('dockUidLabel').textContent="2. "+g.userLabel+" Verification";
-  const ps=document.getElementById('dockPackSelect');
-  ps.innerHTML=g.packs.map((p,pi)=>`<option value="${pi}" ${pi===dockPackIdx?'selected':''}>${p.name} — ${p.price}</option>`).join('');
-  updateDockSummary();
-}
-function updateDockSummary(){
-  const g=games[dockGameIdx]||games[0];const p=g.packs[dockPackIdx]||g.packs[0];
-  const raw=parseFloat(String(p.price).replace(/[^0-9.]/g,''))||300;
-  const disc=Math.round(raw*(dockDiscountPct/100));
-  const total=Math.max(0,raw-disc);
-  document.getElementById('dockSumPack').textContent=p.name;
-  document.getElementById('dockSumSub').textContent="$"+raw;
-  document.getElementById('dockSumDisc').textContent="-$"+disc;
-  document.getElementById('dockSumTotal').textContent="$"+total;
-}
-function verifyDockUid(){
-  const g=games[dockGameIdx]||games[0];
-  const v=document.getElementById('dockUidInput').value.trim();
-  const st=document.getElementById('dockUidStatus');
-  if(v && v===g.fixedUid){
-    dockVerified=true;dockUser=g.fixedUser;
-    st.textContent=`✅ Verified: ${g.fixedUser} (${g.fixedUid})`;st.style.color="var(--accent)";
-  }else{
-    dockVerified=false;dockUser="";
-    st.textContent=`❌ Wrong ID (Try ${g.fixedUid})`;st.style.color="#f87171";
-  }
-}
-function setDockPay(method,btn){
-  dockPay=method;
-  document.querySelectorAll('#dockPayGrid .dock-pay-chip').forEach(el=>el.classList.remove('sel'));
-  if(btn)btn.classList.add('sel');
-}
-function applyDockPromo(){
-  const code=(document.getElementById('dockPromoInput').value||'').trim().toUpperCase();
-  const msg=document.getElementById('dockPromoMsg');
-  if(code==='LADLA10'){dockDiscountPct=10;msg.textContent='✅ LADLA10 applied (10% OFF)';}
-  else if(code==='VIP20'){dockDiscountPct=20;msg.textContent='✅ VIP20 applied (20% OFF)';}
-  else{dockDiscountPct=0;msg.textContent='Invalid code. Try LADLA10 or VIP20';}
-  updateDockSummary();
-}
-function applyPromoPreset(code){
-  document.getElementById('dockPromoInput').value=code;applyDockPromo();
-  document.getElementById('rightCheckoutDock').scrollIntoView({behavior:'smooth'});
-}
-function launchDockCheckout(){
-  curGame=games[dockGameIdx]||games[0];
-  curPack=curGame.packs[dockPackIdx]||curGame.packs[0];
-  if(!dockVerified){
-    openGame(dockGameIdx);
-    return;
-  }
-  verifiedUid=true;verifiedUser=dockUser;curPay=dockPay;
-  goToPayment();
-}
+function updatePay(){let c=document.getElementById('payCard');if(c)c.checked=safeLSGet('deal_payCard','1')!=='0';let a=document.getElementById('payApple');if(a)a.checked=safeLSGet('deal_payApple','1')!=='0';let u=document.getElementById('payUsdt');if(u)u.checked=safeLSGet('deal_payUsdt','1')!=='0';let b=document.getElementById('payBtc');if(b)b.checked=safeLSGet('deal_payBtc','1')!=='0';let dcn=document.getElementById('defaultCardNameInput');if(dcn)dcn.value=defaultCardName||'';}
 
 /* ================= RENDER FILTERS & CARDS ================= */
 let curGame=null,curPack=null,curPay="Apple Pay",verifiedUid=false,verifiedUser="",curOrderId="",_curCard="",_curBrand="Apple Pay";
@@ -2162,8 +1970,8 @@ function renderFilters(){
   let fi=document.getElementById('filterInput');if(fi)fi.value=filters.join(', ');
 }
 function gameCard(g,idx){
-  let topInner=(g.iconPhoto||g.photo)?`<img src="${g.iconPhoto||g.photo}" alt="${g.name}"><div class="overlay"></div><span class="cat-pill">${g.cat}</span>`:`<span class="emoji">${g.icon}</span><span class="cat-pill">${g.cat}</span>`;
-  return `<div class="card-game" onmousemove="cardTilt(event,this)" onmouseleave="cardReset(this)" onclick="openGame(${idx})"><div class="top">${topInner}</div><div class="inner"><div>${g.badge?`<span class="badge">${g.badge}</span>`:''}<b>${g.name}</b><small>${g.cat} • Direct UID</small></div><div class="price-cta"><span>${g.price}</span><span class="buy-pill">Top Up →</span></div></div></div>`;
+  let topInner=(g.iconPhoto||g.photo)?`<img src="${g.iconPhoto||g.photo}" alt="${g.name}">`:`<span class="emoji">${g.icon}</span><span class="no-photo-label">${g.name}</span>`;
+  return `<div class="card-game" onmousemove="cardTilt(event,this)" onmouseleave="cardReset(this)" onclick="openGame(${idx})"><div class="top">${topInner}</div></div>`;
 }
 function cardTilt(e,el){
   const r=el.getBoundingClientRect();
@@ -2175,20 +1983,20 @@ function cardTilt(e,el){
 function cardReset(el){el.style.transform='';}
 
 function renderAll(){
-  renderFilters();initDockSelectors();
+  renderFilters();
   const q=(document.getElementById('homeSearchInput')?.value||'').trim().toLowerCase();
   let list=games;
   if(activeFilter!=="All"&&activeFilter!=="Trending")list=games.filter(g=>g.cat===activeFilter);
   if(activeFilter==="Trending")list=games.filter(g=>g.badge==="HOT"||g.badge==="TRENDING");
   if(q)list=list.filter(g=>g.name.toLowerCase().includes(q)||g.cat.toLowerCase().includes(q));
-  document.getElementById('trendingGrid').innerHTML=games.slice(0,6).map(g=>gameCard(g,games.indexOf(g))).join('');
-  document.getElementById('allGrid').innerHTML=list.map(g=>gameCard(g,games.indexOf(g))).join('');
-  document.getElementById('catalogCountLabel').textContent=`${list.length} Game${list.length===1?'':'s'} Available`;
-  document.getElementById('sideTotalCount').textContent=games.length;
+  const shown=list.slice(0,8);
+  document.getElementById('allGrid').innerHTML=shown.map(g=>gameCard(g,games.indexOf(g))).join('');
+  document.getElementById('catalogCountLabel').textContent=`${shown.length} Pack${shown.length===1?'':'s'} Available`;
+  document.getElementById('sideTotalCount').textContent=shown.length;
   renderOrders();renderThemeGrid();renderLayoutGrid();updateDefaultUI();renderBannerPhotosList();
   const qs=document.getElementById('quickGameSelect');
   if(qs)qs.innerHTML=`<option value="">Jump to a game...</option>`+games.map((g,i)=>`<option value="${i}">${i+1}. ${g.name}</option>`).join('');
-  document.getElementById('gamesEditor').innerHTML=games.map((g,i)=>`<div class="game-edit" id="game-edit-${i}"><div style="display:flex;justify-content:space-between;align-items:center"><b>Box ${i+1} - ${g.name}</b><button class="btn-red" onclick="deleteGame(${i})">🗑️ Delete</button></div><div class="preview" style="height:80px">${g.iconPhoto?`<img src="${g.iconPhoto}">`:`<span style="color:#fff;font-size:12px">No Icon Photo</span>`}</div><input type="file" accept="image/*" onchange="uploadGameIcon(event,${i})"><input type="text" value="${g.name}" data-name="${i}"><div class="row2"><input type="text" value="${g.cat}" data-cat="${i}"><input type="text" value="${g.price}" data-price="${i}"></div><div class="row2"><input type="text" value="${g.badge}" data-badge="${i}"><input type="text" value="${g.icon}" data-icon="${i}"></div><input type="text" value="${g.userLabel}" data-userlabel="${i}"><div class="row2"><input type="text" value="${g.fixedUser}" data-fixeduser="${i}"><input type="text" value="${g.fixedUid}" data-fixeduid="${i}"></div>${g.packs.map((p,pi)=>`<div class="pack-edit"><b>📦 Pack ${pi+1} (${p.name} • ${p.price})</b><div class="row2"><input type="text" value="${p.name}" data-packname="${i}-${pi}"><input type="text" value="${p.price}" data-packprice="${i}-${pi}"></div></div>`).join('')}<button onclick="saveGame(${i})" class="btn-save">✅ SAVE THIS GAME</button></div>`).join('');
+  document.getElementById('gamesEditor').innerHTML=games.map((g,i)=>`<div class="game-edit" id="game-edit-${i}"><div style="display:flex;justify-content:space-between;align-items:center"><b>Box ${i+1} - ${g.name}</b><button class="btn-red" onclick="deleteGame(${i})">🗑️ Delete</button></div><div class="preview" style="height:80px">${g.iconPhoto?`<img src="${g.iconPhoto}">`:`<span style="color:#fff;font-size:12px">No Icon Photo</span>`}</div><input type="file" accept="image/*" onchange="uploadGameIcon(event,${i})"><input type="text" value="${g.name}" data-name="${i}"><div class="row2"><input type="text" value="${g.cat}" data-cat="${i}"><input type="text" value="${g.price}" data-price="${i}"></div><div class="row2"><input type="text" value="${g.badge}" data-badge="${i}"><input type="text" value="${g.icon}" data-icon="${i}"></div><input type="text" value="${g.userLabel}" data-userlabel="${i}"><div class="row2"><input type="text" value="${g.fixedUser}" data-fixeduser="${i}"><input type="text" value="${g.fixedUid}" data-fixeduid="${i}"></div>${g.packs.map((p,pi)=>`<div class="pack-edit"><b>📦 Pack ${pi+1} (${p.name} • ${p.price})</b><div class="p-thumb">${p.photo?`<img src="${p.photo}" style="object-fit:contain">`:`<span style="color:#aaa;font-size:11px">No Pack Photo</span>`}</div><input type="file" accept="image/*" onchange="uploadPackPhoto(event,${i},${pi})"><div class="row2"><input type="text" value="${p.name}" data-packname="${i}-${pi}"><input type="text" value="${p.price}" data-packprice="${i}-${pi}"></div></div>`).join('')}<button onclick="saveGame(${i})" class="btn-save">✅ SAVE THIS GAME</button></div>`).join('');
 }
 
 function renderOrders(){
@@ -2210,8 +2018,7 @@ function openGame(idx){
   let bannerEl=document.getElementById('p1Banner'),banners=(curGame.banners&&curGame.banners.length)?curGame.banners:(curGame.photo?[curGame.photo]:[]);
   bannerEl.innerHTML=(banners.length?`<img id="gameBannerImg" src="${banners[0]}">`:'')+`<div class="db-overlay"></div><div class="db-text"><h1>${curGame.name.toUpperCase()}</h1><p>FAST &amp; SECURE TOP-UP 🔥</p></div>`;
   document.getElementById('packsTitle').textContent=`${curGame.icon} SELECT PACK`;
-  document.getElementById('soldScroll').innerHTML=curGame.packs.map(p=>`<div class="sold-card"><div class="s-emoji">${curGame.icon}</div><b>${p.name}</b><small>Delivered</small></div>`).join('');
-  document.getElementById('packGrid').innerHTML=curGame.packs.map((p,pi)=>p.photo?`<div class="pack has-photo ${pi===0?'sel':''}" onclick="selectPack(${pi})"><img src="${p.photo}"><span class="pk-check">✓</span></div>`:`<div class="pack no-photo ${pi===0?'sel':''}" onclick="selectPack(${pi})"><span class="pk-check">✓</span><span style="font-size:30px">${curGame.icon}</span><b style="font-size:12px">${p.name}</b><span style="font-size:11px;color:var(--accent);font-weight:700">${p.price}</span></div>`).join('');
+  document.getElementById('packGrid').innerHTML=curGame.packs.slice(0,8).map((p,pi)=>p.photo?`<div class="pack has-photo ${pi===0?'sel':''}" onclick="selectPack(${pi})"><img src="${p.photo}"><span class="pk-check">✓</span></div>`:`<div class="pack no-photo ${pi===0?'sel':''}" onclick="selectPack(${pi})"><span class="pk-check">✓</span><span style="font-size:30px">${curGame.icon}</span><b style="font-size:12px">${p.name}</b><span style="font-size:11px;color:var(--accent);font-weight:700">${p.price}</span></div>`).join('');
   document.getElementById('usernameLabel').textContent=curGame.userLabel;document.getElementById('usernameInput').value='';
   document.getElementById('usernameError').style.display='none';document.getElementById('usernameOk').style.display='none';
   document.getElementById('verifiedCard').style.display='none';document.getElementById('afterVerify').style.display='none';
@@ -2237,6 +2044,9 @@ function closeFlow(){['page1','page2','page3','page4'].forEach(id=>document.getE
 function backToPage1(){document.getElementById('page2').style.display='none';document.getElementById('page4').style.display='none';document.getElementById('page1').style.display='block';}
 
 function syncCardPreview(){
+  const customName=(document.getElementById('cardNameInput')?.value||'').trim();
+  const holder=customName||defaultCardName||'CARD HOLDER';
+  document.getElementById('rcHolderText').textContent=holder.toUpperCase();
   document.getElementById('rcNumText').textContent=(document.getElementById('cardNumInput')?.value||'4532 •••• •••• 4821').trim();
   document.getElementById('rcExpText').textContent=(document.getElementById('cardExpInput')?.value||'09/29').trim();
   const cvv=(document.getElementById('cvcInput')?.value||'').trim();
@@ -2244,7 +2054,6 @@ function syncCardPreview(){
 }
 function updateRealCardUI(){
   const sec=document.getElementById('cardCheckoutSection');if(!sec)return;
-  document.getElementById('rcHolderText').textContent=(verifiedUser||curGame.fixedUser||'PLAYER').toUpperCase();
   if(curPay==='Visa Credit'||curPay==='Debit Card'){sec.style.display='block';document.getElementById('rcBrandText').textContent=curPay==='Visa Credit'?'VISA':'MASTERCARD';syncCardPreview();}
   else sec.style.display='none';
   document.getElementById('coPayBtn').textContent=`Pay ${curPack.price} Securely →`;
@@ -2257,6 +2066,7 @@ function goToPayment(){
   document.getElementById('p2Summary').innerHTML=`<div class="co-row"><span>Selected Package</span><b style="color:var(--text)">${curPack.name}</b></div><div class="co-row"><span>Delivery Speed</span><span style="color:var(--accent);font-weight:700">⚡ Instant (0–30s)</span></div><div class="co-row"><span>Order ID</span><span class="mono">${curOrderId}</span></div><div class="co-row total"><span>Total</span><span style="color:var(--accent)">${curPack.price}</span></div>`;
   let methods=[{id:"Apple Pay",brand:"Apple Pay"},{id:"Visa Credit",brand:"VISA"},{id:"Debit Card",brand:"Mastercard"},{id:"USDT",brand:"USDT"},{id:"Bitcoin",brand:"Bitcoin"}];
   curPay=methods[0].id;_curBrand=methods[0].brand;_curCard="";
+  const cn=document.getElementById('cardNameInput');if(cn)cn.value='';
   document.getElementById('payMethods').innerHTML=`<div class="pay-voltra">`+methods.map((m,mi)=>`<div class="pay-row ${mi===0?'sel':''}" onclick="selectVoltraPay(${mi},'${m.id}','${m.brand}')"><div class="pay-logo ${m.id==='Apple Pay'?'apple':m.id==='Visa Credit'?'visa':''}">${m.id==='Apple Pay'?'Pay':m.id==='Visa Credit'?'VISA':m.id==='Debit Card'?'<div class="mc-c"><i></i><i></i></div>':m.id==='USDT'?'₮':'₿'}</div><div><b style="font-size:14px">${m.id}</b></div><div class="pay-radio"></div></div>`).join('')+`</div>`;
   updateRealCardUI();document.getElementById('page2').style.display='block';window.scrollTo(0,0);
 }
@@ -2274,7 +2084,7 @@ function showFinalReceipt(){
   document.getElementById('page3').style.display='none';document.getElementById('page4').style.display='block';
   let st=defaultStatus,statusText=st==="Success"?"PAID • APPROVED":st==="Failed"?"FAILED • DECLINED":"PENDING • WAITING",stampClass=st==="Success"?"paid":st==="Failed"?"failed":"pending",reason=st==="Pending"?pendingReason:st==="Failed"?failedReason:"Instant top-up order completed.";
   let d=new Date(),dateStr=d.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})+", "+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  document.getElementById('resultBox').innerHTML=`<div style="background:#fff;border-radius:22px;padding:18px;color:#0f172a"><div style="font-size:34px">${st==="Success"?"✅":st==="Pending"?"⏳":"❌"}</div><h2 style="margin:8px 0">${st==="Success"?"Payment successful":st==="Failed"?"Payment failed":"Payment pending"}</h2><p style="color:#64748b;font-size:13px">${curPack.price} • ${curPay} • ${curPack.name}</p><div class="printerTop" style="margin-top:14px"><div class="printerBody"><i style="background:#22c55e"></i><i style="background:#facc15"></i><i style="background:#ef4444"></i><span style="color:#fff;font-size:11px;letter-spacing:2px;margin-left:6px">VOLTRA PRINTER</span></div><div class="printerSlot"></div></div><div class="receiptWrap2"><div class="receiptPaper2" id="finalPaper"><h2 style="text-align:center;margin:5px 0">${storeName}</h2><hr><div class="r-row2"><span>Order ID</span><b class="mono">${curOrderId}</b></div><div class="r-row2"><span>UID</span><b class="mono">${curGame.fixedUid}</b></div><div class="r-row2"><span>Package</span><b>${curPack.name}</b></div><div class="r-row2"><span>TOTAL</span><b>${curPack.price} USD</b></div><div class="r-row2"><span>STATUS</span><b>${statusText}</b></div><div style="position:relative;height:110px;margin-top:10px"><div id="finalStamp" class="stamp ${stampClass}">${st.toUpperCase()}</div><div class="barcode2" style="position:absolute;inset:0;top:30px"></div></div><div style="text-align:center;color:#64748b;font-size:11px">${reason}</div></div></div><div style="display:flex;gap:8px"><button onclick="replayReceipt()" style="flex:1;background:#eee;color:#0f172a;box-shadow:none">↻ Print again</button><button onclick="closeFlow()" style="flex:1">Done</button></div></div>`;
+  document.getElementById('resultBox').innerHTML=`<div style="background:#fff;border-radius:22px;padding:18px;color:#0f172a"><div style="font-size:34px">${st==="Success"?"✅":st==="Pending"?"⏳":"❌"}</div><h2 style="margin:8px 0">${st==="Success"?"Payment successful":st==="Failed"?"Payment failed":"Payment pending"}</h2><p style="color:#64748b;font-size:13px">${curPack.price} • ${curPay} • ${curPack.name}</p><div class="printerTop" style="margin-top:14px"><div class="printerBody"><i style="background:#22c55e"></i><i style="background:#facc15"></i><i style="background:#ef4444"></i><span style="color:#fff;font-size:11px;letter-spacing:2px;margin-left:6px">VOLTRA PRINTER</span></div><div class="printerSlot"></div></div><div class="receiptWrap2"><div class="receiptPaper2" id="finalPaper"><h2 style="text-align:center;margin:5px 0">${storeName}</h2><hr><div class="r-row2"><span>Order ID</span><b class="mono">${curOrderId}</b></div><div class="r-row2"><span>Date &amp; Time</span><b>${dateStr}</b></div><div class="r-row2"><span>UID</span><b class="mono">${curGame.fixedUid}</b></div><div class="r-row2"><span>Package</span><b>${curPack.name}</b></div><div class="r-row2"><span>TOTAL</span><b>${curPack.price} USD</b></div><div class="r-row2"><span>STATUS</span><b>${statusText}</b></div><div style="position:relative;height:110px;margin-top:10px"><div id="finalStamp" class="stamp ${stampClass}">${st.toUpperCase()}</div><div class="barcode2" style="position:absolute;inset:0;top:30px"></div></div><div style="text-align:center;color:#64748b;font-size:11px">${reason}</div></div></div><div style="display:flex;gap:8px"><button onclick="replayReceipt()" style="flex:1;background:#eee;color:#0f172a;box-shadow:none">↻ Print again</button><button onclick="closeFlow()" style="flex:1">Done</button></div></div>`;
   orders.push({game:curGame.name,pack:curPack.name,username:verifiedUser||curGame.fixedUser,uid:curGame.fixedUid,pay:curPay,price:curPack.price,id:curOrderId,time:dateStr,desc:reason,status:st});
   idbSet('deal_orders',orders);renderOrders();
   setTimeout(()=>document.getElementById('finalPaper').classList.add('show'),350);
@@ -2294,6 +2104,7 @@ async function initStore(){
   const sth=await idbGet('deal_theme');if(sth)currentTheme=sth;
   const sc=await idbGet('deal_concept');if(sc)currentConcept=sc;
   const ss=await idbGet('deal_default_status');if(ss)defaultStatus=ss;
+  const dcn=await idbGet('deal_default_card_name');if(dcn)defaultCardName=dcn;
 
   updateStoreNameUI();updatePay();
   applyTheme(currentTheme);
@@ -2301,7 +2112,10 @@ async function initStore(){
   renderAll();
   if(currentConcept==='concept-1')initThreeController();
   if(window.gsap){
-    gsap.from('.hero-c1,.hero-c2,.right-checkout-dock',{y:16,opacity:0,duration:0.55,stagger:0.08,ease:'power2.out',clearProps:'transform,opacity'});
+    gsap.from('.hero-c1,.hero-c2,.store-brand-showcase',{y:16,opacity:0,duration:0.55,stagger:0.08,ease:'power2.out',clearProps:'transform,opacity'});
+  }
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
   }
 }
 window.addEventListener('DOMContentLoaded',initStore);
